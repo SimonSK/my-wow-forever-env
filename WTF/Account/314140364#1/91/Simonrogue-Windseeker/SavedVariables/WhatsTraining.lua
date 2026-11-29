@@ -11,8 +11,8 @@ WT_Crafting = {
 {
 [129] = true,
 [185] = true,
-[356] = true,
 [333] = false,
+[356] = true,
 },
 {
 },
@@ -26,16 +26,16 @@ WT_Crafting = {
 },
 },
 ["settings"] = {
-["showMerchantsFavorRecipes"] = false,
 ["showOtherFactionRecipes"] = false,
+["showMerchantsFavorRecipes"] = false,
 ["showReputationRecipes"] = false,
 },
 ["selectedProfessions"] = {
 [333] = true,
 [356] = true,
 [393] = true,
-[185] = true,
 [129] = true,
+[185] = true,
 },
 ["selectedSources"] = {
 ["world_object"] = false,

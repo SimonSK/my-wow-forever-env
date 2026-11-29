@@ -1,7 +1,7 @@
 
 PetXPBarPlusDB = {
+["xpColorMode"] = "purple",
 ["alwaysShowPetLevel"] = true,
-["showXPBar"] = true,
 ["xpColor"] = {
 ["b"] = 0.86,
 ["g"] = 0.24,
@@ -10,5 +10,5 @@ PetXPBarPlusDB = {
 ["locked"] = true,
 ["alwaysShowXPBar"] = true,
 ["showPetLevel"] = true,
-["xpColorMode"] = "purple",
+["showXPBar"] = true,
 }

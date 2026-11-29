@@ -1,11 +1,13 @@
 
 DataStore_GuildIDs = {
-["List"] = {
-"Default.Forever.The Lusty Argonian Maid",
-},
-["Count"] = 1,
 ["Set"] = {
 ["Default.Forever.The Lusty Argonian Maid"] = 1,
+["Default.Forever.Simon"] = 2,
+},
+["Count"] = 2,
+["List"] = {
+"Default.Forever.The Lusty Argonian Maid",
+"Default.Forever.Simon",
 },
 }
 DataStore_GuildFactions = {
@@ -18,16 +20,18 @@ DataStore_GuildFactions = {
 "Horde",
 }
 DataStore_CharacterIDs = {
-["List"] = {
-"Default.Forever.Simonmage Windseeker",
-"Default.Forever.Simonwarlock Windseeker",
-"Default.Forever.Simonpriest Windseeker",
-},
-["Count"] = 3,
 ["Set"] = {
 ["Default.Forever.Simonwarlock Windseeker"] = 2,
 ["Default.Forever.Simonmage Windseeker"] = 1,
 ["Default.Forever.Simonpriest Windseeker"] = 3,
+["Default.Forever.Simonpaladin Windseeker"] = 4,
+},
+["Count"] = 4,
+["List"] = {
+"Default.Forever.Simonmage Windseeker",
+"Default.Forever.Simonwarlock Windseeker",
+"Default.Forever.Simonpriest Windseeker",
+"Default.Forever.Simonpaladin Windseeker",
 },
 }
 DataStore_CharacterGUIDs = {
@@ -46,7 +50,7 @@ DataStore_CharacterGuilds = {
 1,
 1,
 1,
-1,
+2,
 5,
 5,
 5,
@@ -57,9 +61,9 @@ DataStore_CharacterGuilds = {
 DataStore_AltGroups = {
 }
 DataStore_ConnectedRealms = {
-["CAMWOW US1 Realm 5 PvE"] = "CAMWOWUS2Realm5PvE",
-["CAMWOWUS2Realm5PvE"] = "CAMWOW US1 Realm 5 PvE",
 ["CAMWOWUS2Realm7PvE"] = "CAMWOW US1 Realm 5 PvE",
+["CAMWOWUS2Realm5PvE"] = "CAMWOW US1 Realm 5 PvE",
+["CAMWOW US1 Realm 5 PvE"] = "CAMWOWUS2Realm5PvE",
 }
 DataStore_RealmNames = {
 [""] = "",

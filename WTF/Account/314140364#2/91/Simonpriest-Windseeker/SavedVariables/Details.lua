@@ -32,7 +32,7 @@ _detalhes_database = {
 },
 },
 ["boss_hp"] = 1,
-["CombatStartedAt"] = 195338.343,
+["CombatStartedAt"] = 96834.86200000001,
 ["tempo_start"] = 13032.882,
 ["last_events_tables"] = {
 },
@@ -102,8 +102,8 @@ _detalhes_database = {
 ["enemy"] = "Unknown",
 ["trinketProcs"] = {
 },
-["TotalElapsedCombatTime"] = 2.834000000002561,
-["CombatEndedAt"] = 195341.177,
+["TotalElapsedCombatTime"] = 63.16099999999278,
+["CombatEndedAt"] = 96898.023,
 ["aura_timeline"] = {
 },
 ["compressed_charts"] = {
@@ -111,7 +111,7 @@ _detalhes_database = {
 ["data_inicio"] = 0,
 ["end_time"] = 13112.861,
 ["mapId"] = 0,
-["EncounterName"] = "Jergosh the Invoker",
+["EncounterName"] = "Mutanus the Devourer",
 ["overall_added"] = true,
 ["frags"] = {
 },
@@ -203,7 +203,7 @@ _detalhes_database = {
 ["utility"] = false,
 },
 },
-["combat_counter"] = 19,
+["combat_counter"] = 20,
 ["player_stats"] = {
 },
 ["force_font_outline"] = "",
@@ -211,17 +211,13 @@ _detalhes_database = {
 },
 ["arena_data_compressed"] = {
 },
-["nick_tag_cache"] = {
-["nextreset"] = 1796506323,
-["last_version"] = 16,
-},
-["arena_data_index_selected"] = 1,
-["damage_meter_sessions"] = {
-},
 ["on_death_menu"] = false,
-["announce_damagerecord"] = {
-["enabled"] = true,
-["channel"] = "SELF",
+["arena_data_index_selected"] = 1,
+["coach"] = {
+["enabled"] = false,
+["welcome_panel_pos"] = {
+},
+["last_coach_name"] = false,
 },
 ["local_instances_config"] = {
 {
@@ -248,9 +244,9 @@ _detalhes_database = {
 ["pos"] = {
 ["normal"] = {
 ["y"] = -335.8481292724609,
-["x"] = 673.002197265625,
+["x"] = 673.001953125,
 ["w"] = 149.9994964599609,
-["h"] = 84.0000228881836,
+["h"] = 84.00004577636719,
 },
 ["solo"] = {
 ["y"] = 1.999969482421875,
@@ -283,7 +279,7 @@ _detalhes_database = {
 ["pos"] = {
 ["normal"] = {
 ["y"] = -451.1740913391113,
-["x"] = 673.002197265625,
+["x"] = 673.001953125,
 ["w"] = 149.9994964599609,
 ["h"] = 106.6519393920898,
 },
@@ -296,11 +292,15 @@ _detalhes_database = {
 },
 },
 },
+["damage_meter_session_info"] = {
+},
+["damage_meter_sessions"] = {
+},
 ["announce_firsthit"] = {
 ["enabled"] = true,
 ["channel"] = "SELF",
 },
-["last_instance_id"] = 389,
+["last_instance_id"] = 43,
 ["data_harvest_for_charsts"] = {
 ["players"] = {
 {
@@ -325,20 +325,27 @@ _detalhes_database = {
 ["custom"] = "",
 ["next"] = "",
 },
+["last_instance_time"] = 1795731138,
+["active_profile"] = "Simon",
+["mythic_dungeon_currentsaved"] = {
+["dungeon_name"] = "",
+["started"] = false,
+["segment_id"] = 0,
+["ej_id"] = 0,
+["started_at"] = 0,
+["run_id"] = 0,
+["level"] = 0,
+["dungeon_zone_id"] = 0,
+["previous_boss_killed_at"] = 0,
+},
 ["announce_prepots"] = {
 ["enabled"] = false,
 ["channel"] = "SELF",
 ["reverse"] = false,
 },
-["active_profile"] = "Simon",
-["last_realversion"] = 172,
-["cached_roles"] = {
-},
-["benchmark_db"] = {
-["frame"] = {
-},
-},
 ["data_harvested_for_charts"] = {
+},
+["cached_talents"] = {
 },
 ["apocalypes_info"] = {
 },
@@ -352,49 +359,32 @@ _detalhes_database = {
 ["evoker_show_realtimedps"] = false,
 ["inverse_deathlog_mplus"] = false,
 },
-["last_day"] = "25",
-["mythic_plus_log"] = {
+["nick_tag_cache"] = {
+["nextreset"] = 1796506323,
+["last_version"] = 16,
 },
-["coach"] = {
-["enabled"] = false,
-["welcome_panel_pos"] = {
-},
-["last_coach_name"] = false,
-},
-["mythic_dungeon_currentsaved"] = {
-["dungeon_name"] = "",
-["started"] = false,
-["segment_id"] = 0,
-["ej_id"] = 0,
-["started_at"] = 0,
-["run_id"] = 0,
-["level"] = 0,
-["dungeon_zone_id"] = 0,
-["previous_boss_killed_at"] = 0,
-},
-["auto_combatlog"] = false,
 ["plugin_database"] = {
 ["DETAILS_PLUGIN_TINY_THREAT"] = {
 ["enabled"] = true,
 ["only_my_group"] = false,
 ["animate"] = false,
-["updatespeed"] = 1,
+["disable_gouge"] = false,
 ["hide_pull_bar"] = false,
-["useclasscolors"] = false,
+["author"] = "Terciob",
 ["playercolor"] = {
 1,
 1,
 1,
 },
 ["usefocus"] = false,
-["disable_gouge"] = false,
+["updatespeed"] = 1,
 ["playSound"] = false,
 ["showamount"] = false,
 ["useplayercolor"] = false,
 ["absolute_mode"] = false,
 ["show_party_pets"] = false,
 ["playSoundFile"] = "Details Threat Warning Volume 3",
-["author"] = "Terciob",
+["useclasscolors"] = false,
 },
 ["DETAILS_PLUGIN_COMPARETWO_WINDOW"] = {
 ["enabled"] = true,
@@ -450,10 +440,7 @@ _detalhes_database = {
 0.5,
 },
 ["scale"] = 1,
-["main_frame_size"] = {
-300.0000305175781,
-500,
-},
+["arrow_anchor_y"] = 0,
 ["minimap"] = {
 ["minimapPos"] = 160,
 ["radius"] = 160,
@@ -474,7 +461,7 @@ _detalhes_database = {
 ["square_amount"] = 5,
 ["enabled"] = false,
 ["arrow_size"] = 10,
-["use_spark"] = true,
+["font_size"] = 10,
 ["row_spacement"] = 21,
 ["main_frame_color"] = {
 0,
@@ -482,13 +469,13 @@ _detalhes_database = {
 0,
 0.2,
 },
-["author"] = "Terciob",
+["row_color"] = {
+0.1,
+0.1,
+0.1,
+0.4,
+},
 ["arrow_texture"] = "Interface\\CHATFRAME\\ChatFrameExpandArrow",
-["font_size"] = 10,
-["y"] = -1.52587890625e-05,
-["x"] = -3.0517578125e-05,
-["font_face"] = "Friz Quadrata TT",
-["square_size"] = 32,
 ["per_second"] = {
 ["enabled"] = false,
 ["point"] = "CENTER",
@@ -500,16 +487,24 @@ _detalhes_database = {
 ["update_speed"] = 0.05,
 ["attribute_type"] = 1,
 },
-["row_color"] = {
-0.1,
-0.1,
-0.1,
-0.4,
-},
+["use_spark"] = true,
+["x"] = -3.0517578125e-05,
+["font_face"] = "Friz Quadrata TT",
+["square_size"] = 32,
+["y"] = -1.52587890625e-05,
+["author"] = "Terciob",
 ["main_frame_locked"] = false,
-["arrow_anchor_y"] = 0,
+["main_frame_size"] = {
+300.0000305175781,
+500,
 },
 },
+},
+["mythic_plus_log"] = {
+},
+["last_realversion"] = 172,
+["ignore_nicktag"] = false,
+["auto_combatlog"] = false,
 ["apocalypse_hashes"] = {
 },
 ["SoloTablesSaved"] = {
@@ -519,9 +514,11 @@ _detalhes_database = {
 ["combat_id"] = 0,
 ["savedStyles"] = {
 },
-["cached_talents"] = {
+["last_day"] = "29",
+["benchmark_db"] = {
+["frame"] = {
 },
-["last_instance_time"] = 1794780448,
+},
 ["announce_deaths"] = {
 ["enabled"] = false,
 ["last_hits"] = 1,
@@ -556,14 +553,14 @@ _detalhes_database = {
 },
 ["raid_roster"] = {
 },
-["tempo_start"] = 1794735489,
+["tempo_start"] = 1795727171,
 ["last_events_tables"] = {
 },
 ["alternate_power"] = {
 },
 ["bossTimers"] = {
 },
-["combat_counter"] = 19,
+["combat_counter"] = 20,
 ["playerTalents"] = {
 },
 ["totals"] = {
@@ -615,7 +612,7 @@ _detalhes_database = {
 ["amountCasts"] = {
 },
 ["instance_type"] = "party",
-["zoneName"] = "Ragefire Chasm",
+["zoneName"] = "Wailing Caverns",
 ["data_fim"] = 0,
 ["cleu_timeline"] = {
 },
@@ -639,7 +636,7 @@ _detalhes_database = {
 ["damage"] = {
 },
 },
-["mapId"] = 389,
+["mapId"] = 43,
 ["boss_hp"] = 1,
 ["is_challenge"] = false,
 ["spells_cast_timeline"] = {
@@ -660,12 +657,15 @@ _detalhes_database = {
 ["n"] = 1,
 },
 },
-["character_data"] = {
-["logons"] = 84,
+["announce_damagerecord"] = {
+["enabled"] = true,
+["channel"] = "SELF",
 },
 ["arena_data_headers"] = {
 },
-["ignore_nicktag"] = false,
+["character_data"] = {
+["logons"] = 114,
+},
 ["announce_cooldowns"] = {
 ["enabled"] = false,
 ["ignored_cooldowns"] = {
@@ -677,9 +677,9 @@ _detalhes_database = {
 ["last_difficulty"] = 15,
 ["last_raid"] = "",
 },
-["damage_meter_session_info"] = {
+["cached_roles"] = {
 },
 ["cached_specs"] = {
-["Player-6923-01B20BD0"] = 1487,
+["Player-6933-0059421A"] = 1489,
 },
 }

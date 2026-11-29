@@ -2,9 +2,9 @@
 PallyPowerDB = {
 ["profileKeys"] = {
 ["Simonwarlock Windseeker"] = "Other",
-["Simonmage Windseeker"] = "Other",
-["Simonpriest Windseeker"] = "Other",
 ["Simonpaladin Windseeker"] = "Simon",
+["Simonpriest Windseeker"] = "Other",
+["Simonmage Windseeker"] = "Other",
 },
 ["profiles"] = {
 ["Other"] = {
@@ -26,19 +26,19 @@ PallyPowerDB = {
 ["ShowPets"] = false,
 ["ForeverShamanColumn"] = true,
 ["enable"] = true,
-["auraDurations"] = {
-["Seal of Righteousness"] = 30,
-},
-["ForeverCountDefault"] = true,
 ["ForeverSalvSplit"] = true,
 ["minimap"] = {
 ["show"] = false,
 },
+["ForeverCountDefault"] = true,
+["auraDurations"] = {
+["Seal of Righteousness"] = 30,
+},
 ["display"] = {
-["HideCountText"] = true,
-["offsetY"] = 63.33323287963867,
-["offsetX"] = 389.4999389648438,
 ["frameLocked"] = true,
+["offsetY"] = 63.33323287963867,
+["HideCountText"] = true,
+["offsetX"] = 389.4999389648438,
 },
 ["autobuff"] = {
 ["buffDuration"] = false,
@@ -77,8 +77,11 @@ PallyPower_Assignments = {
 },
 }
 PallyPower_NormalAssignments = {
+["Simon Windseeker"] = {
+},
 }
 PallyPower_AuraAssignments = {
+["Ghidra Vaughn"] = 0,
 ["Simon Windseeker"] = 1,
 }
 PallyPower_SavedPresets = {
@@ -96,9 +99,10 @@ PallyPower_SavedPresets = {
 },
 }
 PallyPower_ChanNames = {
-[6] = "TrueshotLodge",
-[7] = "CuratorNet",
-[8] = "TrueshotLodge1413",
+[6] = "Curator",
+[7] = "TrueshotLodge",
+[8] = "CuratorNet",
+[9] = "TrueshotLodge1413",
 [4] = "Services",
 [5] = "TradeLocal",
 [0] = "None",

@@ -35,7 +35,7 @@ VER 3 010000000100000D "Earth Shock(R1)" "134400"
 /cast [mod:shift] Purge; Earth Shock(Rank 1)
 END
 VER 3 010000000100002A "FB Weapon" "134400"
-#showtooltip Frostbrandr Weapon
+#showtooltip Frostbrand Weapon
 /cast Frostbrand Weapon
 END
 VER 3 0100000001000018 "Fire Nova" "134400"
@@ -94,6 +94,18 @@ END
 VER 3 0100000001000027 "Rockbiter Weapon" "134400"
 #showtooltip Rockbiter Weapon
 /cast Rockbiter Weapon
+END
+VER 3 010000000100002C "Searing Totem" "134400"
+#showtooltip Searing Totem
+/cast Searing Totem
+END
+VER 3 010000000100002D "Stoneclaw Totem" "134400"
+#showtooltip Stoneclaw Totem
+/cast Stoneclaw Totem
+END
+VER 3 010000000100002E "Stoneskin Totem" "134400"
+#showtooltip Stoneskin Totem
+/cast Stoneskin Totem
 END
 VER 3 0100000001000025 "Taunt" "134400"
 #showtooltip Rockbiter Weapon

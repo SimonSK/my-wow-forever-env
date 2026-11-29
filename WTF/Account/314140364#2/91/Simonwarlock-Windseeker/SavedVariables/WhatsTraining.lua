@@ -16,9 +16,9 @@ WT_Crafting = {
 ["selectedProfessions"] = {
 [333] = true,
 [356] = true,
-[186] = true,
 [185] = true,
 [129] = true,
+[186] = true,
 },
 ["expandedProfessions"] = {
 {

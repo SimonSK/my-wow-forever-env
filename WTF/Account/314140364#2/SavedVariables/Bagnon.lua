@@ -1,7 +1,9 @@
 
 Bagnon_Sets = {
 ["latest"] = {
-["cooldown"] = 1795747390,
+["id"] = "12.1.14",
+["cooldown"] = 1796438268,
+["who"] = "Moth Monsterman",
 },
 ["global"] = {
 ["inventory"] = {
@@ -12,17 +14,17 @@ Bagnon_Sets = {
 "trade",
 },
 },
-["point"] = "BOTTOMRIGHT",
+["point"] = "TOPRIGHT",
 ["color"] = {
 },
-["y"] = 225.9993438720703,
-["x"] = -153.9994297424958,
+["y"] = -169.0010066786791,
+["x"] = -184.9997959534333,
 ["spacing"] = 0,
-["borderColor"] = {
-},
+["showBags"] = true,
 ["activeRules"] = {
 },
-["showBags"] = true,
+["borderColor"] = {
+},
 },
 ["vault"] = {
 ["color"] = {
@@ -61,7 +63,7 @@ Bagnon_Sets = {
 },
 },
 ["bank"] = {
-["y"] = -241.0005183974291,
+["y"] = -198.0007015028979,
 ["rules"] = {
 ["sidebar"] = {
 "all",
@@ -77,43 +79,43 @@ Bagnon_Sets = {
 },
 ["color"] = {
 },
-["x"] = 187.9998931884766,
+["showBags"] = true,
 ["activeRules"] = {
 },
-["showBags"] = true,
+["x"] = 602,
 },
 },
 ["countGuild"] = true,
 ["color"] = {
 ["quiver"] = {
 },
-["herb"] = {
+["account"] = {
 },
-["normal"] = {
+["enchant"] = {
 },
 ["soul"] = {
 },
-["inscribe"] = {
+["fridge"] = {
 },
 ["mine"] = {
 },
-["gem"] = {
+["engineer"] = {
 },
 ["leather"] = {
 },
-["fridge"] = {
+["reagent"] = {
 },
-["engineer"] = {
+["gem"] = {
 },
 ["key"] = {
 },
 ["tackle"] = {
 },
-["reagent"] = {
+["inscribe"] = {
 },
-["enchant"] = {
+["normal"] = {
 },
-["account"] = {
+["herb"] = {
 },
 },
 ["profiles"] = {

@@ -1,13 +1,26 @@
 
 PallyPowerDB = {
 ["profileKeys"] = {
-["Simonmisc Windseeker"] = "Other",
 ["Simonmetal Windseeker"] = "Other",
-["Simonfish Windseeker"] = "Other",
-["Simoncloth Windseeker"] = "Other",
+["Simonleather Windseeker"] = "Other",
+["Simongear Windseeker"] = "Other",
+["Simonfood Windseeker"] = "Other",
+["Simonmisc Windseeker"] = "Other",
+["Simonenchant Windseeker"] = "Other",
 ["Simongem Windseeker"] = "Other",
 ["Simonmeat Windseeker"] = "Other",
-["Simonfood Windseeker"] = "Other",
+["Simoncollect Windseeker"] = "Other",
+["Simonpart Windseeker"] = "Other",
+["Simonherb Windseeker"] = "Other",
+["Simonglyph Windseeker"] = "Other",
+["Simoncard Windseeker"] = "Other",
+["Simoncloth Windseeker"] = "Other",
+["Simonfish Windseeker"] = "Other",
+["Fishgirl Windseeker"] = "Other",
+["Simonlibrary Windseeker"] = "Other",
+["Simonclicker Windseeker"] = "Other",
+["Simonquest Windseeker"] = "Other",
+["Simonconsum Windseeker"] = "Other",
 },
 ["profiles"] = {
 ["Other"] = {

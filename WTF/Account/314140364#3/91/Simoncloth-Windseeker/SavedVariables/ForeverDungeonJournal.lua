@@ -8,6 +8,13 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["trackerSlots"] = {
 },
+["hearthSpot"] = {
+["y"] = 0.688611626625061,
+["mapID"] = 1454,
+["name"] = "Orgrimmar",
+["x"] = 0.540540874004364,
+["v"] = 2,
+},
 ["arrowDone"] = {
 },
 ["lootFilter"] = {

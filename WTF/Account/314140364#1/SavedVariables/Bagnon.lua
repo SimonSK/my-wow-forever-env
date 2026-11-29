@@ -1,9 +1,9 @@
 
 Bagnon_Sets = {
 ["latest"] = {
-["id"] = "12.1.12",
-["cooldown"] = 1794969493,
-["who"] = "Simonmage Windseeker",
+["id"] = "12.1.14",
+["cooldown"] = 1796438184,
+["who"] = "Orilon Foehammer",
 },
 ["global"] = {
 ["inventory"] = {
@@ -14,11 +14,11 @@ Bagnon_Sets = {
 "trade",
 },
 },
-["point"] = "TOPRIGHT",
+["point"] = "BOTTOMRIGHT",
 ["color"] = {
 },
-["y"] = -326.9997859755541,
-["x"] = -316.9993076721833,
+["y"] = 286.5,
+["x"] = -56.99967388312075,
 ["spacing"] = 0,
 ["showBags"] = true,
 ["activeRules"] = {
@@ -63,7 +63,7 @@ Bagnon_Sets = {
 },
 },
 ["bank"] = {
-["y"] = -150.0011897841479,
+["y"] = -324.0012508193041,
 ["rules"] = {
 ["sidebar"] = {
 "all",
@@ -82,7 +82,7 @@ Bagnon_Sets = {
 ["showBags"] = true,
 ["activeRules"] = {
 },
-["x"] = 587.0010375976562,
+["x"] = 214.0016174316406,
 },
 },
 ["countGuild"] = true,

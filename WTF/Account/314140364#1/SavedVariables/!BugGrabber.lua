@@ -1,6 +1,6 @@
 
 BugGrabberDB = {
-["session"] = 536,
+["session"] = 636,
 ["lastSanitation"] = 3,
 ["errors"] = {
 {
@@ -292,14 +292,6 @@ BugGrabberDB = {
 ["counter"] = 1,
 },
 {
-["message"] = "...face/AddOns/DataStore_Talents/API/Specialization.lua:57: attempt to index field 'ref' (a nil value)",
-["time"] = 1795567682,
-["locals"] = "class=\"SHAMAN\"\n(*temporary)=nil\n(*temporary)=\"SHAMAN\"\n(*temporary)=\"attempt to index field 'ref' (a nil value)\"\naddon=<table>{\n name=\"DataStore_Talents\"\n CharacterIdTables=<table>\n ThisCharID=7\n}\n",
-["stack"] = "[Interface/AddOns/DataStore_Talents/API/Specialization.lua]:57: in function <...face/AddOns/DataStore_Talents/API/Specialization.lua:55>\n[Interface/AddOns/DataStore_Talents/API/Specialization.lua]:64: in function <...face/AddOns/DataStore_Talents/API/Specialization.lua:61>\n[tail call]: ?\n[Interface/AddOns/Altoholic_Characters/Frames/Talents.lua]:32: in function 'Update'\n[Interface/AddOns/Altoholic_Characters/TabCharacters.lua]:612: in function 'ShowPanel'\n[Interface/AddOns/Altoholic_Characters/TabCharacters.lua]:682: in function 'Update'\n[Interface/AddOns/Altoholic_Characters/TabCharacters.lua]:92: in function 'func'\n[Interface/AddOns/AddonFactory/Templates/DropDownMenu.lua]:48: in function 'OnClick'\n[*DropDownMenu.xml:142_OnClick]:1: in function <[string \"*DropDownMenu.xml:142_OnClick\"]:1>\n",
-["session"] = 515,
-["counter"] = 2,
-},
-{
 ["message"] = "Interface/AddOns/DataStore/DataStore.lua:253: bad argument #1 to 'pairs' (table expected, got nil)",
 ["time"] = 1795567956,
 ["locals"] = "self=<table>{\n ThisCharKey=\"Default.Forever.Simonhunter Windseeker\"\n ThisCharID=10\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonhunter Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\nout=<table>\nallCharacters=<table>\n",
@@ -308,34 +300,42 @@ BugGrabberDB = {
 ["counter"] = 2,
 },
 {
-["message"] = "LUA_WARNING: GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Curator'\nLua Taint: Curator\n|cffffd200Stack:|r\n[C]: in function 'secureexecuterange'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1054: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:1050>\n[C]: in function 'pcall'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1050: in function 'InvokeOnAnyEditModeSystemAnchorChanged'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1036: in function 'UpdateLayoutInfo'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:206: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:192>\n",
-["session"] = 534,
-["time"] = 1795585594,
-["counter"] = 8,
-},
-{
-["message"] = "GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Curator'\nLua Taint: Curator",
-["time"] = 1795585594,
-["locals"] = "",
-["stack"] = "[Interface/AddOns/Blizzard_MawBuffs/Blizzard_MawBuffs.lua]:4: in function 'ShouldShowMawBuffs'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ScenarioObjectiveTracker.lua]:187: in function 'LayoutContents'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTrackerModule.lua]:147: in function 'Update'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTrackerContainer.lua]:82: in function 'Update'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTracker.lua]:70: in function <...zzard_ObjectiveTracker/Blizzard_ObjectiveTracker.lua:62>\n[tail call]: ?\n[Interface/AddOns/Blizzard_SharedXML/MixinUtil.lua]:341: in function <Interface/AddOns/Blizzard_SharedXML/MixinUtil.lua:340>\n",
-["session"] = 534,
-["counter"] = 8,
-},
-{
-["message"] = "Interface/AddOns/DataStore/DataStore.lua:203: bad argument #2 to 'strsplit' (string expected, got nil)",
-["time"] = 1795590224,
-["locals"] = "self=<table>{\n ThisCharKey=\"Default.Forever.Simonhunter Windseeker\"\n ThisCharID=5\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonhunter Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\nid=7\naddon=<table>{\n ThisCharKey=\"Default.Forever.Simonhunter Windseeker\"\n ThisCharID=5\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonhunter Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\n",
-["stack"] = "[Interface/AddOns/DataStore/DataStore.lua]:203: in function 'GetCharacterInfoByID'\n[Interface/AddOns/DataStore_Quests/DataStore_Quests.lua]:605: in function <...terface/AddOns/DataStore_Quests/DataStore_Quests.lua:598>\n[tail call]: ?\n[Interface/AddOns/Altoholic/Main.lua]:324: in function 'ListCharsOnQuest'\n[Interface/AddOns/Altoholic/Services/Tooltip.lua]:812: in function <Interface/AddOns/Altoholic/Services/Tooltip.lua:811>\n[C]: in function 'Show'\n[Interface/AddOns/BagSync/wireframe/tooltip.lua]:1472: in function 'TallyUnits'\n[Interface/AddOns/BagSync/wireframe/tooltip.lua]:1724: in function <Interface/AddOns/BagSync/wireframe/tooltip.lua:1703>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:67: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:62>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:87: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:83>\n...[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:148: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:141>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:298: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:245>\n[C]: in function 'securecallfunction'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:242: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:241>\n[tail call]: ?\n[tail call]: ?\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua]:394: in function 'ItemRefSetHyperlink'\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua]:25: in function <...e/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua:6>\n[C]: in function 'SetItemRef'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua]:23: in function <...e/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua:19>\n",
-["session"] = 534,
-["counter"] = 5,
-},
-{
 ["message"] = "Interface/AddOns/Blizzard_GameTooltip/HealthBar.lua:8: attempt to compare local 'value' (a secret number value, while execution tainted by 'Curator')",
 ["time"] = 1795596461,
 ["locals"] = "self=CuratorRestoreTipStatusBar <GameTooltip.xml:9>\nvalue=<secret number>\nsmooth=nil\nr=nil\ng=nil\nb=nil\nmin=<secret number>\nmax=<secret number>\n(*temporary)=<secret number>\n(*temporary)=<secret number>\n(*temporary)=nil\n(*temporary)=nil\n(*temporary)=nil\n(*temporary)=\"attempt to compare local 'value' (a secret number value, while execution tainted by 'Curator')\"\n",
 ["stack"] = "[Interface/AddOns/Blizzard_GameTooltip/HealthBar.lua]:8: in function 'HealthBar_OnValueChanged'\n[*GameTooltip.xml:18_OnValueChanged]:1: in function <[string \"*GameTooltip.xml:18_OnValueChanged\"]:1>\n[C]: in function 'SetValue'\n[Interface/AddOns/Blizzard_GameTooltip/Mainline/GameTooltip.lua]:1069: in function 'ResetUnitHealth'\n[Interface/AddOns/Blizzard_GameTooltip/Mainline/GameTooltip.lua]:1096: in function 'ResetUnitHealth'\n[Interface/AddOns/Blizzard_GameTooltip/Mainline/GameTooltip.lua]:1052: in function 'SetWatch'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataRules.lua]:134: in function 'func'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:56: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:51>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:78: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:74>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:142: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:141>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:298: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:245>\n[C]: in function 'securecallfunction'\n...[Interface/AddOns/Curator/Restore.lua]:102: in function 'IsEnchanter'\n[Interface/AddOns/Curator/UI/Gossip.lua]:80: in function 'Role'\n[Interface/AddOns/Curator/UI/Gossip.lua]:145: in function 'Begin'\n[Interface/AddOns/Curator/UI/Gossip.lua]:215: in function <Interface/AddOns/Curator/UI/Gossip.lua:212>\n[C]: in function 'pcall'\n[Interface/AddOns/Curator/UI/Gossip.lua]:303: in function <Interface/AddOns/Curator/UI/Gossip.lua:302>\n[C]: in function 'Update'\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/GossipFrame.lua]:65: in function 'HandleShow'\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/CustomGossipFrameBase.lua]:53: in function 'HandleOpenEvent'\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/CustomGossipFrameBase.lua]:39: in function <...ard_UIPanels_Game/Mainline/CustomGossipFrameBase.lua:37>\n",
 ["session"] = 535,
 ["counter"] = 34,
+},
+{
+["message"] = "...face/AddOns/DataStore_Talents/API/Specialization.lua:57: attempt to index field 'ref' (a nil value)",
+["time"] = 1795740065,
+["locals"] = "class=\"WARRIOR\"\n(*temporary)=nil\n(*temporary)=\"WARRIOR\"\n(*temporary)=\"attempt to index field 'ref' (a nil value)\"\naddon=<table>{\n name=\"DataStore_Talents\"\n CharacterIdTables=<table>\n ThisCharID=6\n}\n",
+["stack"] = "[Interface/AddOns/DataStore_Talents/API/Specialization.lua]:57: in function <...face/AddOns/DataStore_Talents/API/Specialization.lua:55>\n[Interface/AddOns/DataStore_Talents/API/Specialization.lua]:64: in function <...face/AddOns/DataStore_Talents/API/Specialization.lua:61>\n[tail call]: ?\n[Interface/AddOns/Altoholic_Characters/Frames/Talents.lua]:32: in function 'Update'\n[Interface/AddOns/Altoholic_Characters/TabCharacters.lua]:612: in function 'ShowPanel'\n[Interface/AddOns/Altoholic_Characters/TabCharacters.lua]:682: in function 'Update'\n[Interface/AddOns/Altoholic_Characters/TabCharacters.lua]:92: in function 'func'\n[Interface/AddOns/AddonFactory/Templates/DropDownMenu.lua]:48: in function 'OnClick'\n[*DropDownMenu.xml:142_OnClick]:1: in function <[string \"*DropDownMenu.xml:142_OnClick\"]:1>\n",
+["session"] = 576,
+["counter"] = 3,
+},
+{
+["message"] = "LUA_WARNING: GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Curator'\nLua Taint: Curator\n|cffffd200Stack:|r\n[C]: in function 'secureexecuterange'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1054: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:1050>\n[C]: in function 'pcall'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1050: in function 'InvokeOnAnyEditModeSystemAnchorChanged'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1036: in function 'UpdateLayoutInfo'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:206: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:192>\n",
+["session"] = 577,
+["time"] = 1795748580,
+["counter"] = 9,
+},
+{
+["message"] = "GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Curator'\nLua Taint: Curator",
+["time"] = 1795748580,
+["locals"] = "",
+["stack"] = "[Interface/AddOns/Blizzard_MawBuffs/Blizzard_MawBuffs.lua]:4: in function 'ShouldShowMawBuffs'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ScenarioObjectiveTracker.lua]:187: in function 'LayoutContents'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTrackerModule.lua]:147: in function 'Update'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTrackerContainer.lua]:82: in function 'Update'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTracker.lua]:70: in function <...zzard_ObjectiveTracker/Blizzard_ObjectiveTracker.lua:62>\n[tail call]: ?\n[Interface/AddOns/Blizzard_SharedXML/MixinUtil.lua]:341: in function <Interface/AddOns/Blizzard_SharedXML/MixinUtil.lua:340>\n",
+["session"] = 577,
+["counter"] = 9,
+},
+{
+["message"] = "Interface/AddOns/DataStore/DataStore.lua:203: bad argument #2 to 'strsplit' (string expected, got nil)",
+["time"] = 1795945115,
+["locals"] = "self=<table>{\n ThisCharKey=\"Default.Forever.Simonwarrior Windseeker\"\n ThisCharID=6\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonwarrior Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\nid=7\naddon=<table>{\n ThisCharKey=\"Default.Forever.Simonwarrior Windseeker\"\n ThisCharID=6\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonwarrior Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\n",
+["stack"] = "[Interface/AddOns/DataStore/DataStore.lua]:203: in function 'GetCharacterInfoByID'\n[Interface/AddOns/DataStore_Quests/DataStore_Quests.lua]:605: in function <...terface/AddOns/DataStore_Quests/DataStore_Quests.lua:598>\n[tail call]: ?\n[Interface/AddOns/Altoholic/Main.lua]:324: in function 'ListCharsOnQuest'\n[Interface/AddOns/Altoholic/Services/Tooltip.lua]:812: in function <Interface/AddOns/Altoholic/Services/Tooltip.lua:811>\n[C]: in function 'Show'\n[Interface/AddOns/BagSync/wireframe/tooltip.lua]:1472: in function 'TallyUnits'\n[Interface/AddOns/BagSync/wireframe/tooltip.lua]:1724: in function <Interface/AddOns/BagSync/wireframe/tooltip.lua:1703>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:67: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:62>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:87: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:83>\n...[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:148: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:141>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:298: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:245>\n[C]: in function 'securecallfunction'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:242: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:241>\n[tail call]: ?\n[tail call]: ?\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua]:394: in function 'ItemRefSetHyperlink'\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua]:25: in function <...e/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua:6>\n[C]: in function 'SetItemRef'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua]:23: in function <...e/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua:19>\n",
+["session"] = 614,
+["counter"] = 19,
 },
 },
 }

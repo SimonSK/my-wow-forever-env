@@ -1,7 +1,18 @@
 
 DataStore_Quests_Characters = {
 {
-["lastUpdate"] = 1795590439,
+["QuestHeaders"] = {
+},
+["lastUpdate"] = 1795949448,
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["lastUpdate"] = 1795949672,
 ["QuestHeaders"] = {
 },
 ["Rewards"] = {
@@ -14,7 +25,7 @@ DataStore_Quests_Characters = {
 {
 ["QuestHeaders"] = {
 },
-["lastUpdate"] = 1795591708,
+["lastUpdate"] = 1795949472,
 ["Rewards"] = {
 },
 ["Quests"] = {
@@ -23,7 +34,7 @@ DataStore_Quests_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795591764,
+["lastUpdate"] = 1795949505,
 ["QuestHeaders"] = {
 },
 ["Rewards"] = {
@@ -36,7 +47,7 @@ DataStore_Quests_Characters = {
 {
 ["QuestHeaders"] = {
 },
-["lastUpdate"] = 1795574271,
+["lastUpdate"] = 1795949528,
 ["Rewards"] = {
 },
 ["Quests"] = {
@@ -45,7 +56,7 @@ DataStore_Quests_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795591792,
+["lastUpdate"] = 1795949577,
 ["QuestHeaders"] = {
 },
 ["Rewards"] = {
@@ -58,7 +69,7 @@ DataStore_Quests_Characters = {
 {
 ["QuestHeaders"] = {
 },
-["lastUpdate"] = 1795591670,
+["lastUpdate"] = 1795949551,
 ["Rewards"] = {
 },
 ["Quests"] = {
@@ -67,7 +78,139 @@ DataStore_Quests_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795590983,
+["lastUpdate"] = 1795948835,
+["QuestHeaders"] = {
+},
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["QuestHeaders"] = {
+},
+["lastUpdate"] = 1795949396,
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["QuestHeaders"] = {
+},
+["lastUpdate"] = 1795949424,
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["QuestHeaders"] = {
+},
+["lastUpdate"] = 1795949601,
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["QuestHeaders"] = {
+},
+["lastUpdate"] = 1795949657,
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["QuestHeaders"] = {
+},
+["lastUpdate"] = 1795940206,
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["lastUpdate"] = 1795940257,
+["QuestHeaders"] = {
+},
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["QuestHeaders"] = {
+},
+["lastUpdate"] = 1795690377,
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["lastUpdate"] = 1795897614,
+["QuestHeaders"] = {
+},
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["QuestHeaders"] = {
+},
+["lastUpdate"] = 1795690574,
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["lastUpdate"] = 1795690630,
+["QuestHeaders"] = {
+},
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["QuestHeaders"] = {
+},
+["lastUpdate"] = 1795690689,
+["Rewards"] = {
+},
+["Quests"] = {
+},
+["Emissaries"] = {
+},
+},
+{
+["lastUpdate"] = 1795690739,
 ["QuestHeaders"] = {
 },
 ["Rewards"] = {
@@ -80,53 +223,144 @@ DataStore_Quests_Characters = {
 }
 DataStore_Quests_History = {
 {
-["LastUpdate"] = 1795590443,
-["Size"] = 0,
-["Quests"] = {
-},
-["Build"] = "71091",
-},
-{
-["LastUpdate"] = 1795591712,
-["Build"] = "71091",
+["LastUpdate"] = 1795949453,
+["Build"] = "71139",
 ["Quests"] = {
 },
 ["Size"] = 0,
 },
 {
-["LastUpdate"] = 1795591768,
+["LastUpdate"] = 1795949677,
 ["Size"] = 0,
 ["Quests"] = {
 },
-["Build"] = "71091",
+["Build"] = "71139",
 },
 {
-["LastUpdate"] = 1795574275,
-["Build"] = "71091",
-["Quests"] = {
-},
-["Size"] = 0,
-},
-{
-["LastUpdate"] = 1795591796,
-["Size"] = 0,
-["Quests"] = {
-},
-["Build"] = "71091",
-},
-{
-["LastUpdate"] = 1795591674,
-["Build"] = "71091",
+["LastUpdate"] = 1795949477,
+["Build"] = "71139",
 ["Quests"] = {
 },
 ["Size"] = 0,
 },
 {
-["LastUpdate"] = 1795590987,
+["LastUpdate"] = 1795949509,
 ["Size"] = 0,
 ["Quests"] = {
 },
-["Build"] = "71091",
+["Build"] = "71139",
+},
+{
+["LastUpdate"] = 1795949533,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795949582,
+["Size"] = 0,
+["Quests"] = {
+},
+["Build"] = "71139",
+},
+{
+["LastUpdate"] = 1795949555,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795948839,
+["Size"] = 0,
+["Quests"] = {
+},
+["Build"] = "71139",
+},
+{
+["LastUpdate"] = 1795949400,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795949429,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795949605,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795949661,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795940210,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795940262,
+["Size"] = 0,
+["Quests"] = {
+},
+["Build"] = "71139",
+},
+{
+["LastUpdate"] = 1795690381,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795897619,
+["Size"] = 0,
+["Quests"] = {
+},
+["Build"] = "71139",
+},
+{
+["LastUpdate"] = 1795690577,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795690634,
+["Size"] = 0,
+["Quests"] = {
+},
+["Build"] = "71139",
+},
+{
+["LastUpdate"] = 1795690693,
+["Build"] = "71139",
+["Quests"] = {
+},
+["Size"] = 0,
+},
+{
+["LastUpdate"] = 1795690743,
+["Size"] = 0,
+["Quests"] = {
+},
+["Build"] = "71139",
 },
 }
 DataStore_Quests_Progress = nil
@@ -134,10 +368,10 @@ DataStore_Quests_Dailies = {
 }
 DataStore_Quests_Weeklies = nil
 DataStore_Quests_Colors = {
-["List"] = {
+["Set"] = {
 },
 ["Count"] = 0,
-["Set"] = {
+["List"] = {
 },
 }
 DataStore_Quests_Infos = {

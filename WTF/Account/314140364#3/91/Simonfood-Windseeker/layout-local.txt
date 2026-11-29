@@ -1,11 +1,4 @@
 Version: 1
-Frame: RaidBarFrame
-FrameLevel: 1
-Anchor: LEFT
-X: 106
-Y: 172
-W: 462
-H: 36
 Frame: GRM_CoreFrame
 FrameLevel: 1
 Anchor: CENTER
@@ -15,8 +8,8 @@ W: 600
 H: 535
 Frame: BagnonInventory1
 FrameLevel: 1
-Anchor: RIGHT
-X: -353
-Y: 65
+Anchor: CENTER
+X: 5
+Y: 106
 W: 404
 H: 174

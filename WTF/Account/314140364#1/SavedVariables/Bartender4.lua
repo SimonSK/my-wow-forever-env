@@ -971,13 +971,13 @@ Bartender4DB = {
 },
 },
 ["Simon"] = {
+["version"] = 3,
 ["position"] = {
 ["y"] = 227,
 ["x"] = 296,
 ["point"] = "BOTTOM",
 ["scale"] = 1.25,
 },
-["version"] = 3,
 },
 },
 },

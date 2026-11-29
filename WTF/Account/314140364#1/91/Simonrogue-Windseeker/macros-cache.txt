@@ -103,6 +103,12 @@ VER 3 0100000001000026 "Revealing Strike" "134400"
 /cast Revealing Strike
 /startattack
 END
+VER 3 010000000100002E "Riposte" "134400"
+#showtooltip Riposte
+/cancelaura Blesing of Protection
+/cast Riposte
+/startattack
+END
 VER 3 0100000001000023 "Rupture" "134400"
 #showtooltip Rupture
 /cancelaura Blessing of Protection
@@ -126,6 +132,7 @@ VER 3 0100000001000003 "Sinister Strike" "INV_MISC_QUESTIONMARK"
 #showtooltip Sinister Strike
 /cancelaura Blesing of Protection
 /cast Sinister Strike
+/cast Riposte
 /startattack
 END
 VER 3 0100000001000008 "Slice and Dice" "INV_MISC_QUESTIONMARK"

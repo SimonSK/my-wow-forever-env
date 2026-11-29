@@ -2,7 +2,6 @@ VER 3 0100000001000038 "Battle Shout" "134400"
 #showtooltip Battle Shout
 /cancelaura Blessing of Protection
 /cast Battle Shout
-/startattackk
 END
 VER 3 0100000001000013 "Berserker Rage" "134400"
 #showtooltip Berserker Rage
@@ -32,9 +31,9 @@ VER 3 0100000001000019 "ChallengingShout" "134400"
 /cast Challenging Shout
 END
 VER 3 0100000001000014 "Charge" "134400"
-#showtooltip [help]Intervene;[nocombat]Charge;Intercept
-/cast [help,noform:2]Defensive Stance;[harm,nocombat,noform:1]Battle Stance;[harm,combat,noform:3]Berserker Stance
-/cast [help]Intervene;[nocombat]Charge;Intercept
+#showtooltip [help] Intervene; [nocombat,form:1] Charge; Intercept
+/cast [help,noform:2]Defensive Stance;[harm,combat,noform:3]Berserker Stance
+/cast [help]Intervene;[nocombat,form:1] Charge;Intercept
 /cast Rend
 /startattack
 END
@@ -195,6 +194,7 @@ VER 3 0100000001000031 "Thunder Clap" "134400"
 /cancelaura Blessing of Protection
 /cast [form:3] Battle Stance
 /cast Thunder Clap
+/cast Bloodrage
 /startattack
 END
 VER 3 010000000100000D "Whirlwind" "INV_MISC_QUESTIONMARK"

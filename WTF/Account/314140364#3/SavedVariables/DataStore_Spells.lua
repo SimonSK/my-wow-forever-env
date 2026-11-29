@@ -1,28 +1,7 @@
 
 DataStore_Spells_Characters = {
 {
-["lastUpdate"] = 1795590439,
-["englishClass"] = "WARRIOR",
-["Spells"] = {
-["General"] = {
-332550656,
-5266432,
-1690368,
-331190272,
-5266688,
-5520128,
-20736,
-27392,
-331176192,
-},
-["Arms"] = {
-19968,
-628992,
-},
-},
-},
-{
-["lastUpdate"] = 1795591708,
+["lastUpdate"] = 1795949448,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -43,7 +22,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795591764,
+["lastUpdate"] = 1795949672,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -64,7 +43,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795574271,
+["lastUpdate"] = 1795949472,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -85,7 +64,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795591792,
+["lastUpdate"] = 1795949505,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -106,7 +85,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795591670,
+["lastUpdate"] = 1795949528,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -127,7 +106,305 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795590983,
+["lastUpdate"] = 1795949577,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795949551,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795948835,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+332550656,
+5266432,
+1690368,
+331190272,
+5266688,
+5520128,
+20736,
+27392,
+331176192,
+},
+["Arms"] = {
+19968,
+628992,
+},
+},
+},
+{
+["lastUpdate"] = 1795949396,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795949424,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795949601,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795949657,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795940206,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795940257,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795690377,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795897614,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795690574,
+["englishClass"] = "MAGE",
+["Spells"] = {
+["Frost"] = {
+43008,
+},
+["General"] = {
+1284864,
+1690368,
+5267712,
+1982464,
+331190272,
+322611456,
+1338112,
+20736,
+331176192,
+},
+["Fire"] = {
+34048,
+},
+},
+},
+{
+["lastUpdate"] = 1795690630,
+["englishClass"] = "WARLOCK",
+["Spells"] = {
+["Demonology"] = {
+175872,
+},
+["General"] = {
+1690368,
+1284864,
+322629120,
+5261824,
+331190272,
+5262080,
+20736,
+331176192,
+5262592,
+},
+["Destruction"] = {
+175616,
+},
+},
+},
+{
+["lastUpdate"] = 1795690689,
+["englishClass"] = "WARRIOR",
+["Spells"] = {
+["General"] = {
+1690368,
+5266432,
+332550656,
+331190272,
+27392,
+5520128,
+20736,
+5266688,
+331176192,
+},
+["Arms"] = {
+628992,
+19968,
+},
+},
+},
+{
+["lastUpdate"] = 1795690739,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -149,8 +426,18 @@ DataStore_Spells_Characters = {
 },
 }
 DataStore_Spells_Tabs = {
+["MAGE"] = {
+"General",
+"Frost",
+"Fire",
+},
 ["WARRIOR"] = {
 "General",
 "Arms",
+},
+["WARLOCK"] = {
+"General",
+"Demonology",
+"Destruction",
 },
 }

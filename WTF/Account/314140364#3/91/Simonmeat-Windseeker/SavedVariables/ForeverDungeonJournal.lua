@@ -8,9 +8,30 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["trackerSlots"] = {
 },
+["hearthSpot"] = {
+["y"] = 0.688563346862793,
+["mapID"] = 1454,
+["name"] = "Orgrimmar",
+["x"] = 0.5389666557312012,
+["v"] = 2,
+},
 ["arrowDone"] = {
 },
-["arrowChains"] = {
+["lootFilter"] = {
+["armorTypes"] = {
+},
+["stats"] = {
+},
+["recipes"] = false,
+["schools"] = {
+},
+["matchAll"] = true,
+["resists"] = {
+},
+["weaponTypes"] = {
+},
+["enabled"] = false,
+["classOnly"] = false,
 },
 ["rpgQuests"] = {
 },
@@ -26,20 +47,6 @@ ForeverDungeonJournalCharacterDB = {
 ["runs"] = {
 },
 },
-["lootFilter"] = {
-["armorTypes"] = {
-},
-["stats"] = {
-},
-["recipes"] = false,
-["schools"] = {
-},
-["matchAll"] = true,
-["resists"] = {
-},
-["classOnly"] = false,
-["enabled"] = false,
-["weaponTypes"] = {
-},
+["arrowChains"] = {
 },
 }

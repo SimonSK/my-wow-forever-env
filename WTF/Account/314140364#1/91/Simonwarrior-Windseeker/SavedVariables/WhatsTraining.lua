@@ -8,25 +8,28 @@ WT_PriceFaction = "auto"
 WT_HideWeaponSkillSwitcher = false
 WT_Crafting = {
 ["settings"] = {
-["showMerchantsFavorRecipes"] = false,
 ["showOtherFactionRecipes"] = false,
+["showMerchantsFavorRecipes"] = false,
 ["showReputationRecipes"] = false,
 },
 ["selectedProfessions"] = {
-[186] = true,
 [333] = true,
 [356] = true,
-[185] = true,
 [129] = true,
+[185] = true,
+[186] = true,
 },
 ["expandedProfessions"] = {
 {
+[185] = true,
 },
 {
 },
 {
+[185] = true,
 },
 {
+[185] = true,
 },
 {
 },

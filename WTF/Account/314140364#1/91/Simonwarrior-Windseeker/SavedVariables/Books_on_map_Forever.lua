@@ -8,12 +8,19 @@ BooksOnMapForeverDB = {
 ["minimapIcon"] = {
 ["minimapPos"] = 153.1798277281107,
 },
-["minimapPinSize"] = 14,
-["collected"] = {
-["abecedaire"] = true,
-["tazo"] = true,
-},
 ["folded"] = {
 },
+["collected"] = {
+["tazo"] = true,
+["abecedaire"] = true,
+["baxtan"] = true,
+["arcaniques"] = true,
+["theocritus"] = true,
+["envoutements"] = true,
+["dalaran"] = true,
+["reveurs"] = true,
+["ataeric"] = true,
+},
+["minimapPinSize"] = 14,
 ["sideTab"] = "rewards",
 }

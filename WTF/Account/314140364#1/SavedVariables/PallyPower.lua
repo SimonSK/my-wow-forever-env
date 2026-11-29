@@ -45,8 +45,8 @@ PallyPowerDB = {
 ["frameLocked"] = true,
 ["HideCountText"] = true,
 ["buffDuration"] = false,
-["offsetY"] = 143,
 ["showPlayerButtons"] = false,
+["offsetY"] = 143,
 ["offsetX"] = -400,
 },
 ["minimap"] = {
@@ -105,8 +105,8 @@ PallyPower_SavedPresets = {
 },
 }
 PallyPower_ChanNames = {
-[6] = "CuratorNet",
-[7] = "TrueshotLodge",
+[6] = "TrueshotLodge",
+[7] = "CuratorNet",
 [8] = "TrueshotLodge1413",
 [4] = "Services",
 [5] = "TradeLocal",
