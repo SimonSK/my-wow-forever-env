@@ -1,0 +1,5 @@
+<Bindings>
+	<Binding name="CLICK RaidBarWheelOpen:LeftButton" header="RAIDBAR" category="ADDONS"/>
+	<Binding name="CLICK RaidBarWheelMouseover:LeftButton" category="ADDONS"/>
+	<Binding name="CLICK RaidBarGroundWheelOpen:LeftButton" category="ADDONS"/>
+</Bindings>

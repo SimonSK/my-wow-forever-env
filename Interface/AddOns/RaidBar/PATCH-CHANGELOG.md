@@ -1,3 +1,14 @@
+# Raid Markers 1.2.2
+
+- New: marker wheel. Double-click your target (on the game world, its nameplate or the target frame) out of combat and a ring of the eight raid icons opens under the mouse: click an icon to mark, the centre (it shows your target's portrait) to clear, right-click or click outside to close. Hold the left button on the centre and drag to move the wheel out of the way (out of combat). The wheel grows open from the centre, and icons grow as you hover them. Not run in the game.
+- New: ground marker wheel. Ctrl + double-click the world (in a party or raid) to pick a ground marker; the centre clears all ground markers. Not run in the game.
+- New: key bindings under Options > Key Bindings > Raid Markers: marker wheel for your current target, target mouseover and open the wheel, and the ground marker wheel. These open the wheels in combat too. Not run in the game.
+- New settings: Double-Click Wheel on/off (also a checkbox in the game's Options > AddOns > RaidBar), Wheel Size and Double-Click Speed (click to cycle) in /raidbar settings, plus /raidbar wheel and /raidbar ground to open the wheels at the mouse out of combat. Not run in the game.
+
+# Raid Markers 1.2.1
+
+- Performance: in raids, bursts of roster updates (zone changes, members logging on or off) are handled once, half a second after the burst starts, instead of going over Blizzard's raid frames again for each one. Not run in the game.
+
 # Raid Markers 1.2.0
 
 - Fixed the marker buttons doing nothing for players with the game's "cast on key down" option (ActionButtonUseKeyDown) turned off (reported on CurseForge). The game then only acts when the mouse button is released, and the marker buttons only listened for the press. They now listen for both, like the clear buttons, and the game acts once. Not run in the game.

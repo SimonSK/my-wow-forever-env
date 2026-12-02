@@ -1150,7 +1150,7 @@ end
 -- Settings panel
 -------------------------------------------------------------------------------
 local SF_W   = 280
-local SF_H   = 626
+local SF_H   = 704
 local SF_PAD = 10
 
 local settingsFrame = CreateFrame("Frame", "RaidBarSettingsFrame", UIParent, WithBackdropTemplate())
@@ -1735,6 +1735,34 @@ local skinBtn = SFBtn(SKIN_FOREVER and "Window Style: Forever" or "Window Style:
     RaidBarDB.settingsSkin = SKIN_FOREVER and "default" or "forever"
     StaticPopup_Show("RAIDBAR_SKIN_RELOAD")
 end)
+-- Rows 5-7: marker wheels (RaidBar_Wheel.lua)
+local wheelOnBtn, wheelSizeBtn, wheelSpeedBtn
+local function UpdateWheelButtons()
+    if not wheelOnBtn then return end
+    local W = RaidBarWheels
+    if not W then return end
+    wheelOnBtn.label:SetText(W.IsEnabled() and "Double-Click Wheel: On" or "Double-Click Wheel: Off")
+    wheelSizeBtn.label:SetText(string.format("Wheel Size: %d%%", math.floor(W.GetSize() * 100 + 0.5)))
+    wheelSpeedBtn.label:SetText(string.format("Double-Click Speed: %.2fs", W.GetSpeed()))
+end
+wheelOnBtn = SFBtn("", SF_W - SF_PAD * 2, -600, "LEFT", function()
+    if RaidBarWheels then RaidBarWheels.ToggleEnabled() end
+    UpdateWheelButtons()
+end)
+wheelSizeBtn = SFBtn("", SF_W - SF_PAD * 2, -626, "LEFT", function()
+    if RaidBarWheels then RaidBarWheels.CycleSize() end
+    UpdateWheelButtons()
+end)
+wheelSpeedBtn = SFBtn("", SF_W - SF_PAD * 2, -652, "LEFT", function()
+    if RaidBarWheels then RaidBarWheels.CycleSpeed() end
+    UpdateWheelButtons()
+end)
+Tip(wheelOnBtn, "Marker Wheel",
+    "Double-click your target (or its nameplate) to open a ring of the eight icons under the mouse. Ctrl + double-click the world for ground markers. In combat, use the key bindings (Options > Key Bindings > Raid Markers). Turning this off only stops the double-click; the key bindings and /raidbar wheel still work.")
+Tip(wheelSizeBtn, "Wheel Size", "Click to cycle the size of the marker wheels.")
+Tip(wheelSpeedBtn, "Double-Click Speed", "How quickly the two clicks must follow each other. Click to cycle.")
+settingsFrame:HookScript("OnShow", UpdateWheelButtons)
+
 Tip(skinBtn, "Window Style", "Switch the settings window between the default slate look and the Forever brown and gold look. Needs a UI reload.")
 
 Tip(swapClicksBtn, "Swap Click Buttons",
@@ -1785,7 +1813,7 @@ SlashCmdList["RAIDBAR"] = function(msg)
     -- Copy this line into support reports to identify the addon and client.
     if type(msg) == "string" and msg:match("^%s*(.-)%s*$"):lower() == "version" then
         local getMetadata = (C_AddOns and C_AddOns.GetAddOnMetadata) or GetAddOnMetadata
-        local installedVersion = getMetadata and getMetadata("RaidBar", "Version") or "1.2.0"
+        local installedVersion = getMetadata and getMetadata("RaidBar", "Version") or "1.2.2"
         local clientVersion, clientBuild = "unknown", "unknown"
         if type(GetBuildInfo) == "function" then clientVersion, clientBuild = GetBuildInfo() end
         print("Raid Markers " .. tostring(installedVersion) .. " | WoW " .. tostring(clientVersion) .. " (build " .. tostring(clientBuild) .. ")")
@@ -1819,12 +1847,18 @@ SlashCmdList["RAIDBAR"] = function(msg)
             print("|cFFD8DDE6RaidBar:|r Position |cFFFFAA00unlocked|r.")
         end
 
+    elseif msg == "wheel" then
+        if RaidBarWheels then RaidBarWheels.Toggle("unit") end
+
+    elseif msg == "world" or msg == "ground" then
+        if RaidBarWheels then RaidBarWheels.Toggle("ground") end
+
     elseif msg == "show" then f:Show()
     elseif msg == "hide" then f:Hide()
 
     else
         print("|cFFD8DDE6RaidBar|r — |cFF888888/raidbar|r opens Settings, or:")
-        print("  blizzui | lock | show | hide | reset")
+        print("  blizzui | lock | show | hide | reset | wheel | ground")
     end
 end
 
@@ -1844,6 +1878,13 @@ f:RegisterEvent("PARTY_LEADER_CHANGED")
 f:RegisterEvent("ENCOUNTER_START")
 f:RegisterEvent("ENCOUNTER_END")
 
+local rosterRefreshPending = false
+local function RunRosterRefresh()
+    rosterRefreshPending = false
+    ApplyBlizzRaidUI()
+    RefreshBarVisibility()
+end
+
 f:SetScript("OnEvent", function(self, event)
     if event == "ADDON_LOADED" then
         ApplyBlizzRaidUI()
@@ -1857,8 +1898,15 @@ f:SetScript("OnEvent", function(self, event)
         encounterActive = false
         RefreshBarVisibility()
         return
-    elseif event == "GROUP_ROSTER_UPDATE" or event == "PLAYER_ENTERING_WORLD"
-        or event == "PARTY_LEADER_CHANGED" then
+    elseif event == "GROUP_ROSTER_UPDATE" then
+        -- Raids send these in bursts (every zone change, log on or off); handle a burst once,
+        -- half a second after it starts, instead of re-walking Blizzard's raid frames each time.
+        if not rosterRefreshPending then
+            rosterRefreshPending = true
+            C_Timer.After(0.5, RunRosterRefresh)
+        end
+        return
+    elseif event == "PLAYER_ENTERING_WORLD" or event == "PARTY_LEADER_CHANGED" then
         ApplyBlizzRaidUI()
         RefreshBarVisibility()
         return
@@ -1979,11 +2027,26 @@ do
         groupLbl:SetPoint("LEFT", groupCb, "RIGHT", 4, 0)
         groupLbl:SetText("Hide bar unless in a party or raid")
 
+        -- Marker wheel (RaidBar_Wheel.lua): the double-click that opens it
+        local wheelCb = CreateFrame("CheckButton", nil, panel, "UICheckButtonTemplate")
+        wheelCb:SetPoint("TOPLEFT", groupCb, "BOTTOMLEFT", 0, -8)
+        wheelCb:SetChecked(not RaidBarWheels or RaidBarWheels.IsEnabled())
+        wheelCb:SetScript("OnClick", function(self)
+            if RaidBarWheels and self:GetChecked() ~= RaidBarWheels.IsEnabled() then
+                RaidBarWheels.ToggleEnabled()
+            end
+            if UpdateWheelButtons then UpdateWheelButtons() end
+        end)
+        local wheelLbl = panel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+        wheelLbl:SetPoint("LEFT", wheelCb, "RIGHT", 4, 0)
+        wheelLbl:SetText("Open the marker wheel when double-clicking a target (key bindings still work)")
+
         -- The settings window changes the same options; show their current state.
         panel:SetScript("OnShow", function()
             autoShowCb:SetChecked(DB("encounterAutoShow") == true)
             leadAssistCb:SetChecked(IsLeaderAssistVisibilityEnabled())
             groupCb:SetChecked(IsGroupVisibilityEnabled())
+            wheelCb:SetChecked(not RaidBarWheels or RaidBarWheels.IsEnabled())
         end)
 
         if HAS_SETTINGS_API then
