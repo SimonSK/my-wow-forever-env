@@ -44,6 +44,7 @@
 				["0.55:0.25:0.51:0.49:0.43:0.67:0.56:0.70:0.68:0.68"] = 659, -- Aerie Peak, Ironforge, Stormwind, Lakeshire, Farholde Keep
 				["0.55:0.25:0.57:0.32:0.59:0.52:0.68:0.68:0.56:0.70"] = 560, -- Aerie Peak, Refuge Pointe, Thelsamar, Farholde Keep, Lakeshire
 				["0.55:0.25:0.57:0.32:0.59:0.52:0.68:0.68:0.58:0.65"] = 552, -- Aerie Peak, Refuge Pointe, Thelsamar, Farholde Keep, Morgan's Vigil
+				["0.55:0.25:0.48:0.30:0.49:0.44:0.59:0.52:0.68:0.68"] = 522, -- Aerie Peak, Southshore, Menethil Harbor, Thelsamar, Farholde Keep
 
 				-- Alliance: Booty Bay (Stranglethorn Vale)
 				["0.43:0.93:0.41:0.75"] = 181, -- Booty Bay, Sentinel Hill
@@ -74,6 +75,7 @@
 				["0.43:0.93:0.51:0.75:0.56:0.70:0.68:0.68:0.59:0.52:0.57:0.32"] = 696, -- Booty Bay, Darkshire, Lakeshire, Farholde Keep, Thelsamar, Refuge Pointe (new)
 				["0.43:0.93:0.51:0.75:0.56:0.70:0.68:0.68:0.59:0.52"] = 534, -- Booty Bay, Darkshire, Lakeshire, Farholde Keep, Thelsamar
 				["0.43:0.93:0.51:0.75:0.56:0.70:0.68:0.68:0.59:0.52:0.57:0.32:0.55:0.25"] = 768, -- Booty Bay, Darkshire, Lakeshire, Farholde Keep, Thelsamar, Refuge Pointe, Aerie Peak
+				["0.43:0.93:0.41:0.75:0.56:0.70:0.68:0.68"] = 443, -- Booty Bay, Sentinel Hill, Lakeshire, Farholde Keep
 
 				-- Alliance: Chillwind Camp (Western Plaguelands)
 				["0.52:0.22:0.51:0.49:0.43:0.67:0.43:0.93"] = 662, -- Chillwind Camp, Ironforge, Stormwind, Booty Bay
@@ -197,6 +199,7 @@
 				["0.56:0.70:0.68:0.68:0.59:0.52:0.57:0.32:0.55:0.25"] = 538, -- Lakeshire, Farholde Keep, Thelsamar, Refuge Pointe, Aerie Peak
 				["0.56:0.70:0.68:0.68:0.59:0.52:0.49:0.44:0.48:0.30:0.55:0.25"] = 626, -- Lakeshire, Farholde Keep, Thelsamar, Menethil Harbor, Southshore, Aerie Peak
 				["0.56:0.70:0.68:0.68:0.59:0.52:0.57:0.32:0.55:0.25:0.70:0.16"] = 700, -- Lakeshire, Farholde Keep, Thelsamar, Refuge Pointe, Aerie Peak, Light's Hope Chapel
+				["0.56:0.70:0.68:0.68:0.59:0.52:0.57:0.32:0.55:0.25:0.52:0.22"] = 588, -- Lakeshire, Farholde Keep, Thelsamar, Refuge Pointe, Aerie Peak, Chillwind Camp
 
 				-- Alliance: Light's Hope Chapel (Eastern Plaguelands)
 				["0.70:0.16:0.51:0.49:0.43:0.67:0.43:0.93"] = 771, -- Light's Hope Chapel, Ironforge, Stormwind, Booty Bay
@@ -420,6 +423,8 @@
 				["0.48:0.30:0.57:0.32:0.59:0.52:0.68:0.68"] = 428, -- Southshore, Refuge Pointe, Thelsamar, Farholde Keep (new)
 				["0.48:0.30:0.49:0.44:0.51:0.49:0.51:0.57:0.58:0.65:0.61:0.78"] = 497, -- Southshore, Menethil Harbor, Ironforge, Thorium Point, Morgan's Vigil, Nethergarde Keep
 				["0.48:0.30:0.49:0.44:0.59:0.52:0.68:0.68"] = 457, -- Southshore, Menethil Harbor, Thelsamar, Farholde Keep
+				["0.48:0.30:0.51:0.49:0.43:0.67:0.43:0.93"] = 603, -- Southshore, Ironforge, Stormwind, Booty Bay
+				["0.48:0.30:0.57:0.32:0.59:0.52:0.68:0.68:0.58:0.65"] = 550, -- Southshore, Refuge Pointe, Thelsamar, Farholde Keep, Morgan's Vigil
 
 				-- Alliance: Stormwind (Elwynn Forest)
 				["0.43:0.67:0.43:0.93"] = 245, -- Stormwind, Booty Bay
@@ -501,6 +506,7 @@
 				["0.51:0.57:0.58:0.65:0.43:0.67:0.51:0.75"] = 322, -- Thorium Point, Morgan's Vigil, Stormwind, Darkshire
 				["0.51:0.57:0.51:0.49:0.59:0.52:0.68:0.68"] = 333, -- Thorium Point, Ironforge, Thelsamar, Farholde Keep
 				["0.51:0.57:0.58:0.65:0.68:0.68"] = 193, -- Thorium Point, Morgan's Vigil, Farholde Keep
+				["0.51:0.57:0.51:0.49:0.43:0.67:0.56:0.70:0.68:0.68"] = 487, -- Thorium Point, Ironforge, Stormwind, Lakeshire, Farholde Keep
 
 				-- Alliance: Farholde Keep
 				["0.68:0.68:0.56:0.70"] = 131, -- Farholde Keep, Lakeshire
@@ -528,6 +534,7 @@
 				["0.68:0.68:0.59:0.52:0.51:0.49:0.51:0.57"] = 325, -- Farholde Keep, Thelsamar, Ironforge, Thorium Point
 				["0.68:0.68:0.58:0.65:0.51:0.57:0.51:0.49:0.49:0.44:0.48:0.30"] = 480, -- Farholde Keep, Morgan's Vigil, Thorium Point, Ironforge, Menethil Harbor, Southshore
 				["0.68:0.68:0.59:0.52:0.57:0.32:0.55:0.25:0.70:0.16"] = 568, -- Farholde Keep, Thelsamar, Refuge Pointe, Aerie Peak, Light's Hope Chapel
+				["0.68:0.68:0.59:0.52:0.49:0.44:0.48:0.30:0.52:0.22"] = 503, -- Farholde Keep, Thelsamar, Menethil Harbor, Southshore, Chillwind Camp
 
 			},
 
@@ -580,6 +587,7 @@
 				["0.46:0.40:0.43:0.25:0.40:0.51:0.64:0.67:0.60:0.81:0.50:0.76"] = 1006, -- Astranaar, Auberdine, Nijel's Point, Theramore, Gadgetzan, Marshal's Refuge
 				["0.46:0.40:0.43:0.25:0.40:0.51:0.64:0.67:0.48:0.70"] = 908, -- Astranaar, Auberdine, Nijel's Point, Theramore, Thalanaar
 				["0.46:0.40:0.61:0.40:0.65:0.23:0.57:0.33"] = 408, -- Astranaar, Talrendis Point, Everlook, Tainted Foothills
+				["0.46:0.40:0.61:0.40:0.65:0.23:0.57:0.33:0.59:0.30"] = 445, -- Astranaar, Talrendis Point, Everlook, Tainted Foothills, Summit of Eternity
 
 				-- Alliance: Auberdine (Darkshore)
 				["0.43:0.25:0.61:0.40:0.61:0.55:0.64:0.67:0.60:0.81"] = 689, -- Auberdine, Talrendis Point, Ratchet, Theramore, Gadgetzan
@@ -617,6 +625,7 @@
 				["0.43:0.25:0.55:0.21:0.65:0.23:0.57:0.33:0.59:0.30"] = 399, -- Auberdine, Moonglade, Everlook, Tainted Foothills, Summit of Eternity
 				["0.43:0.25:0.55:0.21:0.65:0.23:0.57:0.33"] = 362, -- Auberdine, Moonglade, Everlook, Tainted Foothills
 				["0.43:0.25:0.53:0.26:0.65:0.23:0.57:0.33:0.59:0.30"] = 409, -- Auberdine, Talonbranch Glade, Everlook, Tainted Foothills, Summit of Eternity
+				["0.43:0.25:0.53:0.26:0.65:0.23:0.57:0.33"] = 373, -- Auberdine, Talonbranch Glade, Everlook, Tainted Foothills
 
 				-- Alliance: Cenarion Hold (Silithus)
 				["0.42:0.79:0.60:0.81"] = 189, -- Cenarion Hold, Gadgetzan
@@ -649,6 +658,7 @@
 				["0.42:0.79:0.60:0.81:0.64:0.67:0.40:0.51:0.43:0.25:0.55:0.21"] = 1101, -- Cenarion Hold, Gadgetzan, Theramore, Nijel's Point, Auberdine, Moonglade
 				["0.42:0.79:0.60:0.81:0.64:0.67:0.40:0.51:0.43:0.25:0.53:0.26:0.65:0.23:0.57:0.33"] = 1323, -- Cenarion Hold, Gadgetzan, Theramore, Nijel's Point, Auberdine, Talonbranch Glade, Everlook, Tainted Foothills
 				["0.42:0.79:0.60:0.81:0.64:0.67:0.61:0.40:0.65:0.23:0.57:0.33"] = 836, -- Cenarion Hold, Gadgetzan, Theramore, Talrendis Point, Everlook, Tainted Foothills
+				["0.42:0.79:0.60:0.81:0.64:0.67:0.61:0.40:0.65:0.23:0.57:0.33:0.59:0.30"] = 873, -- Cenarion Hold, Gadgetzan, Theramore, Talrendis Point, Everlook, Tainted Foothills, Summit of Eternity
 
 				-- Alliance: Everlook (Winterspring)
 				["0.65:0.23:0.55:0.21"] = 122, -- Everlook, Moonglade
@@ -741,6 +751,9 @@
 				["0.31:0.69:0.42:0.79:0.60:0.81:0.64:0.67:0.61:0.40"] = 728, -- Feathermoon, Cenarion Hold, Gadgetzan, Theramore, Talrendis Point
 				["0.31:0.69:0.48:0.70:0.64:0.67:0.61:0.40:0.65:0.23:0.57:0.33:0.59:0.30"] = 844, -- Feathermoon, Thalanaar, Theramore, Talrendis Point, Everlook, Tainted Foothills, Summit of Eternity
 				["0.31:0.69:0.43:0.25:0.61:0.40:0.61:0.55"] = 901, -- Feathermoon, Auberdine, Talrendis Point, Ratchet
+				["0.31:0.69:0.48:0.70:0.64:0.67:0.61:0.40:0.65:0.23:0.57:0.33"] = 807, -- Feathermoon, Thalanaar, Theramore, Talrendis Point, Everlook, Tainted Foothills
+				["0.31:0.69:0.40:0.51:0.64:0.67:0.60:0.81:0.50:0.76"] = 794, -- Feathermoon, Nijel's Point, Theramore, Gadgetzan, Marshal's Refuge
+				["0.31:0.69:0.43:0.25:0.55:0.21:0.65:0.23:0.57:0.33:0.59:0.30"] = 866, -- Feathermoon, Auberdine, Moonglade, Everlook, Tainted Foothills, Summit of Eternity
 
 				-- Alliance: Gadgetzan (Tanaris)
 				["0.60:0.81:0.50:0.76"] = 104, -- Gadgetzan, Marshal's Refuge
@@ -837,6 +850,8 @@
 				["0.50:0.76:0.60:0.81:0.64:0.67:0.61:0.40:0.65:0.23:0.57:0.33:0.59:0.30"] = 788, -- Marshal's Refuge, Gadgetzan, Theramore, Talrendis Point, Everlook, Tainted Foothills, Summit of Eternity
 				["0.50:0.76:0.60:0.81:0.64:0.67:0.61:0.40:0.65:0.23:0.53:0.26"] = 793, -- Marshal's Refuge, Gadgetzan, Theramore, Talrendis Point, Everlook, Talonbranch Glade
 				["0.50:0.76:0.60:0.81:0.64:0.67:0.61:0.40:0.65:0.23:0.57:0.33"] = 752, -- Marshal's Refuge, Gadgetzan, Theramore, Talrendis Point, Everlook, Tainted Foothills
+				["0.50:0.76:0.60:0.81:0.64:0.67:0.40:0.51:0.43:0.25:0.55:0.21:0.65:0.23:0.57:0.33"] = 1227, -- Marshal's Refuge, Gadgetzan, Theramore, Nijel's Point, Auberdine, Moonglade, Everlook, Tainted Foothills
+				["0.50:0.76:0.60:0.81:0.64:0.67:0.61:0.40:0.43:0.25:0.42:0.16"] = 876, -- Marshal's Refuge, Gadgetzan, Theramore, Talrendis Point, Auberdine, Rut'theran Village
 
 				-- Alliance: Moonglade (Moonglade)
 				["0.55:0.21:0.43:0.25:0.31:0.69"] = 614, -- Moonglade, Auberdine, Feathermoon
@@ -917,6 +932,9 @@
 				["0.40:0.51:0.31:0.69:0.48:0.70:0.60:0.81"] = 558, -- Nijel's Point, Feathermoon, Thalanaar, Gadgetzan
 				["0.40:0.51:0.64:0.67:0.60:0.81:0.42:0.79"] = 661, -- Nijel's Point, Theramore, Gadgetzan, Cenarion Hold
 				["0.40:0.51:0.43:0.25:0.53:0.26:0.65:0.23"] = 574, -- Nijel's Point, Auberdine, Talonbranch Glade, Everlook
+				["0.40:0.51:0.64:0.67:0.61:0.40:0.46:0.40"] = 692, -- Nijel's Point, Theramore, Talrendis Point, Astranaar
+				["0.40:0.51:0.43:0.25:0.55:0.21:0.65:0.23:0.57:0.33:0.59:0.30"] = 681, -- Nijel's Point, Auberdine, Moonglade, Everlook, Tainted Foothills, Summit of Eternity
+				["0.40:0.51:0.43:0.25:0.55:0.21:0.65:0.23:0.57:0.33"] = 644, -- Nijel's Point, Auberdine, Moonglade, Everlook, Tainted Foothills
 
 				-- Alliance: Ratchet (The Barrens)
 				["0.61:0.55:0.64:0.67:0.60:0.81"] = 261, -- Ratchet, Theramore, Gadgetzan
@@ -967,6 +985,7 @@
 				["0.61:0.55:0.61:0.40:0.65:0.23:0.53:0.26"] = 434, -- Ratchet, Talrendis Point, Everlook, Talonbranch Glade
 				["0.61:0.55:0.61:0.40:0.65:0.23:0.57:0.33"] = 392, -- Ratchet, Talrendis Point, Everlook, Tainted Foothills
 				["0.61:0.55:0.61:0.40:0.65:0.23:0.57:0.33:0.59:0.30"] = 429, -- Ratchet, Talrendis Point, Everlook, Tainted Foothills, Summit of Eternity
+				["0.61:0.55:0.61:0.40:0.46:0.40:0.39:0.40:0.40:0.51:0.31:0.69:0.48:0.70"] = 949, -- Ratchet, Talrendis Point, Astranaar, Stonetalon Peak, Nijel's Point, Feathermoon, Thalanaar
 
 				-- Alliance: Rut'theran Village (Teldrassil)
 				["0.42:0.16:0.43:0.25:0.61:0.40:0.61:0.55:0.64:0.67:0.60:0.81"] = 774, -- Rut'theran Village, Auberdine, Talrendis Point, Ratchet, Theramore, Gadgetzan
@@ -1064,6 +1083,9 @@
 				["0.57:0.33:0.65:0.23:0.61:0.40:0.61:0.55:0.64:0.67:0.48:0.70"] = 418, -- Tainted Foothills, Everlook, Talrendis Point, Ratchet, Theramore, Thalanaar
 				["0.57:0.33:0.65:0.23:0.55:0.21:0.43:0.25:0.40:0.51"] = 407, -- Tainted Foothills, Everlook, Moonglade, Auberdine, Nijel's Point
 				["0.57:0.33:0.65:0.23:0.61:0.40:0.61:0.55:0.64:0.67:0.60:0.81:0.50:0.76:0.42:0.79"] = 532, -- Tainted Foothills, Everlook, Talrendis Point, Ratchet, Theramore, Gadgetzan, Marshal's Refuge, Cenarion Hold
+				["0.57:0.33:0.65:0.23:0.55:0.21:0.43:0.25:0.46:0.40"] = 338, -- Tainted Foothills, Everlook, Moonglade, Auberdine, Astranaar
+				["0.57:0.33:0.65:0.23:0.55:0.21:0.43:0.25:0.40:0.51:0.64:0.67:0.60:0.81"] = 684, -- Tainted Foothills, Everlook, Moonglade, Auberdine, Nijel's Point, Theramore, Gadgetzan
+				["0.57:0.33:0.65:0.23:0.55:0.21:0.43:0.25:0.31:0.69:0.48:0.70"] = 608, -- Tainted Foothills, Everlook, Moonglade, Auberdine, Feathermoon, Thalanaar
 
 				-- Alliance: Talonbranch Glade (Felwood)
 				["0.53:0.26:0.55:0.21"] = 68, -- Talonbranch Glade, Moonglade
@@ -1175,6 +1197,7 @@
 				["0.48:0.70:0.64:0.67:0.61:0.40:0.65:0.23:0.57:0.33"] = 653, -- Thalanaar, Theramore, Talrendis Point, Everlook, Tainted Foothills
 				["0.48:0.70:0.31:0.69:0.43:0.25:0.39:0.40"] = 826, -- Thalanaar, Feathermoon, Auberdine, Stonetalon Peak
 				["0.48:0.70:0.64:0.67:0.61:0.40:0.65:0.23:0.53:0.26"] = 694, -- Thalanaar, Theramore, Talrendis Point, Everlook, Talonbranch Glade
+				["0.48:0.70:0.64:0.67:0.61:0.40:0.65:0.23:0.57:0.33:0.59:0.30"] = 690, -- Thalanaar, Theramore, Talrendis Point, Everlook, Tainted Foothills, Summit of Eternity
 
 				-- Alliance: Theramore (Dustwallow Marsh)
 				["0.64:0.67:0.60:0.81"] = 157, -- Theramore, Gadgetzan
@@ -1238,6 +1261,14 @@
 				["0.59:0.30:0.57:0.33:0.65:0.23:0.55:0.21:0.43:0.25:0.31:0.69:0.48:0.70"] = 646, -- Summit of Eternity, Tainted Foothills, Everlook, Moonglade, Auberdine, Feathermoon, Thalanaar
 				["0.59:0.30:0.57:0.33:0.65:0.23:0.61:0.40:0.61:0.55:0.64:0.67:0.48:0.70"] = 455, -- Summit of Eternity, Tainted Foothills, Everlook, Talrendis Point, Ratchet, Theramore, Thalanaar
 				["0.59:0.30:0.57:0.33:0.65:0.23:0.61:0.40:0.46:0.40"] = 308, -- Summit of Eternity, Tainted Foothills, Everlook, Talrendis Point, Astranaar
+				["0.59:0.30:0.57:0.33:0.65:0.23:0.53:0.26:0.43:0.25"] = 287, -- Summit of Eternity, Tainted Foothills, Everlook, Talonbranch Glade, Auberdine
+				["0.59:0.30:0.57:0.33:0.65:0.23:0.53:0.26"] = 186, -- Summit of Eternity, Tainted Foothills, Everlook, Talonbranch Glade
+				["0.59:0.30:0.57:0.33:0.65:0.23:0.61:0.40:0.61:0.55:0.64:0.67:0.60:0.81:0.50:0.76:0.42:0.79"] = 569, -- Summit of Eternity, Tainted Foothills, Everlook, Talrendis Point, Ratchet, Theramore, Gadgetzan, Marshal's Refuge, Cenarion Hold
+				["0.59:0.30:0.57:0.33:0.65:0.23:0.55:0.21:0.43:0.25:0.40:0.51"] = 444, -- Summit of Eternity, Tainted Foothills, Everlook, Moonglade, Auberdine, Nijel's Point
+				["0.59:0.30:0.57:0.33:0.65:0.23:0.53:0.26:0.43:0.25:0.42:0.16"] = 338, -- Summit of Eternity, Tainted Foothills, Everlook, Talonbranch Glade, Auberdine, Rut'theran Village
+				["0.59:0.30:0.57:0.33:0.65:0.23:0.55:0.21:0.43:0.25:0.40:0.51:0.64:0.67:0.61:0.55"] = 697, -- Summit of Eternity, Tainted Foothills, Everlook, Moonglade, Auberdine, Nijel's Point, Theramore, Ratchet
+				["0.59:0.30:0.57:0.33:0.65:0.23:0.53:0.26:0.43:0.25:0.40:0.51"] = 462, -- Summit of Eternity, Tainted Foothills, Everlook, Talonbranch Glade, Auberdine, Nijel's Point
+				["0.59:0.30:0.57:0.33:0.65:0.23:0.55:0.21:0.43:0.25:0.46:0.40"] = 375, -- Summit of Eternity, Tainted Foothills, Everlook, Moonglade, Auberdine, Astranaar
 
 			},
 
