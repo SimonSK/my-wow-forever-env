@@ -13,10 +13,13 @@ local QuestieCorrections = QuestieLoader:ImportModule("QuestieCorrections")
 local l10n = QuestieLoader:ImportModule("l10n")
 
 QuestieCorrections.itemObjectiveFirst[92682] = true
+QuestieCorrections.itemObjectiveFirst[93404] = true
 QuestieCorrections.killCreditObjectiveFirst[94489] = true
 QuestieCorrections.objectObjectiveFirst[95885] = true
+QuestieCorrections.itemObjectiveFirst[96018] = true
 QuestieCorrections.itemObjectiveFirst[97277] = true
 QuestieCorrections.itemObjectiveFirst[97485] = true
+QuestieCorrections.itemObjectiveFirst[97663] = true
 QuestieCorrections.killCreditObjectiveFirst[98386] = true
 
 -- Static Corrections: shared by all characters and folded in during Generation.
@@ -335,6 +338,9 @@ function ForeverQuestFixes:LoadDynamic()
         [91907] = { -- A Sealed Crate
             [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
         },
+        [93862] = { -- Crate Return
+            [questKeys.zoneOrSort] = zoneIDs.THE_BARRENS,
+        },
         [97286] = { -- Research Access
             [questKeys.startedBy] = {{211022}},
             [questKeys.finishedBy] = {{211022}},
@@ -636,6 +642,9 @@ function ForeverQuestFixes:LoadDynamic()
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [91907] = { -- A Sealed Crate
+            [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
+        },
+        [93862] = { -- Crate Return
             [questKeys.zoneOrSort] = zoneIDs.REDRIDGE_MOUNTAINS,
         },
         [97286] = { -- Research Access
