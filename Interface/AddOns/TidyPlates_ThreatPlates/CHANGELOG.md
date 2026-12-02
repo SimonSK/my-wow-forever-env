@@ -1,10 +1,8 @@
-# 13.3.9 (2026-11-22)
+# 13.3.12 (2026-12-01)
 
-* Removed the chat message that auras can only be shown after combat has ended, as it was shown too often.
-* Removed the options for coloring healthbars and names by target markers on Retail and WoW Forever, as WoW keeps target markers secret from addons there [Comment #8679137].
-* Fixed Lua errors when logging out or reloading the UI while another addon changes WoW settings (CVars) during logout.
-* Fixed a bug where the quest widget showed quest objectives of group members as the player's own, e.g., still showing the quest indicator after completing the quest.
-* Fixed a bug where the quest widget did not show quest indicators in instances on WoW Forever (now without the quest progress there).
-* Fixed a bug where an aura area anchored to another aura area was not positioned at its edge on Retail and WoW Forever, e.g., buffs overlapping debuffs.
-* Fixed Lua errors after anchoring buffs, debuffs and crowd control to each other in a circle, as the options did not prevent this.
-* Fixed a bug where combo points were not shown on a target that only became attackable after its nameplate appeared, e.g., an enemy leaving stealth to attack.
+* Fixed a bug where changes to the size, textures and font of the resource bar were only applied after reloading the UI [PR GH-792 by kirkwor].
+* Fixed a bug where class icons and icons of custom nameplates were shown too large with Masque after reloading the UI until the options were opened [PR GH-792 by kirkwor].
+* Fixed a bug where released versions printed debug messages to the chat and enabled debug commands [PR GH-792 by kirkwor].
+* Fixed a bug where custom nameplates showed a question mark icon instead of the entered icon after enabling and disabling "Automatic Icon".
+* Changed the automatic role detection on WoW Forever to detect Shamans with Rockbiter Weapon as tanks [Comment #100002517].
+* Updated TOC version for Patch 12.1.7 for WoW Mainline.
