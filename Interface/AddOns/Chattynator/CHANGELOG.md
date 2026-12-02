@@ -1,6 +1,7 @@
 # Chattynator
 
-## [241](https://github.com/TheMouseNest/Chattynator/tree/241) (2026-11-22)
-[Full Changelog](https://github.com/TheMouseNest/Chattynator/compare/240...241) 
+## [244](https://github.com/TheMouseNest/Chattynator/tree/244) (2026-12-01)
+[Full Changelog](https://github.com/TheMouseNest/Chattynator/compare/243...244) 
 
-- Fix visibility  
+- Update toc for 12.1.7  
+- Fix closing /chatty config window in combat  
