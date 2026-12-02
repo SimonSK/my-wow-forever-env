@@ -1,5 +1,6 @@
 local AddonName,SAO=...
 local Module="custom"
+local EnumComboPoints=Enum and Enum.PowerType and Enum.PowerType.ComboPoints or 4
 local HASH_CUSTOM_ACTIVATED=0x20000000
 local HASH_CUSTOM_DEACTIVATED=0x40000000
 local HASH_CUSTOM_MASK=0x60000000
@@ -139,3 +140,187 @@ macro={
 getCondition=nil,
 },
 })
+SAO.VariableHelpers.custom={
+createPropForTargetableEnemy=function()
+return {
+isActivated=function(bucket,state)
+state.canAttack=UnitCanAttack("player", "target")
+if not canaccessvalue(state.canAttack)then
+state.canAttack=true
+end
+state.isAlive=not UnitIsDead("target")
+if not canaccessvalue(state.isAlive)then
+state.isAlive=true
+end
+return state.canAttack and state.isAlive
+end,
+events={
+["PLAYER_TARGET_CHANGED"]=function(bucket,state)
+local isActivated=bucket.custom.isActivated(bucket,state)
+bucket:setCustom(isActivated)
+end,
+[{"UNIT_HEALTH", "target"}]=function(bucket,state,unitID)
+if canaccessvalue(UnitIsDead("target")) and UnitIsDead("target")then
+state.isAlive=false
+bucket:setCustom(false)
+end
+end,
+[{"UNIT_FACTION", "target"}]=function(bucket,state,unitID)
+state.canAttack=UnitCanAttack("player", "target")
+if not canaccessvalue(state.canAttack)then
+state.canAttack=true
+end
+bucket:setCustom(state.canAttack and state.isAlive)
+end,
+},
+}
+end,
+createPropForExorcim=function()
+return {
+isActivated=function(bucket,state)
+state.canAttack=UnitCanAttack("player", "target")
+if not canaccessvalue(state.canAttack)then
+state.canAttack=true
+end
+local creatureType=select(2,UnitCreatureType("target"))
+if canaccessvalue(creatureType)then
+state.isDemonOrUndead=creatureType==3 or creatureType==6
+else
+state.isDemonOrUndead=false
+end
+state.isAlive=not UnitIsDead("target")
+if not canaccessvalue(state.isAlive)then
+state.isAlive=true
+end
+return state.canAttack and state.isDemonOrUndead and state.isAlive
+end,
+events={
+["PLAYER_TARGET_CHANGED"]=function(bucket,state)
+local isActivated=bucket.custom.isActivated(bucket,state)
+bucket:setCustom(isActivated)
+end,
+[{"UNIT_HEALTH", "target"}]=function(bucket,state,unitID)
+if canaccessvalue(UnitIsDead("target")) and UnitIsDead("target")then
+state.isAlive=false
+bucket:setCustom(false)
+end
+end,
+[{"UNIT_FACTION", "target"}]=function(bucket,state,unitID)
+state.canAttack=UnitCanAttack("player", "target")
+if not canaccessvalue(state.canAttack)then
+state.canAttack=true
+end
+bucket:setCustom(state.canAttack and state.isDemonOrUndead and state.isAlive)
+end,
+},
+}
+end,
+createPropForPlayerParry=function(counterSpellIDs,maxDuration)
+return {
+isActivated=function(bucket,state)
+return state.parried==true
+end,
+events={
+[{"UNIT_COMBAT", "player"}]=function(bucket,state,unitTarget,action)
+if issecretvalue and (issecretvalue(unitTarget) or issecretvalue(action))then
+return
+end
+if action=="PARRY" then
+SAO:Debug(Module, "Parry-counter triggered by parry")
+if state.parryTimer then
+state.parryTimer:Cancel()
+end
+state.parried=true
+bucket:setCustom(true)
+state.parryTimer=C_Timer.NewTimer(maxDuration,function()
+state.parried=false
+bucket:setCustom(false)
+end)
+end
+end,
+[{"UNIT_SPELLCAST_SENT", "player"}]=function(bucket,state,unitTarget,target,castGUID,spellID)
+if issecretvalue and (issecretvalue(unitTarget) or issecretvalue(spellID))then
+return
+end
+if counterSpellIDs[spellID] then
+SAO:Debug(Module, "Parry-counter reset due to spell cast")
+if state.parryTimer then
+state.parryTimer:Cancel()
+end
+state.parried=false
+bucket:setCustom(false)
+end
+end,
+["PLAYER_DEAD"]=function(bucket,state)
+SAO:Debug(Module, "Parry-counter reset due to player death")
+if state.parryTimer then
+state.parryTimer:Cancel()
+end
+state.parried=false
+bucket:setCustom(false)
+end,
+},
+}
+end,
+createPropForOverpower=function(overpowerSpellIDs,maxDuration)
+return {
+isActivated=function(bucket,state)
+return state.overpowered==true
+end,
+events={
+[{"UNIT_POWER_UPDATE", "player"}]=function(bucket,state,unitTarget,powerType)
+if issecretvalue and (issecretvalue(unitTarget) or issecretvalue(powerType))then
+return
+end
+if powerType~="COMBO_POINTS" then
+return
+end
+local cp=UnitPower("player",EnumComboPoints)
+local nbComboPoints
+if canaccessvalue(cp) and type(cp)=='number' then
+nbComboPoints=cp
+else
+nbComboPoints=state.nbComboPoints or 0
+end
+local previousComboPoints=state.nbComboPoints or 0
+if nbComboPoints==previousComboPoints then
+return
+end
+local hasWonComboPoints=nbComboPoints > previousComboPoints
+local hasResetComboPoints=nbComboPoints==0 and previousComboPoints~=0
+state.nbComboPoints=nbComboPoints
+if hasWonComboPoints then
+SAO:Debug(Module, "Combo points increased,meaning Overpower is available")
+if state.overpowerTimer then
+state.overpowerTimer:Cancel()
+end
+state.overpowered=true
+bucket:setCustom(true)
+state.overpowerTimer=C_Timer.NewTimer(maxDuration,function()
+state.overpowered=false
+bucket:setCustom(false)
+end)
+return
+end
+if hasResetComboPoints then
+SAO:Debug(Module, "Combo points dropped to 0,Overpower no longer available")
+if state.overpowerTimer then
+state.overpowerTimer:Cancel()
+end
+state.overpowered=false
+bucket:setCustom(false)
+end
+end,
+["PLAYER_DEAD"]=function(bucket,state)
+SAO:Debug(Module, "Overpower reset due to player death")
+if state.overpowerTimer then
+state.overpowerTimer:Cancel()
+end
+state.nbComboPoints=0
+state.overpowered=false
+bucket:setCustom(false)
+end,
+},
+}
+end,
+}

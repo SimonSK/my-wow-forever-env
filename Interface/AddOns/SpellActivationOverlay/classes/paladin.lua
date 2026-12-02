@@ -90,44 +90,7 @@ exorcism,
 {
 combatOnly=true,
 useCustom=SAO.IsProject(SAO.FOREVER + SAO.ERA + SAO.TBC),
-custom={
-isActivated=function(bucket,state)
-state.canAttack=UnitCanAttack("player", "target")
-if not canaccessvalue(state.canAttack)then
-state.canAttack=true
-end
-local creatureType=select(2,UnitCreatureType("target"))
-if canaccessvalue(creatureType)then
-state.isDemonOrUndead=creatureType==3 or creatureType==6
-else
-state.isDemonOrUndead=false
-end
-state.isAlive=not UnitIsDead("target")
-if not canaccessvalue(state.isAlive)then
-state.isAlive=true
-end
-return state.canAttack and state.isDemonOrUndead and state.isAlive
-end,
-events={
-["PLAYER_TARGET_CHANGED"]=function(bucket,state)
-local isActivated=bucket.custom.isActivated(bucket,state)
-bucket:setCustom(isActivated)
-end,
-[{"UNIT_HEALTH", "target"}]=function(bucket,state,unitID)
-if canaccessvalue(UnitIsDead("target")) and UnitIsDead("target")then
-state.isAlive=false
-bucket:setCustom(false)
-end
-end,
-[{"UNIT_FACTION", "target"}]=function(bucket,state,unitID)
-state.canAttack=UnitCanAttack("player", "target")
-if not canaccessvalue(state.canAttack)then
-state.canAttack=true
-end
-bucket:setCustom(state.canAttack and state.isDemonOrUndead and state.isAlive)
-end,
-},
-},
+custom=SAO.VariableHelpers.custom.createPropForExorcim(),
 }
 )
 end
@@ -452,6 +415,7 @@ useUnsealedWrath()
 useSupplication()
 useSelflessHealer()
 SAO:CreateRevelationEffect("revelation_paladin",1323419)
+SAO:CreateInsightEffect("insight_paladin")
 end
 local function loadOptions(self)
 end

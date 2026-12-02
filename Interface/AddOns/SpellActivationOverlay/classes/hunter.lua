@@ -255,6 +255,7 @@ useFlankingStrike()
 useCobraStrikes()
 useBurningAdrenaline()
 SAO:CreateRevelationEffect("revelation_hunter",1323410)
+SAO:CreateInsightEffect("insight_hunter")
 end
 SAO.Class["HUNTER"]={
 ["Register"]=registerClass,

@@ -6,10 +6,13 @@ local UnitCanAttack=UnitCanAttack
 local UnitGUID=UnitGUID
 local UnitHealth=UnitHealth
 local UnitHealthMax=UnitHealthMax
+local WARRIOR_STANCE_BATTLE=SAO.IsRetail() and 386164 or 2457
+local WARRIOR_STANCE_DEFENSIVE=SAO.IsRetail() and 386208 or 71
+local WARRIOR_STANCE_BERSERKER=SAO.IsRetail() and 386196 or 2458
 local compatibleWithCustomHandlers=not SAO.IsMoP() and not SAO.IsRetail() and not SAO.IsForever()
 local cleave=845
 local colossusSmash=86346
-local execute=5308
+local execute=SAO.IsRetail() and 163201 or 5308
 local heroicStrike=78
 local impendingVictory=103840
 local overpower=7384
@@ -239,12 +242,52 @@ unitHealth(self,unitID)
 end
 end
 local function useOverpower()
-if false
+local projectModernOverpower=SAO.FOREVER
+if SAO.IsProject(projectModernOverpower)then
+local overpowerTimeout=5
+local overpowerSpellIDs={[7384]=true,[7887]=true,[11584]=true,[11585]=true}
+SAO:CreateEffect(
+"overpower",
+projectModernOverpower,
+overpower,
+"counter",
+{
+buttonOption={spellSubText=SAO:GetSpellName(WARRIOR_STANCE_BATTLE)},
+overlay={texture="bandits_guile",position="Top (CW)",scale=1.2,alpha=234,level=6,option={subText=SAO:GetSpellName(WARRIOR_STANCE_BATTLE)}},
+}
+)
+SAO:CreateEffect(
+"overpower_all_stances",
+projectModernOverpower,
+7887,
+"custom",
+{
+actionUsable=true,
+action=overpower,
+button={actionUsable=false,spellID=overpower,option={hideTalentText=true,spellSubText=SAO:OtherStances()}},
+overlay={actionUsable=false,texture="bandits_guile",position="Top (CW)",scale=1.2,alpha=234,level=4,desaturate=true,pulse=false,option={subText=SAO:OtherStances()}},
+useCustom=true,
+custom=SAO.VariableHelpers.custom.createPropForOverpower(overpowerSpellIDs,overpowerTimeout),
+}
+)
+local bloodthrill=1289681
+SAO:CreateEffect(
+"bloodthrill_all_stances",
+projectModernOverpower,
+bloodthrill,
+"aura",
+{
+actionUsable=true,
+action=overpower,
+overlay={actionUsable=false,texture="bandits_guile",position="Top (CW)",scale=1.2,alpha=234,level=4,desaturate=true,pulse=false,option={subText=SAO:OtherStances()}},
+}
+)
+elseif false
 or SAO.IsProject(SAO.MOP_AND_ONWARD)
 then
 SAO:CreateEffect(
 "overpower",
-SAO.MOP_AND_ONWARD,
+SAO.MOP_AND_ONWARD - SAO.RETAIL,
 overpower,
 "counter",
 {
@@ -259,7 +302,6 @@ overpower,
 "counter",
 {
 buttonOption=not SAO.IsMoP() and {variants=function() return OverpowerHandler.variants end} or nil,
-overlay=SAO.IsForever() and {texture="bandits_guile",position="Top (CW)",scale=1.2,alpha=234} or nil,
 }
 )
 end
@@ -278,6 +320,7 @@ buttonOption={isNative=true},
 }
 )
 else
+local useCustom=SAO.IsModern()
 SAO:CreateEffect(
 "execute",
 SAO.ALL_PROJECTS - SAO.MOP_AND_ONWARD,
@@ -285,6 +328,9 @@ execute,
 "counter",
 {
 buttonOption=not SAO.IsMoP() and {variants=function() return ExecuteHandler.variants end} or nil,
+combatOnly=true,
+useCustom=useCustom,
+custom=useCustom and SAO.VariableHelpers.custom.createPropForTargetableEnemy() or nil,
 }
 )
 end

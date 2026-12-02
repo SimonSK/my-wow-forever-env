@@ -1,5 +1,75 @@
 ## SpellActivationOverlay Changelog
 
+#### v3.1.3 (2026-12-02)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- mkdarker and vakos1 for suggesting Wit's End
+- DocZuluB for sharing feedback about Frostfire build
+- Fx for suggesting the dissociation between Heating Up stacks
+
+New Spell Alert
+- Mage's Wit's End (Forever)
+
+Updated Spell Alerts
+- Mage's Heating Up and Fingers of Frost stack a bit more nicely (Forever)
+- Mage's Heating Up now has an option for 1-2 and for 3 stacks (Forever)
+
+#### v3.1.2 (2026-11-30)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- danktuaryinc, Lulizarti and pickuperast for suggesting Insight
+
+New Spell Alert for Weapon Enchantment: Insight (Forever)
+- Druid
+- Hunter
+- Mage
+- Paladin
+- Priest
+- Shaman
+- Warlock
+
+Updated Spell Alerts
+- Revelation now uses a Gold color instead of pink
+
+#### v3.1.1 (2026-11-28)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- Tachey for testing and sharing feedback about Overpower
+
+Bug Fixes
+- Warrior's Overpower should no longer have false positives (Forever)
+
+#### v3.1.0 (2026-11-26)
+
+Thank you to our amazing contributors for helping out. Thanks!
+- Sakouzw for his patience and kindness when testing Overpower
+- HugoDamore for fixing the Cat Form issue
+- hatemachine222 for reporting the sound issue
+
+New Spell Alert
+- Mage's Arcane Tunneling (Season of Discovery)
+- Warrior's Bloodthrill (Forever)
+
+New Glowing Button
+- Rogue's Shank (Forever)
+
+Updated Spell Alert
+- Warrior's Overpower is displayed in all stances (Forever)
+
+Updated Glowing Button
+- Warrior's Overpower glows in all stances (Forever)
+
+Bug Fixes
+- Druid's Omen of Clarity now displays correctly in Cat Form (Forever)
+- Mage's Clearcasting option now longer appears twice (Season of Discovery)
+- Warrior's Execute should no longer glow without a target (Forever)
+- Sounds should no longer cause issues during combat (Forever)
+
+Miscellaneous
+- Spell alerts fade out more smoothly after leaving combat
+- It was fading out from 100% to 50% in 0.2 second
+- It now fades out from 100% to 60% in 3 seconds
+
 #### v3.0.0 (2026-11-16)
 
 Thank you to our amazing contributors for helping out. Thanks!

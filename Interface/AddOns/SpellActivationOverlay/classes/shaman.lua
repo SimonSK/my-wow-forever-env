@@ -373,6 +373,7 @@ usePowerSurge(self)
 self:RegisterAuraEyeOfGruul("eye_of_gruul_shaman",37722)
 self:RegisterAuraSoulPreserver("soul_preserver_shaman",60515)
 self:CreateRevelationEffect("revelation_shaman",1323418)
+self:CreateInsightEffect("insight_shaman")
 end
 local function loadOptions(self)
 if self.IsEra()then

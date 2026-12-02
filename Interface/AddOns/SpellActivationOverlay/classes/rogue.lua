@@ -3,6 +3,7 @@ local Module="rogue"
 local CombatLogGetCurrentEventInfo=CombatLogGetCurrentEventInfo
 local GetTime=GetTime
 local UnitGUID=UnitGUID
+local ROGUE_STANCE_STEALTH=1784
 local hasCustomRiposte=SAO.IsProject(SAO.ERA + SAO.TBC + SAO.WRATH)
 local RiposteHandler=hasCustomRiposte and {
 initialized=false,
@@ -189,6 +190,15 @@ button=dispatch,
 }
 )
 end
+local function useShank()
+local shank=1329283
+SAO:CreateEffect(
+"shank",
+SAO.FOREVER,
+shank,
+"counter"
+)
+end
 local function registerClass(self)
 useMurderousIntent()
 useRemorselessAttacks()
@@ -196,6 +206,7 @@ useRiposte()
 useCutthroat()
 useBlindside()
 useDispatch()
+useShank()
 end
 SAO.Class["ROGUE"]={
 ["Register"]=registerClass,

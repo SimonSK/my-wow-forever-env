@@ -4,6 +4,7 @@ local GetShapeshiftForm=GetShapeshiftForm
 local UnitGUID=UnitGUID
 local DRUID_STANCE_BEAR=5487
 local DRUID_STANCE_CAT=768
+local DRUID_STANCE_CAT_FOREVER=499
 local DRUID_STANCE_DIRE_BEAR=SAO.IsRetail() and DRUID_STANCE_BEAR or 9634
 local DRUID_STANCE_MOONKIN=24858
 local DRUID_STANCE_TRAVEL=783
@@ -140,6 +141,7 @@ stances={
 DRUID_STANCE_BEAR,
 DRUID_STANCE_DIRE_BEAR,
 DRUID_STANCE_CAT,
+DRUID_STANCE_CAT_FOREVER,
 },
 optionIndex=0,
 overlays={
@@ -513,6 +515,7 @@ useMangle()
 useOmenOfClarity()
 useSwiftbloom()
 SAO:CreateRevelationEffect("revelation_druid",1323400)
+SAO:CreateInsightEffect("insight_druid")
 if self.IsProject(SAO.ERA + SAO.TBC + SAO.WRATH + SAO.CATA)then
 if self.IsProject(SAO.SOD + SAO.WRATH + SAO.CATA + SAO.MOP)then
 self:RegisterAura("eclipse_lunar",0,lunarSpellID+1000000, "eclipse_moon", "Left",1,255,255,255,true)

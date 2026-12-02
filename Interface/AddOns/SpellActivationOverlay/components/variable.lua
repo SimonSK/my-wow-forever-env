@@ -192,3 +192,4 @@ end
 end,
 }
 SAO.VariableEventProxy={}
+SAO.VariableHelpers={}

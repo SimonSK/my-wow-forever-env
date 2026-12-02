@@ -99,9 +99,11 @@ r=overlay.r,
 g=overlay.g,
 b=overlay.b,
 a=overlay.a,
+desaturate=overlay.desaturate,
 enabled=true,
 visible=true,
 internallyEnabled=true,
+internallySoundEnabled=true,
 auraButtons={},
 slotKeys={},
 includeSpellIDs={[overlay.spellID]=true}
@@ -202,6 +204,7 @@ end
 texture:SetTexCoord(texLeft,texRight,texTop,texBottom)
 end
 texture:SetVertexColor(self.r / 255,self.g / 255,self.b / 255,self.a / 255)
+texture:SetDesaturation(self.desaturate and 1 or 0)
 end,
 setApplications=function(self,auraButton,applications)
 local applicationBar=auraButton.pulsableItem.applicationBar
@@ -268,22 +271,22 @@ width,height=shortSide,longSide
 auraButton:SetPoint("LEFT",parent, "RIGHT",outerSide,0)
 elseif info and info.location=="TOP" then
 width,height=longSide,shortSide
-auraButton:SetPoint("BOTTOM",parent, "TOP")
+auraButton:SetPoint("BOTTOM",parent, "TOP",0,outerSide)
 elseif info and info.location=="BOTTOM" then
 width,height=longSide,shortSide
-auraButton:SetPoint("TOP",parent, "BOTTOM")
+auraButton:SetPoint("TOP",parent, "BOTTOM",0,-outerSide)
 elseif info and info.location=="TOPRIGHT" then
 width,height=shortSide,shortSide
-auraButton:SetPoint("BOTTOMLEFT",parent, "TOPRIGHT",outerSide,0)
+auraButton:SetPoint("BOTTOMLEFT",parent, "TOPRIGHT",outerSide,outerSide)
 elseif info and info.location=="TOPLEFT" then
 width,height=shortSide,shortSide
-auraButton:SetPoint("BOTTOMRIGHT",parent, "TOPLEFT",-outerSide,0)
+auraButton:SetPoint("BOTTOMRIGHT",parent, "TOPLEFT",-outerSide,outerSide)
 elseif info and info.location=="BOTTOMRIGHT" then
 width,height=shortSide,shortSide
-auraButton:SetPoint("TOPLEFT",parent, "BOTTOMRIGHT",outerSide,0)
+auraButton:SetPoint("TOPLEFT",parent, "BOTTOMRIGHT",outerSide,-outerSide)
 elseif info and info.location=="BOTTOMLEFT" then
 width,height=shortSide,shortSide
-auraButton:SetPoint("TOPRIGHT",parent, "BOTTOMLEFT",-outerSide,0)
+auraButton:SetPoint("TOPRIGHT",parent, "BOTTOMLEFT",-outerSide,-outerSide)
 else
 return
 end
@@ -304,6 +307,7 @@ return
 end
 self.enabled=enabled
 self:_internalSetAuraSlotEnabled(self.enabled and self.visible)
+self:_internalSetAuraSoundEnabled(self.enabled)
 end,
 setVisible=function(self,visible)
 if visible==self.visible then
@@ -317,19 +321,25 @@ if self.internallyEnabled==enabled then
 return
 end
 self.internallyEnabled=enabled
-if self.useSound then
-if enabled then
-SAO.AuraSoundLibrary:enableItem(self)
-else
-SAO.AuraSoundLibrary:disableItem(self)
-end
-end
 if not self.container.SetAuraSlotEnabled then
 SAO:Debug(Module, "Cannot change internal enabling state of aura container item ",tostring(self.id))
 return
 end
 for _,slotKey in ipairs(self.slotKeys)do
 self.container:SetAuraSlotEnabled(slotKey,enabled)
+end
+end,
+_internalSetAuraSoundEnabled=function(self,enabled)
+if self.internallySoundEnabled==enabled then
+return
+end
+self.internallySoundEnabled=enabled
+if self.useSound then
+if enabled then
+SAO.AuraSoundLibrary:enableItem(self)
+else
+SAO.AuraSoundLibrary:disableItem(self)
+end
 end
 end,
 }

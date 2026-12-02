@@ -499,6 +499,20 @@ SAO:RegisterAura("arcane_blast_sod",nbStacks,arcaneBlastSoDBuff,texture, "Left +
 end
 end
 end
+local function useArcaneTunneling()
+SAO:CreateEffect(
+"arcane_tunneling",
+SAO.SOD,
+1226406,
+"aura",
+{
+overlays={
+{texture="serendipity",position="Left (CW)" ,outer=0.6,scale=0.9,level=9,option=false},
+{texture="serendipity",position="Right (CCW)",outer=0.6,scale=0.9,level=9,option=true},
+},
+}
+)
+end
 local function useClearcasting()
 local clearcastingBuff=SAO.IsRetail() and 276743 or 12536
 SAO:CreateEffect(
@@ -508,6 +522,17 @@ clearcastingBuff,
 "aura",
 {
 overlay={texture="genericarc_05",position="Left + Right (Flipped)",outer=0.75,pulse=false,level=7},
+}
+)
+SAO:CreateEffect(
+"wits_end",
+SAO.FOREVER,
+1300140,
+"aura",
+{
+overlay={texture="genericarc_05",position="Left + Right (Flipped)",outer=0.6,pulse=false,level=8,
+color=SAO.Constants.OverlayGenericColors.Mana,
+},
 }
 )
 end
@@ -572,8 +597,8 @@ fingersOfFrostBuff,
 "aura",
 {
 overlays={
-{stacks=1,texture="frozen_fingers",position="Left",option=false},
-{stacks=2,texture="frozen_fingers",position="Right (Flipped)",option={
+{stacks=1,texture="frozen_fingers",position="Left",level=1,option=false},
+{stacks=2,texture="frozen_fingers",position="Right (Flipped)",level=1,option={
 setupHash=hash0Stacks,
 testHash={hash1Stack,hash2Stacks}
 }},
@@ -635,12 +660,14 @@ SAO.FOREVER,
 "aura",
 {
 overlays={
-{stacks=1,texture="hot_streak",position="Left + Right (Flipped)",scale=0.5,pulse=false,text=true ,level=1,color={200,200,200},option=false},
-{stacks=2,texture="hot_streak",position="Left + Right (Flipped)",scale=0.7,pulse=false,text=false,level=2,color={222,222,222},option=false},
-{stacks=3,texture="hot_streak",position="Left + Right (Flipped)",scale=0.9,pulse=true ,text=false,level=3,color={255,255,255},option={
+default={texture="hot_streak",position="Left + Right (Flipped)"},
+{stacks=1,outer=-0.25,scale=0.5,pulse=false,text=false,level=2,color={200,200,200},option=false},
+{stacks=2,outer=-0.20,scale=0.7,pulse=false,text=false,level=3,color={222,222,222},option={
+subText=SAO:NbStacks(1,2),-- "1-2 Stacks"
 setupHash=SAO:HashNameFromStacks(0),
-testHash={SAO:HashNameFromStacks(1),SAO:HashNameFromStacks(2),SAO:HashNameFromStacks(3)},
+testHash={SAO:HashNameFromStacks(1),SAO:HashNameFromStacks(2)},
 }},
+{stacks=3,outer=-0.15,scale=0.9,pulse=true ,text=true,level=4,color={255,255,255},option=true},
 },
 }
 )
@@ -721,16 +748,24 @@ SAO.ALL_PROJECTS,
 12536,
 "aura",
 {
-overlay={texture="genericarc_05",position="Left + Right (Flipped)",outer=0.5,pulse=false},
+overlay={
+texture=clearcastingVariants.textureFunc,
+position="Left + Right (Flipped)",
+outer=0.5,
+pulse=false,
+option={variants=clearcastingVariants},
+},
 }
 )
 end
 end
 useArcaneBlast()
+useArcaneTunneling()
 useClearcasting()
 end
 local function registerItems(self)
 SAO:CreateRevelationEffect("revelation_mage",1248808)
+SAO:CreateInsightEffect("insight_mage")
 end
 local function registerClass(self)
 registerArcane(self)
@@ -771,12 +806,6 @@ local deepFreeze=FrozenHandler.deep_freeze[1]
 local deepFreezeSoD=FrozenHandler.deep_freeze_sod[1]
 local oneToThreeStacks=self:NbStacks(1,3)
 local fourStacks=self:NbStacks(4)
-if isCompatibleWithClearcasting then
-lazyCreateClearcastingVariants(self)
-if clearcastingVariants then
-self:AddOverlayOption(clearcastingTalent,clearcastingBuff,0,nil,clearcastingVariants)
-end
-end
 if self.IsSoD()then
 self:AddOverlayOption(missileBarrageSoDRune,missileBarrageSoDBuff)
 elseif self.IsWrath()then

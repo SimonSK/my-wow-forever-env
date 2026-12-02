@@ -154,6 +154,7 @@ outer=overlayConfig.outer or default.outer,
 level=overlayConfig.level or default.level,
 scale=overlayConfig.scale or default.scale,
 color=color,
+desaturate=getValueOrDefault(overlayConfig.desaturate,default.desaturate),
 pulse=getValueOrDefault(overlayConfig.pulse,default.pulse),
 text=getValueOrDefault(overlayConfig.text,default.text),
 option=mergeOption(default.option,overlayConfig.option),
@@ -344,6 +345,7 @@ local outer=overlay.outer or 0
 local level=overlay.level
 local scale=overlay.scale or 1
 local color=overlay.color and {overlay.color[1],overlay.color[2],overlay.color[3],overlay.color[4]} or {255,255,255,255}
+local desaturate=overlay.desaturate==true
 local autoPulse=type(overlay.pulse)=='function' and overlay.pulse or overlay.pulse~=false
 local text=overlay.text~=false
 local combatOnly=overlay.combatOnly==true or effect.combatOnly==true
@@ -357,6 +359,7 @@ outer=outer,
 level=level,
 scale=scale,
 color=color,
+desaturate=desaturate,
 autoPulse=autoPulse,
 combatOnly=combatOnly,
 text=text,
@@ -460,8 +463,6 @@ local subText=option.subText
 local variants=option.variants
 if subText==nil and type(effect.auraProps)=='table' and effect.auraProps.debuff then
 subText=SAO:translateDebuff()
-elseif type(subText)=='function' then
-subText=subText()
 end
 if type(variants)=='function' then
 variants=variants()

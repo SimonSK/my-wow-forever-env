@@ -496,6 +496,7 @@ useFireAndBrimstone(self)
 useMannorothsFury(self)
 useFelSpark(self)
 self:CreateRevelationEffect("revelation_warlock",1323392)
+self:CreateInsightEffect("insight_warlock")
 end
 local function loadOptions(self)
 if DrainSoulHandler.initialized then

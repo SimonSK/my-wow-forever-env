@@ -333,6 +333,7 @@ useMindSpike()
 useDivineInsight()
 useGlyphOfMindSpike()
 SAO:CreateRevelationEffect("revelation_priest",1323377)
+SAO:CreateInsightEffect("insight_priest")
 end
 local function loadOptions(self)
 local serendipityBuff2=63735

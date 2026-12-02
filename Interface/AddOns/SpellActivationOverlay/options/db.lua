@@ -130,6 +130,12 @@ db.alert.countdown={visual=db.alert.timer,text=0}
 db.alert.timer=nil
 end
 end},
+{"3.1.3",function(db)
+if SAO.IsForever()then
+local spellID=400625
+transferOption(db, "MAGE", "alert",spellID,0,spellID,3)
+end
+end},
 }
 function SAO.LoadDB(self)
 local db=SpellActivationOverlayDB or {}
