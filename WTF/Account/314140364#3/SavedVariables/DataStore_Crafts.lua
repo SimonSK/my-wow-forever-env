@@ -3,7 +3,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949448,
+["lastUpdate"] = 1795991368,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -12,7 +12,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949672,
+["lastUpdate"] = 1795991668,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -21,7 +21,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949472,
+["lastUpdate"] = 1795998360,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -30,7 +30,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949505,
+["lastUpdate"] = 1795995099,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -39,7 +39,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949528,
+["lastUpdate"] = 1795991419,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -48,7 +48,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949577,
+["lastUpdate"] = 1795991495,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -57,7 +57,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949551,
+["lastUpdate"] = 1795991444,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -65,11 +65,17 @@ DataStore_Crafts_Characters = {
 },
 {
 ["Professions"] = {
+{
+["Name"] = "Enchanting",
+["CurrentLevelName"] = "Enchanting",
 },
-["lastUpdate"] = 1795948835,
+},
+["lastUpdate"] = 1796003921,
 ["Indices"] = {
+["Enchanting"] = 1,
 },
 ["Ranks"] = {
+4915230,
 },
 },
 {
@@ -84,7 +90,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949424,
+["lastUpdate"] = 1795998284,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -93,7 +99,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949601,
+["lastUpdate"] = 1796004035,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -102,7 +108,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795949657,
+["lastUpdate"] = 1796004066,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -120,7 +126,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795940257,
+["lastUpdate"] = 1795991697,
 ["Indices"] = {
 },
 ["Ranks"] = {
@@ -138,7 +144,7 @@ DataStore_Crafts_Characters = {
 {
 ["Professions"] = {
 },
-["lastUpdate"] = 1795897614,
+["lastUpdate"] = 1795991854,
 ["Indices"] = {
 },
 ["Ranks"] = {

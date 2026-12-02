@@ -1,7 +1,7 @@
 
 DataStore_Currencies_Characters = {
 {
-["lastUpdate"] = 1795953064,
+["lastUpdate"] = 1796005319,
 ["Totals"] = {
 [1792] = 3,
 },
@@ -10,7 +10,7 @@ DataStore_Currencies_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795953011,
+["lastUpdate"] = 1796005756,
 ["Totals"] = {
 [1792] = 6,
 },
@@ -21,7 +21,7 @@ DataStore_Currencies_Characters = {
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795952921,
+["lastUpdate"] = 1796005798,
 },
 {
 ["Currencies"] = {

@@ -4,7 +4,7 @@ TrueshotLodgeDB = {
 ["bounty_sort"] = {
 },
 ["filter_by_level"] = false,
-["last_tab"] = "UNIQUE",
+["last_tab"] = "OPTIONS",
 ["debug"] = false,
 ["npc_tooltips"] = true,
 ["zone_filter"] = false,
@@ -31,82 +31,183 @@ TrueshotLodgeDB = {
 },
 ["sticky_selections"] = true,
 ["selections"] = {
-},
-["share_peers"] = {
-["Drok Eisenfang"] = {
-["first"] = 1795950043,
-["last"] = 1795950043,
-},
-["Threeguar Laufindel"] = {
-["first"] = 1795948450,
-["last"] = 1795948450,
-},
-["Simondruid Windseeker"] = {
-["last"] = 1795953079,
-["first"] = 1795953078,
-},
-["Alannah Mistrunner"] = {
-["first"] = 1795950724,
-["last"] = 1795950737,
-},
-["Coco Cliffstrider"] = {
-["first"] = 1795952072,
-["last"] = 1795952072,
-},
-["Scoffy Deadeye"] = {
-["first"] = 1795950278,
-["last"] = 1795950278,
-},
-["Lyz Wizzy"] = {
-["first"] = 1795948080,
-["last"] = 1795952608,
-},
-["Simonwarrior Windseeker"] = {
-["last"] = 1795953142,
-["first"] = 1795953142,
-},
-["Shevron Wildstamer"] = {
-["first"] = 1795937523,
-["last"] = 1795937523,
-},
-["Nyte Wing"] = {
-["first"] = 1795953032,
-["last"] = 1795953032,
-},
-["Lhylee Bowster"] = {
-["first"] = 1795952199,
-["last"] = 1795952215,
-},
-["Silverbolt Cloudstrider"] = {
-["first"] = 1795949867,
-["last"] = 1795950735,
-},
-["Zippy Cup"] = {
-["first"] = 1795951889,
-["last"] = 1795952951,
-},
-["Trueshot Lodge"] = {
-["last"] = 1795936210,
-["first"] = 1795845503,
-},
-["Cheino Calmbreeze"] = {
-["first"] = 1795947868,
-["last"] = 1795947868,
-},
-["Yac Obi"] = {
-["first"] = 1795947545,
-["last"] = 1795948973,
-},
-["Vishas Killa"] = {
-["first"] = 1795949714,
-["last"] = 1795951575,
-},
-["Neffy Lynn"] = {
-["first"] = 1795950180,
-["last"] = 1795950180,
-},
+["OPTIONS"] = "share_shard",
 },
 ["ui_scale"] = 1,
+["share_peers"] = {
+["Sacravira Lucianus"] = {
+["first"] = 1796002132,
+["last"] = 1796002132,
+},
+["Morehill Giggler"] = {
+["last"] = 1796004710,
+["first"] = 1796004470,
+},
+["Lohele Butforever"] = {
+["first"] = 1796002371,
+["last"] = 1796002371,
+},
+["Tazdingo Swordsman"] = {
+["first"] = 1796003427,
+["last"] = 1796003427,
+},
+["Talamandas Scalamont"] = {
+["first"] = 1796004255,
+["last"] = 1796005384,
+},
+["Gnarp Zugs"] = {
+["first"] = 1796001428,
+["last"] = 1796003034,
+},
+["Turnos Maus"] = {
+["first"] = 1796000398,
+["last"] = 1796001202,
+},
+["Kamdis Arroway"] = {
+["first"] = 1796004145,
+["last"] = 1796004153,
+},
+["Talon Hawk"] = {
+["last"] = 1796005709,
+["first"] = 1796005445,
+},
+["Bellenna Evergale"] = {
+["first"] = 1795982118,
+["last"] = 1796004060,
+},
+["Wroqx Eldren"] = {
+["last"] = 1796004600,
+["first"] = 1796004600,
+},
+["Uhh Hellow"] = {
+["first"] = 1795999301,
+["last"] = 1796001201,
+},
+["Sol Ipsism"] = {
+["first"] = 1796003675,
+["last"] = 1796003676,
+},
+["Garjin Shadowtusk"] = {
+["first"] = 1796000268,
+["last"] = 1796003079,
+},
+["Kadromar Dustblown"] = {
+["first"] = 1795998487,
+["last"] = 1796001414,
+},
+["Holy Vôodoo"] = {
+["last"] = 1796005564,
+["first"] = 1796005564,
+},
+["Ziggaggiz Zugzug"] = {
+["last"] = 1795999968,
+["first"] = 1795991476,
+},
+["Prinspin Ironwall"] = {
+["first"] = 1796001127,
+["last"] = 1796001128,
+},
+["Turbo Heifer"] = {
+["first"] = 1796000696,
+["last"] = 1796000702,
+},
+["Heysus Tortarider"] = {
+["first"] = 1796000788,
+["last"] = 1796000788,
+},
+["Myxahdru Myxaplix"] = {
+["first"] = 1796000310,
+["last"] = 1796000310,
+},
+["Kayjun Spellweaver"] = {
+["last"] = 1796005086,
+["first"] = 1796005086,
+},
+["Gerky Mcmerkle"] = {
+["first"] = 1796000799,
+["last"] = 1796000844,
+},
+["Crawler Magellan"] = {
+["first"] = 1796003290,
+["last"] = 1796003290,
+},
+["Aela Nightingale"] = {
+["first"] = 1796002100,
+["last"] = 1796002549,
+},
+["Blitzar Phoebus"] = {
+["first"] = 1796004005,
+["last"] = 1796004006,
+},
+["Vytals Hellmaw"] = {
+["last"] = 1796004932,
+["first"] = 1796004932,
+},
+["Mr Soup"] = {
+["first"] = 1796003899,
+["last"] = 1796004175,
+},
+["Carolina Stormsinger"] = {
+["first"] = 1796000276,
+["last"] = 1796000276,
+},
+["Hunter Corvinus"] = {
+["last"] = 1796005525,
+["first"] = 1796005525,
+},
+["Elhokar Kholin"] = {
+["first"] = 1796000513,
+["last"] = 1796000513,
+},
+["Rage ßait"] = {
+["last"] = 1796005386,
+["first"] = 1796005386,
+},
+["Briar Stormclaw"] = {
+["last"] = 1796005592,
+["first"] = 1796005509,
+},
+["Rutaq Lambslayer"] = {
+["first"] = 1796000608,
+["last"] = 1796000617,
+},
+["Brother Animal"] = {
+["first"] = 1796002052,
+["last"] = 1796004469,
+},
+["Ben Ironfang"] = {
+["first"] = 1795999674,
+["last"] = 1795999685,
+},
+["Taste Huntêr"] = {
+["last"] = 1796004437,
+["first"] = 1796004431,
+},
+["Wagyu Inkychyks"] = {
+["last"] = 1796004559,
+["first"] = 1796004559,
+},
+["Wendigos Bentfeather"] = {
+["last"] = 1796005383,
+["first"] = 1796005383,
+},
+["Tanya Degurechäff"] = {
+["first"] = 1796004183,
+["last"] = 1796004183,
+},
+["Iollia Tsarris"] = {
+["first"] = 1796003677,
+["last"] = 1796004451,
+},
+["Mike Rozier"] = {
+["first"] = 1796002879,
+["last"] = 1796002879,
+},
+["Luvx War"] = {
+["first"] = 1796003314,
+["last"] = 1796003314,
+},
+},
 ["share_zone"] = true,
 ["filter_favorites"] = false,
 ["filter_by_faction"] = false,
@@ -162,11 +263,11 @@ TrueshotLodgeDB = {
 ["pets"] = {
 ["Gelrin|Imp"] = {
 ["stats"] = {
-["speed"] = 114.2857142857143,
+["armor"] = 323,
 ["crit"] = 0,
 ["health"] = 212,
 ["damage_max"] = 21.94161987304688,
-["armor"] = 323,
+["speed"] = 114.2857142857143,
 ["res"] = {
 nil,
 0,
@@ -175,8 +276,8 @@ nil,
 0,
 0,
 },
-["damage_min"] = 16.66298294067383,
 ["attack_power"] = 42,
+["damage_min"] = 16.66298294067383,
 },
 ["attack_speed"] = 1.739000082015991,
 ["name"] = "Gelrin",
@@ -199,11 +300,11 @@ nil,
 },
 ["Juk'mon|Voidwalker"] = {
 ["stats"] = {
-["damage_min"] = 13.882981300354,
 ["attack_power"] = 78,
+["damage_min"] = 13.882981300354,
 ["health"] = 811,
 ["damage_max"] = 18.29338455200195,
-["armor"] = 1412,
+["speed"] = 114.2857142857143,
 ["res"] = {
 nil,
 0,
@@ -213,7 +314,7 @@ nil,
 0,
 },
 ["crit"] = 4.78000020980835,
-["speed"] = 114.2857142857143,
+["armor"] = 1412,
 },
 ["attack_speed"] = 1.739000082015991,
 ["cached"] = 1795249456,
@@ -263,6 +364,7 @@ nil,
 },
 ["slots"] = {
 },
+["purchased"] = 0,
 },
 ["tab_side"] = {
 },
@@ -301,11 +403,11 @@ nil,
 ["pets"] = {
 ["Gelrin|Imp"] = {
 ["stats"] = {
-["speed"] = 114.2857142857143,
+["armor"] = 428,
 ["crit"] = 0,
 ["health"] = 273,
 ["damage_max"] = 36.29930114746094,
-["armor"] = 428,
+["speed"] = 114.2857142857143,
 ["res"] = {
 nil,
 1,
@@ -314,8 +416,8 @@ nil,
 1,
 1,
 },
-["damage_min"] = 27.59382057189941,
 ["attack_power"] = 64,
+["damage_min"] = 27.59382057189941,
 },
 ["attack_speed"] = 1.739000082015991,
 ["name"] = "Gelrin",
@@ -338,11 +440,11 @@ nil,
 },
 ["Juk'mon|Voidwalker"] = {
 ["stats"] = {
-["armor"] = 1399,
-["crit"] = 0,
-["health"] = 886,
-["damage_max"] = 19.385986328125,
 ["speed"] = 114.2857142857143,
+["crit"] = 0,
+["health"] = 890,
+["damage_max"] = 19.385986328125,
+["armor"] = 1399,
 ["res"] = {
 nil,
 1,
@@ -351,13 +453,12 @@ nil,
 1,
 1,
 },
-["attack_power"] = 83,
 ["damage_min"] = 14.75725173950195,
+["attack_power"] = 83,
 },
 ["attack_speed"] = 1.739000082015991,
 ["name"] = "Juk'mon",
 ["family"] = "Voidwalker",
-["level"] = 23,
 ["spells"] = {
 {
 ["spell_id"] = 17767,
@@ -378,7 +479,8 @@ nil,
 ["slot"] = 11,
 },
 },
-["cached"] = 1795953019,
+["level"] = 23,
+["cached"] = 1796005763,
 },
 },
 ["slots"] = {
@@ -415,8 +517,8 @@ TrueshotLodgeCollected = {
 ["locale"] = "enUS",
 ["file_id"] = "560adae66e75ca73",
 ["version"] = "1.60.1.47",
-["sig"] = "08e41977",
-["saved_at"] = 1795953231,
+["sig"] = "93e28141",
+["saved_at"] = 1796005843,
 },
 ["tames"] = {
 },

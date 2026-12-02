@@ -115,4 +115,8 @@ CHATTYNATOR_COMMAND_HISTORY = {
 "/inv Simonmeat windseeker",
 "/inv Simonfish windseeker",
 "/inv Simonmisc Windseeker ",
+"/inv Simonmetal windseeker",
+"/inv Simongem windseeker",
+"/inv Simonleather windseekjer",
+"/inv Simonleather windseeker",
 }

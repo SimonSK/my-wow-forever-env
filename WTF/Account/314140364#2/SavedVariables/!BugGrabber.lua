@@ -1,6 +1,6 @@
 
 BugGrabberDB = {
-["session"] = 414,
+["session"] = 420,
 ["lastSanitation"] = 3,
 ["errors"] = {
 {
@@ -74,20 +74,6 @@ BugGrabberDB = {
 ["stack"] = "[Interface/AddOns/Blizzard_UnitFrame/Shared/CompactUnitFrame.lua]:1205: in function 'CompactUnitFrame_UpdateHealPrediction'\n[Interface/AddOns/Blizzard_UnitFrame/Shared/CompactUnitFrame.lua]:460: in function 'CompactUnitFrame_UpdateAll'\n[Interface/AddOns/Blizzard_UnitFrame/Shared/CompactUnitFrame.lua]:276: in function 'CompactUnitFrame_SetUnit'\n[Interface/AddOns/Blizzard_NamePlates/Blizzard_NamePlateBase.lua]:69: in function 'ApplyFrameOptions'\n[Interface/AddOns/Blizzard_NamePlates/Blizzard_NamePlateBase.lua]:32: in function 'SetUnit'\n[Interface/AddOns/Blizzard_NamePlates/Blizzard_NamePlates.lua]:171: in function 'OnNamePlateAdded'\n[Interface/AddOns/Blizzard_NamePlates/Blizzard_NamePlates.lua]:57: in function <...e/AddOns/Blizzard_NamePlates/Blizzard_NamePlates.lua:48>\n",
 ["session"] = 28,
 ["counter"] = 8,
-},
-{
-["message"] = "LUA_WARNING: GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Curator'\nLua Taint: Curator\n|cffffd200Stack:|r\n[C]: in function 'secureexecuterange'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1054: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:1050>\n[C]: in function 'pcall'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1050: in function 'InvokeOnAnyEditModeSystemAnchorChanged'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1036: in function 'UpdateLayoutInfo'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:206: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:192>\n",
-["time"] = 1794104484,
-["session"] = 53,
-["counter"] = 5,
-},
-{
-["message"] = "GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Curator'\nLua Taint: Curator",
-["time"] = 1794104484,
-["locals"] = "",
-["stack"] = "[Interface/AddOns/Blizzard_MawBuffs/Blizzard_MawBuffs.lua]:4: in function 'ShouldShowMawBuffs'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ScenarioObjectiveTracker.lua]:187: in function 'LayoutContents'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTrackerModule.lua]:147: in function 'Update'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTrackerContainer.lua]:82: in function 'Update'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTracker.lua]:70: in function <...zzard_ObjectiveTracker/Blizzard_ObjectiveTracker.lua:62>\n[tail call]: ?\n[Interface/AddOns/Blizzard_SharedXML/MixinUtil.lua]:341: in function <Interface/AddOns/Blizzard_SharedXML/MixinUtil.lua:340>\n",
-["session"] = 53,
-["counter"] = 3,
 },
 {
 ["message"] = "Interface/AddOns/Chattynator/Core/Messages.lua:1282: bad argument #3 to 'format' (string expected, got nil)",
@@ -236,12 +222,26 @@ BugGrabberDB = {
 ["counter"] = 14,
 },
 {
+["message"] = "LUA_WARNING: GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Curator'\nLua Taint: Curator\n|cffffd200Stack:|r\n[C]: in function 'secureexecuterange'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1054: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:1050>\n[C]: in function 'pcall'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1050: in function 'InvokeOnAnyEditModeSystemAnchorChanged'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1036: in function 'UpdateLayoutInfo'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:206: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:192>\n",
+["time"] = 1795989181,
+["session"] = 416,
+["counter"] = 6,
+},
+{
+["message"] = "GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Curator'\nLua Taint: Curator",
+["time"] = 1795989181,
+["locals"] = "",
+["stack"] = "[Interface/AddOns/Blizzard_MawBuffs/Blizzard_MawBuffs.lua]:4: in function 'ShouldShowMawBuffs'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ScenarioObjectiveTracker.lua]:187: in function 'LayoutContents'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTrackerModule.lua]:147: in function 'Update'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTrackerContainer.lua]:82: in function 'Update'\n[Interface/AddOns/Blizzard_ObjectiveTracker/Blizzard_ObjectiveTracker.lua]:70: in function <...zzard_ObjectiveTracker/Blizzard_ObjectiveTracker.lua:62>\n[tail call]: ?\n[Interface/AddOns/Blizzard_SharedXML/MixinUtil.lua]:341: in function <Interface/AddOns/Blizzard_SharedXML/MixinUtil.lua:340>\n",
+["session"] = 416,
+["counter"] = 4,
+},
+{
 ["message"] = "Interface/AddOns/DataStore/DataStore.lua:203: bad argument #2 to 'strsplit' (string expected, got nil)",
-["time"] = 1795948929,
-["locals"] = "self=<table>{\n ThisCharKey=\"Default.Forever.Simonpriest Windseeker\"\n ThisCharID=3\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonpriest Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\nid=5\naddon=<table>{\n ThisCharKey=\"Default.Forever.Simonpriest Windseeker\"\n ThisCharID=3\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonpriest Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\n",
+["time"] = 1796003444,
+["locals"] = "self=<table>{\n ThisCharKey=\"Default.Forever.Simonmage Windseeker\"\n ThisCharID=1\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonmage Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\nid=5\naddon=<table>{\n ThisCharKey=\"Default.Forever.Simonmage Windseeker\"\n ThisCharID=1\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonmage Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\n",
 ["stack"] = "[Interface/AddOns/DataStore/DataStore.lua]:203: in function 'GetCharacterInfoByID'\n[Interface/AddOns/DataStore_Quests/DataStore_Quests.lua]:605: in function <...terface/AddOns/DataStore_Quests/DataStore_Quests.lua:598>\n[tail call]: ?\n[Interface/AddOns/Altoholic/Main.lua]:324: in function 'ListCharsOnQuest'\n[Interface/AddOns/Altoholic/Services/Tooltip.lua]:812: in function <Interface/AddOns/Altoholic/Services/Tooltip.lua:811>\n[C]: in function 'Show'\n[Interface/AddOns/BagSync/wireframe/tooltip.lua]:1472: in function 'TallyUnits'\n[Interface/AddOns/BagSync/wireframe/tooltip.lua]:1724: in function <Interface/AddOns/BagSync/wireframe/tooltip.lua:1703>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:67: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:62>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:87: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:83>\n...[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:148: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:141>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:298: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:245>\n[C]: in function 'securecallfunction'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:242: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:241>\n[tail call]: ?\n[tail call]: ?\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua]:394: in function 'ItemRefSetHyperlink'\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua]:25: in function <...e/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua:6>\n[C]: in function 'SetItemRef'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua]:23: in function <...e/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua:19>\n",
-["session"] = 409,
-["counter"] = 2,
+["session"] = 417,
+["counter"] = 6,
 },
 },
 }

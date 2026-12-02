@@ -4,7 +4,7 @@ Bagnon_Sets = {
 },
 ["global"] = {
 ["inventory"] = {
-["y"] = -311.0007015028979,
+["y"] = -331.0008235732104,
 ["rules"] = {
 ["sidebar"] = {
 "all",
@@ -17,10 +17,10 @@ Bagnon_Sets = {
 },
 ["color"] = {
 },
-["x"] = -753.0000400940582,
+["showBags"] = true,
 ["activeRules"] = {
 },
-["showBags"] = true,
+["x"] = -408.0000400940583,
 },
 ["vault"] = {
 ["color"] = {
@@ -78,10 +78,10 @@ Bagnon_Sets = {
 },
 ["color"] = {
 },
-["x"] = -596.9995518128082,
+["showBags"] = true,
 ["activeRules"] = {
 },
-["showBags"] = true,
+["x"] = -596.9995518128082,
 },
 },
 ["customRules"] = {
@@ -89,33 +89,33 @@ Bagnon_Sets = {
 ["color"] = {
 ["quiver"] = {
 },
-["herb"] = {
+["account"] = {
 },
-["normal"] = {
+["enchant"] = {
 },
 ["soul"] = {
 },
-["inscribe"] = {
+["fridge"] = {
 },
 ["mine"] = {
 },
-["gem"] = {
+["engineer"] = {
 },
 ["leather"] = {
 },
-["fridge"] = {
+["reagent"] = {
 },
-["engineer"] = {
+["gem"] = {
 },
 ["key"] = {
 },
 ["tackle"] = {
 },
-["reagent"] = {
+["inscribe"] = {
 },
-["enchant"] = {
+["normal"] = {
 },
-["account"] = {
+["herb"] = {
 },
 },
 ["display"] = {

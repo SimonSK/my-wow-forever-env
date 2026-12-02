@@ -17,8 +17,8 @@ Bagnon_Sets = {
 ["point"] = "TOPRIGHT",
 ["color"] = {
 },
-["y"] = -169.0010066786791,
-["x"] = -184.9997959534333,
+["y"] = -209.0009456435229,
+["x"] = -314.0002842346833,
 ["spacing"] = 0,
 ["showBags"] = true,
 ["activeRules"] = {
@@ -95,15 +95,15 @@ Bagnon_Sets = {
 },
 ["soul"] = {
 },
-["fridge"] = {
+["reagent"] = {
 },
 ["mine"] = {
 },
 ["engineer"] = {
 },
-["leather"] = {
+["inscribe"] = {
 },
-["reagent"] = {
+["fridge"] = {
 },
 ["gem"] = {
 },
@@ -111,7 +111,7 @@ Bagnon_Sets = {
 },
 ["tackle"] = {
 },
-["inscribe"] = {
+["leather"] = {
 },
 ["normal"] = {
 },

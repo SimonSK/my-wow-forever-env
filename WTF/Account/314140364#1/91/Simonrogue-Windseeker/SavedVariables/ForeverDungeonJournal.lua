@@ -2956,8 +2956,8 @@ ForeverDungeonJournalCharacterDB = {
 ["deaths"] = 0,
 ["seenN"] = 265,
 ["finalKill"] = 1795892861,
-["id"] = 3,
-["firstKill"] = 1795889480,
+["money"] = 2595,
+["otherXP"] = 0,
 ["needs"] = {
 {
 ["at"] = 1795889650,
@@ -3088,8 +3088,8 @@ ForeverDungeonJournalCharacterDB = {
 ["Zulansi-Hexcaller"] = "WARLOCK",
 },
 ["instanceName"] = "Wailing Caverns",
-["otherXP"] = 0,
-["money"] = 2595,
+["firstKill"] = 1795889480,
+["id"] = 3,
 ["firstTrash"] = 1795889480,
 },
 {
@@ -3611,8 +3611,8 @@ ForeverDungeonJournalCharacterDB = {
 ["kresh"] = true,
 ["skum"] = true,
 ["lord serpentis"] = true,
-["lady anacondra"] = true,
 [3653] = true,
+["lady anacondra"] = true,
 },
 },
 ["rpgQuests"] = {

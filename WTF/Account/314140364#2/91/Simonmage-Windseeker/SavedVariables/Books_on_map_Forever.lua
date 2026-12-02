@@ -2,7 +2,7 @@
 BooksOnMapForeverDB = {
 ["pinSize"] = 20,
 ["hideCollected"] = true,
-["hidden"] = true,
+["hidden"] = false,
 ["foldedSets"] = {
 },
 ["minimapIcon"] = {
@@ -10,13 +10,16 @@ BooksOnMapForeverDB = {
 },
 ["minimapPinSize"] = 25,
 ["collected"] = {
-["reveurs"] = true,
 ["tazo"] = true,
-["ataeric"] = true,
-["arcaniques"] = true,
-["dalaran"] = true,
 ["abecedaire"] = true,
+["reveurs"] = true,
+["arcaniques"] = true,
+["ataeric"] = true,
+["theocritus"] = true,
+["envoutements"] = true,
+["dalaran"] = true,
 ["baxtan"] = true,
+["fureur"] = true,
 },
 ["folded"] = {
 },

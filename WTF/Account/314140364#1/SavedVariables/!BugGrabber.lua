@@ -1,7 +1,7 @@
 
 BugGrabberDB = {
-["session"] = 636,
 ["lastSanitation"] = 3,
+["session"] = 657,
 ["errors"] = {
 {
 ["message"] = "[ADDON_ACTION_FORBIDDEN] AddOn 'Decursive' tried to call the protected function 'ClearTarget()'.",
@@ -21,14 +21,14 @@ BugGrabberDB = {
 },
 {
 ["message"] = "LUA_WARNING: ...face/AddOns/Blizzard_TextStatusBar/TextStatusBar.lua:110: attempt to compare a secret number value (execution tainted by 'Decursive')\n|cffffd200Stack:|r\n[C]: in function 'secureexecuterange'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1487: in function 'UpdateSystems'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1025: in function 'UpdateLayoutInfo'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1672: in function 'RevertAllChanges'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1569: in function 'MakeNewLayout'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1255: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:1253>\n[tail call]: ?\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeDialogs.lua]:132: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeDialogs.lua:130>\n[tail call]: ?\n[Interface/AddOns/Blizzard_SharedXML/Shared/Button/UIButtonTemplate.lua]:16: in function <...lizzard_SharedXML/Shared/Button/UIButtonTemplate.lua:12>\n",
-["session"] = 1,
 ["time"] = 1793847199,
+["session"] = 1,
 ["counter"] = 1,
 },
 {
 ["message"] = "LUA_WARNING: ...face/AddOns/Blizzard_TextStatusBar/TextStatusBar.lua:110: attempt to compare a secret number value (execution tainted by 'Decursive')\n|cffffd200Stack:|r\n[C]: in function 'secureexecuterange'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1487: in function 'UpdateSystems'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1025: in function 'UpdateLayoutInfo'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:197: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:196>\n[C]: in function 'pcall'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:196: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:192>\n[C]: in function 'OnLayoutAdded'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1587: in function 'MakeNewLayout'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1255: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:1253>\n[tail call]: ?\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeDialogs.lua]:132: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeDialogs.lua:130>\n[tail call]: ?\n[Interface/AddOns/Blizzard_SharedXML/Shared/Button/UIButtonTemplate.lua]:16: in function <...lizzard_SharedXML/Shared/Button/UIButtonTemplate.lua:12>\n",
-["session"] = 1,
 ["time"] = 1793847199,
+["session"] = 1,
 ["counter"] = 1,
 },
 {
@@ -281,14 +281,14 @@ BugGrabberDB = {
 },
 {
 ["message"] = "LUA_WARNING: AddOn [DataStore_Stats] failure to load: missing",
-["session"] = 513,
 ["time"] = 1795566006,
+["session"] = 513,
 ["counter"] = 1,
 },
 {
 ["message"] = "LUA_WARNING: AddOn [Altoholic] Failed to load missing dependency [DataStore_Stats]",
-["session"] = 513,
 ["time"] = 1795566006,
+["session"] = 513,
 ["counter"] = 1,
 },
 {
@@ -317,8 +317,8 @@ BugGrabberDB = {
 },
 {
 ["message"] = "LUA_WARNING: GetAuraDataByIndex(): Auras cannot be accessed when secret while tainted by 'Curator'\nLua Taint: Curator\n|cffffd200Stack:|r\n[C]: in function 'secureexecuterange'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1054: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:1050>\n[C]: in function 'pcall'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1050: in function 'InvokeOnAnyEditModeSystemAnchorChanged'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:1036: in function 'UpdateLayoutInfo'\n[Interface/AddOns/Blizzard_EditMode/Shared/EditModeManager.lua]:206: in function <.../AddOns/Blizzard_EditMode/Shared/EditModeManager.lua:192>\n",
-["session"] = 577,
 ["time"] = 1795748580,
+["session"] = 577,
 ["counter"] = 9,
 },
 {
@@ -331,11 +331,11 @@ BugGrabberDB = {
 },
 {
 ["message"] = "Interface/AddOns/DataStore/DataStore.lua:203: bad argument #2 to 'strsplit' (string expected, got nil)",
-["time"] = 1795945115,
-["locals"] = "self=<table>{\n ThisCharKey=\"Default.Forever.Simonwarrior Windseeker\"\n ThisCharID=6\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonwarrior Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\nid=7\naddon=<table>{\n ThisCharKey=\"Default.Forever.Simonwarrior Windseeker\"\n ThisCharID=6\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonwarrior Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\n",
+["time"] = 1796003089,
+["locals"] = "self=<table>{\n ThisCharKey=\"Default.Forever.Simonshaman Windseeker\"\n ThisCharID=2\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonshaman Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\nid=7\naddon=<table>{\n ThisCharKey=\"Default.Forever.Simonshaman Windseeker\"\n ThisCharID=2\n Enum=<table>\n Version=\"v2026.10.14\"\n ThisChar=\"Simonshaman Windseeker\"\n ThisAccount=\"Default\"\n name=\"DataStore\"\n ThisRealm=\"Forever\"\n Frames=DataStoreFrames <DataStore.lua:122>\n AltGroups=<table>\n ThisFaction=\"Horde\"\n}\n",
 ["stack"] = "[Interface/AddOns/DataStore/DataStore.lua]:203: in function 'GetCharacterInfoByID'\n[Interface/AddOns/DataStore_Quests/DataStore_Quests.lua]:605: in function <...terface/AddOns/DataStore_Quests/DataStore_Quests.lua:598>\n[tail call]: ?\n[Interface/AddOns/Altoholic/Main.lua]:324: in function 'ListCharsOnQuest'\n[Interface/AddOns/Altoholic/Services/Tooltip.lua]:812: in function <Interface/AddOns/Altoholic/Services/Tooltip.lua:811>\n[C]: in function 'Show'\n[Interface/AddOns/BagSync/wireframe/tooltip.lua]:1472: in function 'TallyUnits'\n[Interface/AddOns/BagSync/wireframe/tooltip.lua]:1724: in function <Interface/AddOns/BagSync/wireframe/tooltip.lua:1703>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:67: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:62>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:87: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:83>\n...[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:148: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:141>\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:298: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:245>\n[C]: in function 'securecallfunction'\n[Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua]:242: in function <...lizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua:241>\n[tail call]: ?\n[tail call]: ?\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua]:394: in function 'ItemRefSetHyperlink'\n[Interface/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua]:25: in function <...e/AddOns/Blizzard_UIPanels_Game/Mainline/ItemRef.lua:6>\n[C]: in function 'SetItemRef'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua]:23: in function <...e/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrame.lua:19>\n",
-["session"] = 614,
-["counter"] = 19,
+["session"] = 645,
+["counter"] = 20,
 },
 },
 }

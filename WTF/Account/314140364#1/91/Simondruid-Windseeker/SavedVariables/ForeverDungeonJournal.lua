@@ -45,26 +45,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784004,
-["m"] = "Earthborer",
 ["x"] = 42,
+["m"] = "Earthborer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784025,
-["m"] = "Earthborer",
 ["x"] = 42,
+["m"] = "Earthborer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784050,
-["m"] = "Earthborer",
 ["x"] = 50,
+["m"] = "Earthborer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784064,
-["m"] = "Earthborer",
 ["x"] = 50,
+["m"] = "Earthborer",
 },
 {
 ["m"] = "Ragefire Shaman",
@@ -74,26 +74,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784108,
-["m"] = "Ragefire Trogg",
 ["x"] = 42,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784116,
-["m"] = "Ragefire Trogg",
 ["x"] = 42,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784137,
-["m"] = "Ragefire Shaman",
 ["x"] = 42,
+["m"] = "Ragefire Shaman",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784157,
-["m"] = "Ragefire Shaman",
 ["x"] = 42,
+["m"] = "Ragefire Shaman",
 },
 {
 ["m"] = "Ragefire Trogg",
@@ -103,20 +103,20 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784185,
-["m"] = "Ragefire Trogg",
 ["x"] = 52,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784204,
-["m"] = "Ragefire Trogg",
 ["x"] = 42,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784216,
-["m"] = "Ragefire Trogg",
 ["x"] = 50,
+["m"] = "Ragefire Trogg",
 },
 {
 ["m"] = "Ragefire Shaman",
@@ -126,8 +126,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784272,
-["m"] = "Ragefire Trogg",
 ["x"] = 50,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
@@ -150,38 +150,38 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784401,
-["m"] = "Ragefire Shaman",
 ["x"] = 42,
+["m"] = "Ragefire Shaman",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784406,
-["m"] = "Ragefire Trogg",
 ["x"] = 42,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784417,
-["m"] = "Ragefire Trogg",
 ["x"] = 50,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784448,
-["m"] = "Ragefire Trogg",
 ["x"] = 55,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784461,
-["m"] = "Ragefire Trogg",
 ["x"] = 46,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784483,
-["m"] = "Ragefire Shaman",
 ["x"] = 38,
+["m"] = "Ragefire Shaman",
 },
 {
 ["m"] = "Ragefire Trogg",
@@ -191,14 +191,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784518,
-["m"] = "Ragefire Trogg",
 ["x"] = 38,
+["m"] = "Ragefire Trogg",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784522,
-["m"] = "Ragefire Shaman",
 ["x"] = 38,
+["m"] = "Ragefire Shaman",
 },
 {
 ["a"] = 1,
@@ -206,15 +206,15 @@ ForeverDungeonJournalCharacterDB = {
 ["loot"] = {
 {
 ["id"] = 272998,
-["r"] = "need",
-["w"] = "Simondruid",
 ["link"] = "|cnIQ3:|Hitem:272998::::::::15:1484::1::1:28:5244:::::|h[Bone Knuckles]|h|r",
+["w"] = "Simondruid",
+["r"] = "need",
 },
 {
 ["id"] = 253908,
-["r"] = "greed",
-["w"] = "Simondruid",
 ["link"] = "|cnIQ3:|Hitem:253908::::::::15:1484::1::1:28:5244:::::|h[Pattern: Filigreed Shadow Gown]|h|r",
+["w"] = "Simondruid",
+["r"] = "greed",
 },
 },
 ["b"] = "Oggleflint",
@@ -224,56 +224,56 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784616,
-["m"] = "Earthborer",
 ["x"] = 46,
+["m"] = "Earthborer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784626,
-["m"] = "Earthborer",
 ["x"] = 38,
+["m"] = "Earthborer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784640,
-["m"] = "Molten Elemental",
 ["x"] = 46,
+["m"] = "Molten Elemental",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784666,
-["m"] = "Earthborer",
 ["x"] = 45,
+["m"] = "Earthborer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784704,
-["m"] = "Molten Elemental",
 ["x"] = 55,
+["m"] = "Molten Elemental",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784725,
-["m"] = "Molten Elemental",
 ["x"] = 55,
+["m"] = "Molten Elemental",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784759,
-["m"] = "Molten Elemental",
 ["x"] = 55,
+["m"] = "Molten Elemental",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784781,
-["m"] = "Molten Elemental",
 ["x"] = 55,
+["m"] = "Molten Elemental",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784797,
-["m"] = "Molten Elemental",
 ["x"] = 45,
+["m"] = "Molten Elemental",
 },
 {
 ["m"] = "Searing Blade Cultist",
@@ -283,14 +283,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784843,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 37,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784856,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 55,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["m"] = "Searing Blade Enforcer",
@@ -300,14 +300,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784908,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 55,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784918,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 45,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["m"] = "Searing Blade Cultist",
@@ -317,26 +317,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794784953,
-["m"] = "Voidwalker Minion",
 ["x"] = 19,
+["m"] = "Voidwalker Minion",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784957,
-["m"] = "Searing Blade Warlock",
 ["x"] = 45,
+["m"] = "Searing Blade Warlock",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784975,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 55,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794784981,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 45,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["x"] = 113,
@@ -354,26 +354,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794785059,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 37,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785069,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 45,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785086,
-["m"] = "Voidwalker Minion",
 ["x"] = 19,
+["m"] = "Voidwalker Minion",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785098,
-["m"] = "Searing Blade Warlock",
 ["x"] = 55,
+["m"] = "Searing Blade Warlock",
 },
 {
 ["m"] = "Searing Blade Cultist",
@@ -383,38 +383,38 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794785122,
-["m"] = "Searing Blade Cultist",
 ["x"] = 55,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785162,
-["m"] = "Searing Blade Cultist",
 ["x"] = 55,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785175,
-["m"] = "Searing Blade Cultist",
 ["x"] = 37,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785208,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 55,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785218,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 37,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785241,
-["m"] = "Searing Blade Cultist",
 ["x"] = 37,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["m"] = "Searing Blade Cultist",
@@ -429,26 +429,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794785278,
-["m"] = "Searing Blade Warlock",
 ["x"] = 45,
+["m"] = "Searing Blade Warlock",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785287,
-["m"] = "Searing Blade Cultist",
 ["x"] = 55,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785313,
-["m"] = "Searing Blade Cultist",
 ["x"] = 45,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785327,
-["m"] = "Voidwalker Minion",
 ["x"] = 19,
+["m"] = "Voidwalker Minion",
 },
 {
 ["m"] = "Searing Blade Warlock",
@@ -463,26 +463,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794785374,
-["m"] = "Searing Blade Cultist",
 ["x"] = 37,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785394,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 55,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785408,
-["m"] = "Searing Blade Enforcer",
 ["x"] = 55,
+["m"] = "Searing Blade Enforcer",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785444,
-["m"] = "Searing Blade Cultist",
 ["x"] = 37,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
@@ -490,9 +490,9 @@ ForeverDungeonJournalCharacterDB = {
 ["loot"] = {
 {
 ["id"] = 273005,
-["r"] = "need",
-["w"] = "Simondruid",
 ["link"] = "|cnIQ3:|Hitem:273005::::::::15:1484::1::1:28:5244:::::|h[Satyrskin Cloak]|h|r",
+["w"] = "Simondruid",
+["r"] = "need",
 },
 },
 ["b"] = "Bazzalan",
@@ -503,8 +503,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794785470,
-["m"] = "Searing Blade Cultist",
 ["x"] = 54,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
@@ -523,26 +523,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794785543,
-["m"] = "Searing Blade Cultist",
 ["x"] = 45,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785546,
-["m"] = "Searing Blade Cultist",
 ["x"] = 45,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785586,
-["m"] = "Searing Blade Cultist",
 ["x"] = 45,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["a"] = 1,
 ["t"] = 1794785597,
-["m"] = "Searing Blade Cultist",
 ["x"] = 45,
+["m"] = "Searing Blade Cultist",
 },
 {
 ["m"] = "Searing Blade Enforcer",
@@ -557,14 +557,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1794785733,
-["m"] = "Ragefire Shaman",
 ["x"] = 37,
+["m"] = "Ragefire Shaman",
 },
 },
 ["created"] = 1794783963,
 ["deaths"] = 1,
-["firstTrash"] = 1794783963,
-["map"] = 389,
+["lastBoss"] = 1794785525,
+["seenN"] = 82,
 ["money"] = 642,
 ["firstKill"] = 1794783963,
 ["needs"] = {
@@ -595,20 +595,20 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["closed"] = true,
 ["completed"] = true,
-["otherXP"] = 0,
-["instanceName"] = "Ragefire Chasm",
+["id"] = 1,
+["exits"] = {
+},
 ["party"] = {
 ["Simondruid-Windseeker"] = "DRUID",
 ["Evoryn-Ventus"] = "SHAMAN",
 ["Ritz-Torvis"] = "SHAMAN",
-["Gongar-Stone"] = "HUNTER",
 ["Key-Usb"] = "MAGE",
+["Gongar-Stone"] = "HUNTER",
 },
-["exits"] = {
-},
-["id"] = 1,
-["seenN"] = 82,
-["lastBoss"] = 1794785525,
+["instanceName"] = "Ragefire Chasm",
+["otherXP"] = 0,
+["map"] = 389,
+["firstTrash"] = 1794783963,
 },
 {
 ["deathTimes"] = {
@@ -626,8 +626,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834023,
-["m"] = "Deviate Guardian",
 ["x"] = 88,
+["m"] = "Deviate Guardian",
 },
 {
 ["m"] = "Deviate Ravager",
@@ -642,8 +642,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834066,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 76,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["m"] = "Deviate Guardian",
@@ -653,32 +653,32 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834091,
-["m"] = "Deviate Ravager",
 ["x"] = 102,
+["m"] = "Deviate Ravager",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834097,
-["m"] = "Deviate Ravager",
 ["x"] = 102,
+["m"] = "Deviate Ravager",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834127,
-["m"] = "Deviate Ravager",
 ["x"] = 102,
+["m"] = "Deviate Ravager",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834140,
-["m"] = "Druid of the Fang",
 ["x"] = 120,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834147,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 88,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["m"] = "Deviate Ravager",
@@ -693,8 +693,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834191,
-["m"] = "Druid of the Fang",
 ["x"] = 102,
+["m"] = "Druid of the Fang",
 },
 {
 ["m"] = "Druid of the Fang",
@@ -704,14 +704,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834217,
-["m"] = "Druid of the Fang",
 ["x"] = 102,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834220,
-["m"] = "Deviate Ravager",
 ["x"] = 102,
+["m"] = "Deviate Ravager",
 },
 {
 ["a"] = 1,
@@ -720,32 +720,32 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834251,
-["m"] = "Deviate Guardian",
 ["x"] = 88,
+["m"] = "Deviate Guardian",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834255,
-["m"] = "Deviate Guardian",
 ["x"] = 102,
+["m"] = "Deviate Guardian",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834285,
-["m"] = "Deviate Ravager",
 ["x"] = 102,
+["m"] = "Deviate Ravager",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834292,
-["m"] = "Deviate Guardian",
 ["x"] = 88,
+["m"] = "Deviate Guardian",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834297,
-["m"] = "Druid of the Fang",
 ["x"] = 102,
+["m"] = "Druid of the Fang",
 },
 {
 ["m"] = "Deviate Guardian",
@@ -755,8 +755,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834337,
-["m"] = "Deviate Ravager",
 ["x"] = 102,
+["m"] = "Deviate Ravager",
 },
 {
 ["m"] = "Deviate Ravager",
@@ -766,32 +766,32 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834364,
-["m"] = "Deviate Guardian",
 ["x"] = 88,
+["m"] = "Deviate Guardian",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834369,
-["m"] = "Deviate Guardian",
 ["x"] = 88,
+["m"] = "Deviate Guardian",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834384,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 88,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834402,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 76,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834404,
-["m"] = "Druid of the Fang",
 ["x"] = 120,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
@@ -799,23 +799,23 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 100,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid Windseeker",
-["k"] = "need",
 ["n"] = 64,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid",
-["k"] = "need",
 ["n"] = 64,
 },
 {
-["name"] = "Mardoll Bloodfang",
 ["k"] = "need",
+["name"] = "Mardoll Bloodfang",
 ["n"] = 12,
 },
 },
@@ -828,13 +828,13 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 87,
 },
 {
-["name"] = "Mardoll Bloodfang",
 ["k"] = "need",
+["name"] = "Mardoll Bloodfang",
 ["n"] = 68,
 },
 },
@@ -867,8 +867,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834576,
-["m"] = "Deviate Ravager",
 ["x"] = 102,
+["m"] = "Deviate Ravager",
 },
 {
 ["m"] = "Deviate Guardian",
@@ -878,8 +878,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834613,
-["m"] = "Deviate Guardian",
 ["x"] = 88,
+["m"] = "Deviate Guardian",
 },
 {
 ["a"] = 1,
@@ -888,26 +888,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834626,
-["m"] = "Deviate Guardian",
 ["x"] = 88,
+["m"] = "Deviate Guardian",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834632,
-["m"] = "Deviate Guardian",
 ["x"] = 102,
+["m"] = "Deviate Guardian",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834645,
-["m"] = "Druid of the Fang",
 ["x"] = 102,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834649,
-["m"] = "Deviate Ravager",
 ["x"] = 88,
+["m"] = "Deviate Ravager",
 },
 {
 ["m"] = "Evolving Ectoplasm",
@@ -922,14 +922,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834725,
-["m"] = "Deviate Crocolisk",
 ["x"] = 38,
+["m"] = "Deviate Crocolisk",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834728,
-["m"] = "Deviate Crocolisk",
 ["x"] = 32,
+["m"] = "Deviate Crocolisk",
 },
 {
 ["m"] = "Deviate Crocolisk",
@@ -939,8 +939,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834773,
-["m"] = "Deviate Viper",
 ["x"] = 112,
+["m"] = "Deviate Viper",
 },
 {
 ["m"] = "Deviate Viper",
@@ -950,8 +950,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834792,
-["m"] = "Deviate Viper",
 ["x"] = 94,
+["m"] = "Deviate Viper",
 },
 {
 ["m"] = "Druid of the Fang",
@@ -961,38 +961,38 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834837,
-["m"] = "Deviate Viper",
 ["x"] = 94,
+["m"] = "Deviate Viper",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834840,
-["m"] = "Druid of the Fang",
 ["x"] = 112,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834845,
-["m"] = "Deviate Viper",
 ["x"] = 94,
+["m"] = "Deviate Viper",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834854,
-["m"] = "Druid of the Fang",
 ["x"] = 112,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834902,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834903,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["m"] = "Deviate Viper",
@@ -1002,38 +1002,38 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795834938,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 68,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834958,
-["m"] = "Deviate Python",
 ["x"] = 18,
+["m"] = "Deviate Python",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834960,
-["m"] = "Deviate Python",
 ["x"] = 16,
+["m"] = "Deviate Python",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834962,
-["m"] = "Deviate Python",
 ["x"] = 16,
+["m"] = "Deviate Python",
 },
 {
 ["a"] = 1,
 ["t"] = 1795834976,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835001,
-["m"] = "Deviate Python",
 ["x"] = 16,
+["m"] = "Deviate Python",
 },
 {
 ["m"] = "Deviate Adder",
@@ -1053,38 +1053,38 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835015,
-["m"] = "Deviate Viper",
 ["x"] = 94,
+["m"] = "Deviate Viper",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835035,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835063,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835074,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835080,
-["m"] = "Deviate Adder",
 ["x"] = 80,
+["m"] = "Deviate Adder",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835103,
-["m"] = "Deviate Viper",
 ["x"] = 94,
+["m"] = "Deviate Viper",
 },
 {
 ["m"] = "Deviate Adder",
@@ -1094,26 +1094,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835124,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835131,
-["m"] = "Deviate Viper",
 ["x"] = 94,
+["m"] = "Deviate Viper",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835139,
-["m"] = "Druid of the Fang",
 ["x"] = 112,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835154,
-["m"] = "Deviate Python",
 ["x"] = 18,
+["m"] = "Deviate Python",
 },
 {
 ["m"] = "Deviate Python",
@@ -1128,26 +1128,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835179,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835185,
-["m"] = "Deviate Adder",
 ["x"] = 94,
+["m"] = "Deviate Adder",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835223,
-["m"] = "Deviate Viper",
 ["x"] = 112,
+["m"] = "Deviate Viper",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835234,
-["m"] = "Deviate Python",
 ["x"] = 16,
+["m"] = "Deviate Python",
 },
 {
 ["m"] = "Druid of the Fang",
@@ -1162,8 +1162,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835242,
-["m"] = "Deviate Python",
 ["x"] = 18,
+["m"] = "Deviate Python",
 },
 {
 ["m"] = "Druid of the Fang",
@@ -1173,8 +1173,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835308,
-["m"] = "Druid of the Fang",
 ["x"] = 112,
+["m"] = "Druid of the Fang",
 },
 {
 ["m"] = "Deviate Adder",
@@ -1184,14 +1184,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835323,
-["m"] = "Deviate Python",
 ["x"] = 16,
+["m"] = "Deviate Python",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835326,
-["m"] = "Deviate Python",
 ["x"] = 18,
+["m"] = "Deviate Python",
 },
 {
 ["a"] = 1,
@@ -1200,8 +1200,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Teul Farwind",
 ["k"] = "need",
+["name"] = "Teul Farwind",
 ["n"] = 96,
 },
 },
@@ -1220,8 +1220,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835338,
-["m"] = "Deviate Python",
 ["x"] = 16,
+["m"] = "Deviate Python",
 },
 {
 ["a"] = 1,
@@ -1230,8 +1230,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 33,
 },
 },
@@ -1255,26 +1255,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835439,
-["m"] = "Deviate Crocolisk",
 ["x"] = 32,
+["m"] = "Deviate Crocolisk",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835451,
-["m"] = "Deviate Crocolisk",
 ["x"] = 32,
+["m"] = "Deviate Crocolisk",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835462,
-["m"] = "Deviate Crocolisk",
 ["x"] = 32,
+["m"] = "Deviate Crocolisk",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835469,
-["m"] = "Deviate Crocolisk",
 ["x"] = 32,
+["m"] = "Deviate Crocolisk",
 },
 {
 ["m"] = "Deviate Crocolisk",
@@ -1299,26 +1299,26 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835509,
-["m"] = "Deviate Crocolisk",
 ["x"] = 38,
+["m"] = "Deviate Crocolisk",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835511,
-["m"] = "Deviate Crocolisk",
 ["x"] = 38,
+["m"] = "Deviate Crocolisk",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835536,
-["m"] = "Deviate Shambler",
 ["x"] = 112,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835541,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["m"] = "Druid of the Fang",
@@ -1332,44 +1332,44 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835589,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835592,
-["m"] = "Deviate Shambler",
 ["x"] = 94,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835601,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 68,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835635,
-["m"] = "Deviate Shambler",
 ["x"] = 112,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835638,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835664,
-["m"] = "Druid of the Fang",
 ["x"] = 112,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835687,
-["m"] = "Deviate Shambler",
 ["x"] = 94,
+["m"] = "Deviate Shambler",
 },
 {
 ["m"] = "Druid of the Fang",
@@ -1379,68 +1379,68 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835696,
-["m"] = "Deviate Shambler",
 ["x"] = 94,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835727,
-["m"] = "Deviate Lasher",
 ["x"] = 24,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835727,
-["m"] = "Deviate Lasher",
 ["x"] = 24,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835728,
-["m"] = "Deviate Lasher",
 ["x"] = 18,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835731,
-["m"] = "Deviate Lasher",
 ["x"] = 18,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835734,
-["m"] = "Deviate Shambler",
 ["x"] = 112,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835752,
-["m"] = "Deviate Lasher",
 ["x"] = 18,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835752,
-["m"] = "Deviate Lasher",
 ["x"] = 18,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835754,
-["m"] = "Deviate Lasher",
 ["x"] = 18,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835755,
-["m"] = "Deviate Lasher",
 ["x"] = 24,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835770,
-["m"] = "Deviate Lasher",
 ["x"] = 18,
+["m"] = "Deviate Lasher",
 },
 {
 ["m"] = "Deviate Lasher",
@@ -1455,14 +1455,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835796,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835798,
-["m"] = "Deviate Shambler",
 ["x"] = 112,
+["m"] = "Deviate Shambler",
 },
 {
 ["m"] = "Deviate Shambler",
@@ -1472,14 +1472,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835846,
-["m"] = "Deviate Shambler",
 ["x"] = 112,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835868,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["m"] = "Deviate Shambler",
@@ -1489,44 +1489,44 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835890,
-["m"] = "Deviate Shambler",
 ["x"] = 112,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835904,
-["m"] = "Deviate Lasher",
 ["x"] = 24,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835907,
-["m"] = "Deviate Lasher",
 ["x"] = 18,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835909,
-["m"] = "Deviate Lasher",
 ["x"] = 24,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835923,
-["m"] = "Druid of the Fang",
 ["x"] = 94,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835955,
-["m"] = "Deviate Shambler",
 ["x"] = 94,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835960,
-["m"] = "Druid of the Fang",
 ["x"] = 112,
+["m"] = "Druid of the Fang",
 },
 {
 ["m"] = "Deviate Shambler",
@@ -1536,14 +1536,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795835975,
-["m"] = "Druid of the Fang",
 ["x"] = 99,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795835989,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 40,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
@@ -1552,13 +1552,13 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Simondruid Windseeker",
 ["k"] = "need",
+["name"] = "Simondruid Windseeker",
 ["n"] = 63,
 },
 {
-["name"] = "Simondruid",
 ["k"] = "need",
+["name"] = "Simondruid",
 ["n"] = 63,
 },
 },
@@ -1577,62 +1577,62 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795836059,
-["m"] = "Deviate Shambler",
 ["x"] = 47,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836064,
-["m"] = "Druid of the Fang",
 ["x"] = 56,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836118,
-["m"] = "Druid of the Fang",
 ["x"] = 56,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836126,
-["m"] = "Deviate Shambler",
 ["x"] = 56,
+["m"] = "Deviate Shambler",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836204,
-["m"] = "Druid of the Fang",
 ["x"] = 56,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836228,
-["m"] = "Deviate Venomwing",
 ["x"] = 56,
+["m"] = "Deviate Venomwing",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836240,
-["m"] = "Deviate Dreadfang",
 ["x"] = 64,
+["m"] = "Deviate Dreadfang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836263,
-["m"] = "Deviate Venomwing",
 ["x"] = 64,
+["m"] = "Deviate Venomwing",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836275,
-["m"] = "Deviate Lasher",
 ["x"] = 9,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836278,
-["m"] = "Deviate Lasher",
 ["x"] = 9,
+["m"] = "Deviate Lasher",
 },
 {
 ["m"] = "Deviate Lasher",
@@ -1642,20 +1642,20 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795836290,
-["m"] = "Druid of the Fang",
 ["x"] = 47,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836320,
-["m"] = "Deviate Dreadfang",
 ["x"] = 64,
+["m"] = "Deviate Dreadfang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836333,
-["m"] = "Deviate Dreadfang",
 ["x"] = 64,
+["m"] = "Deviate Dreadfang",
 },
 {
 ["m"] = "Deviate Dreadfang",
@@ -1665,62 +1665,62 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795836380,
-["m"] = "Deviate Lasher",
 ["x"] = 12,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836381,
-["m"] = "Deviate Lasher",
 ["x"] = 9,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836382,
-["m"] = "Deviate Lasher",
 ["x"] = 12,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836383,
-["m"] = "Deviate Lasher",
 ["x"] = 12,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836386,
-["m"] = "Druid of the Fang",
 ["x"] = 47,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836407,
-["m"] = "Deviate Venomwing",
 ["x"] = 56,
+["m"] = "Deviate Venomwing",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836461,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 34,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836499,
-["m"] = "Druid of the Fang",
 ["x"] = 56,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836503,
-["m"] = "Druid of the Fang",
 ["x"] = 56,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836517,
-["m"] = "Druid of the Fang",
 ["x"] = 56,
+["m"] = "Druid of the Fang",
 },
 {
 ["m"] = "Deviate Dreadfang",
@@ -1734,23 +1734,23 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 86,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid Windseeker",
-["k"] = "need",
 ["n"] = 83,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid",
-["k"] = "need",
 ["n"] = 83,
 },
 {
-["name"] = "Mardoll Bloodfang",
 ["k"] = "need",
+["name"] = "Mardoll Bloodfang",
 ["n"] = 78,
 },
 },
@@ -1763,13 +1763,13 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 96,
 },
 {
-["name"] = "Teul Farwind",
 ["k"] = "need",
+["name"] = "Teul Farwind",
 ["n"] = 31,
 },
 },
@@ -1793,14 +1793,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795836629,
-["m"] = "Deviate Lasher",
 ["x"] = 12,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836630,
-["m"] = "Deviate Lasher",
 ["x"] = 12,
+["m"] = "Deviate Lasher",
 },
 {
 ["m"] = "Deviate Lasher",
@@ -1810,14 +1810,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795836687,
-["m"] = "Druid of the Fang",
 ["x"] = 56,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836691,
-["m"] = "Deviate Venomwing",
 ["x"] = 56,
+["m"] = "Deviate Venomwing",
 },
 {
 ["m"] = "Druid of the Fang",
@@ -1827,14 +1827,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795836704,
-["m"] = "Deviate Venomwing",
 ["x"] = 56,
+["m"] = "Deviate Venomwing",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836709,
-["m"] = "Druid of the Fang",
 ["x"] = 47,
+["m"] = "Druid of the Fang",
 },
 {
 ["m"] = "Deviate Dreadfang",
@@ -1849,14 +1849,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795836786,
-["m"] = "Deviate Dreadfang",
 ["x"] = 56,
+["m"] = "Deviate Dreadfang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836801,
-["m"] = "Deviate Venomwing",
 ["x"] = 64,
+["m"] = "Deviate Venomwing",
 },
 {
 ["a"] = 1,
@@ -1866,80 +1866,80 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795836851,
-["m"] = "Druid of the Fang",
 ["x"] = 56,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836852,
-["m"] = "Deviate Lasher",
 ["x"] = 12,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836854,
-["m"] = "Deviate Lasher",
 ["x"] = 12,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836855,
-["m"] = "Deviate Lasher",
 ["x"] = 9,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836856,
-["m"] = "Deviate Dreadfang",
 ["x"] = 64,
+["m"] = "Deviate Dreadfang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836886,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 34,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836897,
-["m"] = "Deviate Venomwing",
 ["x"] = 64,
+["m"] = "Deviate Venomwing",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836928,
-["m"] = "Deviate Dreadfang",
 ["x"] = 53,
+["m"] = "Deviate Dreadfang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836934,
-["m"] = "Druid of the Fang",
 ["x"] = 45,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836943,
-["m"] = "Deviate Lasher",
 ["x"] = 11,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836946,
-["m"] = "Deviate Lasher",
 ["x"] = 11,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836948,
-["m"] = "Deviate Lasher",
 ["x"] = 11,
+["m"] = "Deviate Lasher",
 },
 {
 ["a"] = 1,
 ["t"] = 1795836950,
-["m"] = "Deviate Lasher",
 ["x"] = 11,
+["m"] = "Deviate Lasher",
 },
 {
 ["m"] = "Druid of the Fang",
@@ -1949,14 +1949,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795836992,
-["m"] = "Deviate Dreadfang",
 ["x"] = 61,
+["m"] = "Deviate Dreadfang",
 },
 {
 ["a"] = 1,
 ["t"] = 1795837000,
-["m"] = "Druid of the Fang",
 ["x"] = 53,
+["m"] = "Druid of the Fang",
 },
 {
 ["a"] = 1,
@@ -1965,23 +1965,23 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Teul Farwind",
 ["k"] = "greed",
+["name"] = "Teul Farwind",
 ["n"] = 84,
 },
 {
-["name"] = "Orilon Foehammer",
 ["k"] = "greed",
+["name"] = "Orilon Foehammer",
 ["n"] = 44,
 },
 {
-["name"] = "Simondruid Windseeker",
 ["k"] = "greed",
+["name"] = "Simondruid Windseeker",
 ["n"] = 25,
 },
 {
-["name"] = "Simondruid",
 ["k"] = "greed",
+["name"] = "Simondruid",
 ["n"] = 25,
 },
 },
@@ -2000,8 +2000,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795837076,
-["m"] = "Deviate Dreadfang",
 ["x"] = 56,
+["m"] = "Deviate Dreadfang",
 },
 {
 ["a"] = 1,
@@ -2010,23 +2010,23 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Teul Farwind",
 ["k"] = "greed",
+["name"] = "Teul Farwind",
 ["n"] = 98,
 },
 {
-["name"] = "Orilon Foehammer",
 ["k"] = "greed",
+["name"] = "Orilon Foehammer",
 ["n"] = 23,
 },
 {
-["name"] = "Simondruid Windseeker",
 ["k"] = "greed",
+["name"] = "Simondruid Windseeker",
 ["n"] = 15,
 },
 {
-["name"] = "Simondruid",
 ["k"] = "greed",
+["name"] = "Simondruid",
 ["n"] = 15,
 },
 },
@@ -2045,20 +2045,20 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795837187,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 40,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795837218,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 40,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795837236,
-["m"] = "Evolving Ectoplasm",
 ["x"] = 40,
+["m"] = "Evolving Ectoplasm",
 },
 {
 ["a"] = 1,
@@ -2067,8 +2067,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795837509,
-["m"] = "Deviate Ravager",
 ["x"] = 47,
+["m"] = "Deviate Ravager",
 },
 {
 ["m"] = "Deviate Ravager",
@@ -2082,8 +2082,8 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795837612,
-["m"] = "Deviate Viper",
 ["x"] = 56,
+["m"] = "Deviate Viper",
 },
 {
 ["m"] = "Deviate Adder",
@@ -2107,14 +2107,14 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795837785,
-["m"] = "Deviate Moccasin",
 ["x"] = 56,
+["m"] = "Deviate Moccasin",
 },
 {
 ["a"] = 1,
 ["t"] = 1795837789,
-["m"] = "Deviate Moccasin",
 ["x"] = 56,
+["m"] = "Deviate Moccasin",
 },
 {
 ["m"] = "Deviate Moccasin",
@@ -2124,38 +2124,38 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["a"] = 1,
 ["t"] = 1795837824,
-["m"] = "Nightmare Ectoplasm",
 ["x"] = 25,
+["m"] = "Nightmare Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795837828,
-["m"] = "Nightmare Ectoplasm",
 ["x"] = 25,
+["m"] = "Nightmare Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795837828,
-["m"] = "Nightmare Ectoplasm",
 ["x"] = 25,
+["m"] = "Nightmare Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795837831,
-["m"] = "Nightmare Ectoplasm",
 ["x"] = 22,
+["m"] = "Nightmare Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795837840,
-["m"] = "Nightmare Ectoplasm",
 ["x"] = 25,
+["m"] = "Nightmare Ectoplasm",
 },
 {
 ["a"] = 1,
 ["t"] = 1795837849,
-["m"] = "Nightmare Ectoplasm",
 ["x"] = 25,
+["m"] = "Nightmare Ectoplasm",
 },
 {
 ["m"] = "Nightmare Ectoplasm",
@@ -2173,13 +2173,13 @@ ForeverDungeonJournalCharacterDB = {
 {
 ["rolls"] = {
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 75,
 },
 {
-["name"] = "Orilon Foehammer",
 ["k"] = "need",
+["name"] = "Orilon Foehammer",
 ["n"] = 60,
 },
 },
@@ -2202,11 +2202,11 @@ ForeverDungeonJournalCharacterDB = {
 ["f"] = 1,
 },
 },
-["firstTrash"] = 1795834016,
+["lastBoss"] = 1795837938,
 ["created"] = 1795834016,
 ["deaths"] = 1,
-["id"] = 2,
-["firstKill"] = 1795834016,
+["seenN"] = 225,
+["finalKill"] = 1795837938,
 ["money"] = 1693,
 ["otherXP"] = 0,
 ["needs"] = {
@@ -2214,23 +2214,23 @@ ForeverDungeonJournalCharacterDB = {
 ["at"] = 1795834471,
 ["rolls"] = {
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 100,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid Windseeker",
-["k"] = "need",
 ["n"] = 64,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid",
-["k"] = "need",
 ["n"] = 64,
 },
 {
-["name"] = "Mardoll Bloodfang",
 ["k"] = "need",
+["name"] = "Mardoll Bloodfang",
 ["n"] = 12,
 },
 },
@@ -2245,28 +2245,28 @@ ForeverDungeonJournalCharacterDB = {
 ["at"] = 1795834934,
 ["rolls"] = {
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 94,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid",
-["k"] = "need",
 ["n"] = 77,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid Windseeker",
-["k"] = "need",
 ["n"] = 77,
 },
 {
-["name"] = "Orilon Foehammer",
 ["k"] = "need",
+["name"] = "Orilon Foehammer",
 ["n"] = 55,
 },
 {
-["name"] = "Mardoll Bloodfang",
 ["k"] = "need",
+["name"] = "Mardoll Bloodfang",
 ["n"] = 26,
 },
 },
@@ -2281,13 +2281,13 @@ ForeverDungeonJournalCharacterDB = {
 ["at"] = 1795836083,
 ["rolls"] = {
 {
-["name"] = "Simondruid Windseeker",
 ["k"] = "need",
+["name"] = "Simondruid Windseeker",
 ["n"] = 63,
 },
 {
-["name"] = "Simondruid",
 ["k"] = "need",
+["name"] = "Simondruid",
 ["n"] = 63,
 },
 },
@@ -2302,18 +2302,18 @@ ForeverDungeonJournalCharacterDB = {
 ["at"] = 1795836417,
 ["rolls"] = {
 {
+["k"] = "need",
 ["name"] = "Simondruid",
-["k"] = "need",
 ["n"] = 96,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid Windseeker",
-["k"] = "need",
 ["n"] = 96,
 },
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 65,
 },
 },
@@ -2328,23 +2328,23 @@ ForeverDungeonJournalCharacterDB = {
 ["at"] = 1795836619,
 ["rolls"] = {
 {
-["name"] = "Kissante Bearsister",
 ["k"] = "need",
+["name"] = "Kissante Bearsister",
 ["n"] = 86,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid Windseeker",
-["k"] = "need",
 ["n"] = 83,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid",
-["k"] = "need",
 ["n"] = 83,
 },
 {
-["name"] = "Mardoll Bloodfang",
 ["k"] = "need",
+["name"] = "Mardoll Bloodfang",
 ["n"] = 78,
 },
 },
@@ -2359,18 +2359,18 @@ ForeverDungeonJournalCharacterDB = {
 ["at"] = 1795836721,
 ["rolls"] = {
 {
+["k"] = "need",
 ["name"] = "Simondruid",
-["k"] = "need",
 ["n"] = 60,
 },
 {
+["k"] = "need",
 ["name"] = "Simondruid Windseeker",
-["k"] = "need",
 ["n"] = 60,
 },
 {
-["name"] = "Mardoll Bloodfang",
 ["k"] = "need",
+["name"] = "Mardoll Bloodfang",
 ["n"] = 20,
 },
 },
@@ -2385,13 +2385,13 @@ ForeverDungeonJournalCharacterDB = {
 ["at"] = 1795836902,
 ["rolls"] = {
 {
-["name"] = "Simondruid Windseeker",
 ["k"] = "need",
+["name"] = "Simondruid Windseeker",
 ["n"] = 94,
 },
 {
-["name"] = "Simondruid",
 ["k"] = "need",
+["name"] = "Simondruid",
 ["n"] = 94,
 },
 },
@@ -2405,7 +2405,9 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["closed"] = true,
 ["completed"] = true,
-["instanceName"] = "Wailing Caverns",
+["exits"] = {
+},
+["map"] = 43,
 ["party"] = {
 ["Simondruid-Windseeker"] = "DRUID",
 ["Teul-Farwind"] = "PRIEST",
@@ -2413,12 +2415,10 @@ ForeverDungeonJournalCharacterDB = {
 ["Orilon-Foehammer"] = "WARLOCK",
 ["Mardoll-Bloodfang"] = "DRUID",
 },
-["map"] = 43,
-["exits"] = {
-},
-["finalKill"] = 1795837938,
-["seenN"] = 225,
-["lastBoss"] = 1795837938,
+["instanceName"] = "Wailing Caverns",
+["firstKill"] = 1795834016,
+["id"] = 2,
+["firstTrash"] = 1795834016,
 },
 },
 },
@@ -2430,65 +2430,28 @@ ForeverDungeonJournalCharacterDB = {
 },
 ["trackerSlots"] = {
 },
-["lootFilter"] = {
-["armorTypes"] = {
-},
-["classOnly"] = false,
-["recipes"] = false,
-["schools"] = {
-},
-["matchAll"] = true,
-["resists"] = {
-},
-["enabled"] = false,
-["stats"] = {
-},
-["weaponTypes"] = {
-},
+["rpgQuests"] = {
+[5722] = true,
+[5761] = true,
+[959] = true,
+[95216] = true,
+[5723] = true,
+[962] = true,
+[1491] = true,
+[5724] = true,
+[5728] = true,
+[1013] = true,
+[2843] = true,
+[1098] = true,
+[5725] = true,
+[1486] = true,
+[6981] = true,
+[1014] = true,
+[914] = true,
+[1487] = true,
 },
 ["arrowDone"] = {
 },
-["rpgTrash"] = {
-["Ragefire Chasm"] = {
-["seen"] = {
-["Creature-0-7066-389-76-11323-3C32A93C1E"] = true,
-["Creature-0-7066-389-76-11322-743EFDF8A5"] = true,
-["Creature-0-7066-389-76-11320-FE85E9F13D"] = true,
-["Creature-0-7066-389-76-11318-65BFD665E3"] = true,
-["Creature-0-7066-389-76-11323-02A3C8CC87"] = true,
-["Creature-0-7066-389-76-11324-32197218F8"] = true,
-["Creature-0-7066-389-76-11319-EB2E9961EA"] = true,
-["Creature-0-7066-389-76-11323-004D68B987"] = true,
-["Creature-0-7066-389-76-11321-86F35C1871"] = true,
-["Creature-0-7066-389-76-11323-471691FFB6"] = true,
-["Creature-0-7066-389-76-11321-23338EBAB0"] = true,
-["Creature-0-7066-389-76-11322-BAE31276FF"] = true,
-["Creature-0-7066-389-76-11323-5626AF33DD"] = true,
-["Creature-0-7066-389-76-11318-41C60F69DE"] = true,
-["Creature-0-7066-389-76-11318-23338EBAB0"] = true,
-["Creature-0-7066-389-76-11324-013C3DD8EB"] = true,
-["Creature-0-7066-389-76-11322-A4C1E02F7C"] = true,
-["Creature-0-7066-389-76-11321-01DA003394"] = true,
-},
-["n"] = 18,
-},
-},
-["flightPoints"] = {
-["crossroads, the barrens"] = true,
-["orgrimmar, durotar"] = true,
-["thunder bluff, mulgore"] = true,
-["moonglade"] = true,
-["the sepulcher, silverpine forest"] = true,
-["ratchet, the barrens"] = true,
-["undercity, tirisfal"] = true,
-["camp taurajo, the barrens"] = true,
-},
-["runTracker"] = {
-},
-["flightPointsVersion"] = 2,
-["hiddenDungeons"] = {
-},
-["journalMode"] = "gamer",
 ["rpgBosses"] = {
 ["Ragefire Chasm"] = {
 [11517] = true,
@@ -2505,38 +2468,75 @@ ForeverDungeonJournalCharacterDB = {
 [3669] = true,
 ["verdan the everliving"] = true,
 [3670] = true,
-["lord cobrahn"] = true,
+[3654] = true,
 [3671] = true,
-["lady anacondra"] = true,
-[3653] = true,
-["kresh"] = true,
+[5775] = true,
+["lord serpentis"] = true,
+[3674] = true,
 [3673] = true,
 ["lord pythas"] = true,
-[3674] = true,
+["kresh"] = true,
 ["skum"] = true,
-["lord serpentis"] = true,
-[5775] = true,
-[3654] = true,
+[3653] = true,
+["lady anacondra"] = true,
+["lord cobrahn"] = true,
 },
 },
-["rpgQuests"] = {
-[5722] = true,
-[5761] = true,
-[959] = true,
-[95216] = true,
-[5723] = true,
-[962] = true,
-[1491] = true,
-[5724] = true,
-[5728] = true,
-[1013] = true,
-[2843] = true,
-[1098] = true,
-[5725] = true,
-[1487] = true,
-[6981] = true,
-[914] = true,
-[1014] = true,
-[1486] = true,
+["journalMode"] = "gamer",
+["runTracker"] = {
+},
+["flightPointsVersion"] = 2,
+["hiddenDungeons"] = {
+},
+["flightPoints"] = {
+["crossroads, the barrens"] = true,
+["moonglade"] = true,
+["the sepulcher, silverpine forest"] = true,
+["camp taurajo, the barrens"] = true,
+["thunder bluff, mulgore"] = true,
+["ratchet, the barrens"] = true,
+["undercity, tirisfal"] = true,
+["orgrimmar, durotar"] = true,
+},
+["rpgTrash"] = {
+["Ragefire Chasm"] = {
+["seen"] = {
+["Creature-0-7066-389-76-11323-3C32A93C1E"] = true,
+["Creature-0-7066-389-76-11322-743EFDF8A5"] = true,
+["Creature-0-7066-389-76-11320-FE85E9F13D"] = true,
+["Creature-0-7066-389-76-11318-65BFD665E3"] = true,
+["Creature-0-7066-389-76-11323-02A3C8CC87"] = true,
+["Creature-0-7066-389-76-11324-32197218F8"] = true,
+["Creature-0-7066-389-76-11319-EB2E9961EA"] = true,
+["Creature-0-7066-389-76-11323-004D68B987"] = true,
+["Creature-0-7066-389-76-11321-86F35C1871"] = true,
+["Creature-0-7066-389-76-11323-471691FFB6"] = true,
+["Creature-0-7066-389-76-11321-23338EBAB0"] = true,
+["Creature-0-7066-389-76-11321-01DA003394"] = true,
+["Creature-0-7066-389-76-11323-5626AF33DD"] = true,
+["Creature-0-7066-389-76-11318-41C60F69DE"] = true,
+["Creature-0-7066-389-76-11318-23338EBAB0"] = true,
+["Creature-0-7066-389-76-11324-013C3DD8EB"] = true,
+["Creature-0-7066-389-76-11322-A4C1E02F7C"] = true,
+["Creature-0-7066-389-76-11322-BAE31276FF"] = true,
+},
+["n"] = 18,
+},
+},
+["lootFilter"] = {
+["armorTypes"] = {
+},
+["classOnly"] = false,
+["recipes"] = false,
+["schools"] = {
+},
+["matchAll"] = true,
+["resists"] = {
+},
+["weaponTypes"] = {
+},
+["stats"] = {
+},
+["enabled"] = false,
 },
 }

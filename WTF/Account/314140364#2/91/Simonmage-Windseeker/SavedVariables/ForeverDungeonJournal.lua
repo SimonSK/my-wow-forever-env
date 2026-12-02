@@ -3,10 +3,10 @@ ForeverDungeonJournalCharacterDB = {
 ["trackedDungeons"] = {
 },
 ["hearthSpot"] = {
-["y"] = 0.3826407790184021,
-["mapID"] = 1458,
-["name"] = "Undercity",
-["x"] = 0.6777106523513794,
+["y"] = 0.5384185910224915,
+["mapID"] = 1414,
+["name"] = "The Crossroads",
+["x"] = 0.5357078313827515,
 ["v"] = 2,
 },
 ["rpgMaps"] = {
@@ -2256,11 +2256,13 @@ ForeverDungeonJournalCharacterDB = {
 ["arrowChains"] = {
 },
 ["flightPoints"] = {
+["sun rock retreat, stonetalon mountains"] = true,
+["grom'gol, stranglethorn"] = true,
+["camp taurajo, the barrens"] = true,
 ["orgrimmar, durotar"] = true,
 ["ratchet, the barrens"] = true,
-["camp taurajo, the barrens"] = true,
-["thunder bluff, mulgore"] = true,
 ["the sepulcher, silverpine forest"] = true,
+["thunder bluff, mulgore"] = true,
 ["undercity, tirisfal"] = true,
 ["crossroads, the barrens"] = true,
 },
@@ -2317,6 +2319,7 @@ ForeverDungeonJournalCharacterDB = {
 [92421] = true,
 [2843] = true,
 [5725] = true,
+[1221] = true,
 [1487] = true,
 [6981] = true,
 [92401] = true,

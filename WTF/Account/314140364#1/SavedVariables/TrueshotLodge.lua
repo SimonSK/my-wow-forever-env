@@ -5,7 +5,7 @@ TrueshotLodgeDB = {
 },
 ["filter_by_level"] = false,
 ["last_tab"] = "FAMILIES",
-["tooltip_off"] = {
+["debug_on"] = {
 },
 ["npc_tooltips"] = true,
 ["zone_filter"] = false,
@@ -13,97 +13,181 @@ TrueshotLodgeDB = {
 ["favorites"] = {
 },
 ["share_shard"] = true,
-["debug_on"] = {
+["tooltip_off"] = {
 },
 ["send_name"] = false,
 ["filter_by_pet"] = false,
-["send_name_tip"] = true,
+["filter_by_faction"] = false,
 ["minimapIcon"] = {
 ["minimapPos"] = 35.2439680356677,
 ["showInCompartment"] = true,
 ["hide"] = false,
 },
 ["share_moderators"] = true,
-["filter_favorites"] = false,
+["filter_tamed"] = false,
 ["share_group"] = true,
 ["filter_rares"] = false,
 ["collect"] = true,
+["debug"] = false,
+["sticky_selections"] = true,
+["share_peers"] = {
+["Simonmage Windseeker"] = {
+["first"] = 1796004957,
+["last"] = 1796005720,
+},
+["Jurny Forth"] = {
+["last"] = 1796003992,
+["first"] = 1796003992,
+},
+["Milspec Whupping"] = {
+["last"] = 1796004861,
+["first"] = 1796004861,
+},
+["Novvo Cane"] = {
+["last"] = 1796004450,
+["first"] = 1796004450,
+},
+["Dokromi Shadowbane"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Image Moonkit"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Vasken Forever"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Kyro Ashkro"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Holy Vôodoo"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Maegamoo Maegz"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Dimira Gloriano"] = {
+["last"] = 1796004297,
+["first"] = 1795998713,
+},
+["Luki Stormshadow"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Dihydrogen Monoxide"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Kelindae Onusborne"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Gharok Grimearth"] = {
+["last"] = 1795999423,
+["first"] = 1795998674,
+},
+["Talon Hawk"] = {
+["first"] = 1796005445,
+["last"] = 1796005445,
+},
+["Riliane Einar"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Fionna Doomfist"] = {
+["first"] = 1795998298,
+["last"] = 1795998674,
+},
+["Shanto Heavyshot"] = {
+["last"] = 1796005698,
+["first"] = 1795998674,
+},
+["Elizabeth Stormyreed"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Maka Totemkisser"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Brainless Mage"] = {
+["last"] = 1796004033,
+["first"] = 1796004033,
+},
+["Zul Otov"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["ßóßó ßàò"] = {
+["first"] = 1795999482,
+["last"] = 1795999482,
+},
+["Orchrist Swifthoof"] = {
+["first"] = 1795855314,
+["last"] = 1796004367,
+},
+["Durogrim Brokentusk"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Briar Stormclaw"] = {
+["first"] = 1796005508,
+["last"] = 1796005508,
+},
+["Polo Man"] = {
+["first"] = 1795997790,
+["last"] = 1795998674,
+},
+["Shadowhunter Targaryen"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Trade Hunty"] = {
+["last"] = 1796005356,
+["first"] = 1796004919,
+},
+["Zordie Mapleborne"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Wagyu Inkychyks"] = {
+["last"] = 1796004559,
+["first"] = 1796004559,
+},
+["Wendigos Bentfeather"] = {
+["first"] = 1796005383,
+["last"] = 1796005383,
+},
+["Kirkhill Graves"] = {
+["last"] = 1796005414,
+["first"] = 1796002273,
+},
+["Kayjun Spellweaver"] = {
+["last"] = 1796005086,
+["first"] = 1796005086,
+},
+["Sabi Rescue"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+["Artimus Howl"] = {
+["last"] = 1795998674,
+["first"] = 1795998674,
+},
+},
 ["selections"] = {
 ["FAMILIES"] = "Cat",
 ["OPTIONS"] = "collect",
 },
-["sticky_selections"] = true,
 ["ui_scale"] = 1,
-["share_peers"] = {
-["Mystic Mist"] = {
-["first"] = 1795939751,
-["last"] = 1795945201,
-},
-["Shadowz Dowz"] = {
-["first"] = 1795952015,
-["last"] = 1795952015,
-},
-["Trueshot Lodge"] = {
-["last"] = 1795935568,
-["first"] = 1795935568,
-},
-["Simonmage Windseeker"] = {
-["first"] = 1795952061,
-["last"] = 1795953078,
-},
-["Vishas Killa"] = {
-["last"] = 1795951575,
-["first"] = 1795951575,
-},
-["Coco Cliffstrider"] = {
-["first"] = 1795952072,
-["last"] = 1795952072,
-},
-["Yac Obi"] = {
-["last"] = 1795948973,
-["first"] = 1795948972,
-},
-["Orchrist Swifthoof"] = {
-["last"] = 1795939647,
-["first"] = 1795855314,
-},
-["Lhylee Bowster"] = {
-["first"] = 1795952199,
-["last"] = 1795952215,
-},
-["Magnus Opioidus"] = {
-["last"] = 1795952270,
-["first"] = 1795952270,
-},
-["Zippy Cup"] = {
-["first"] = 1795952088,
-["last"] = 1795952952,
-},
-["Alannah Mistrunner"] = {
-["last"] = 1795946959,
-["first"] = 1795942613,
-},
-["Cheino Calmbreeze"] = {
-["last"] = 1795947868,
-["first"] = 1795947868,
-},
-["Yeasty Hooves"] = {
-["last"] = 1795941494,
-["first"] = 1795941494,
-},
-["Larise Skyseer"] = {
-["first"] = 1795939646,
-["last"] = 1795946339,
-},
-["Nyte Wing"] = {
-["first"] = 1795952054,
-["last"] = 1795953033,
-},
-},
-["debug"] = false,
 ["share_zone"] = true,
-["filter_tamed"] = false,
-["filter_by_faction"] = false,
+["filter_favorites"] = false,
+["send_name_tip"] = true,
 ["ability_tooltips"] = true,
 },
 ["char"] = {
@@ -113,7 +197,9 @@ TrueshotLodgeDB = {
 },
 ["trained"] = {
 },
-["tab_order"] = {
+["tab_hidden"] = {
+},
+["tab_side"] = {
 },
 ["stable"] = {
 ["pets"] = {
@@ -121,14 +207,14 @@ TrueshotLodgeDB = {
 ["slots"] = {
 },
 },
-["tab_side"] = {
-},
-["tab_hidden"] = {
+["tab_order"] = {
 },
 },
-["Simon Windseeker - CAMWOW US2 Realm 7 PvE"] = {
-["trained_version"] = 3,
+["Simondruid Windseeker - "] = {
 ["trained_ids"] = {
+[24450] = true,
+[1264494] = true,
+[16827] = true,
 },
 ["trained"] = {
 },
@@ -151,7 +237,9 @@ TrueshotLodgeDB = {
 },
 ["trained"] = {
 },
-["tab_order"] = {
+["tab_hidden"] = {
+},
+["tab_side"] = {
 },
 ["stable"] = {
 ["pets"] = {
@@ -159,9 +247,7 @@ TrueshotLodgeDB = {
 ["slots"] = {
 },
 },
-["tab_side"] = {
-},
-["tab_hidden"] = {
+["tab_order"] = {
 },
 },
 ["Simon Windseeker - "] = {
@@ -169,7 +255,9 @@ TrueshotLodgeDB = {
 },
 ["trained"] = {
 },
-["tab_order"] = {
+["tab_hidden"] = {
+},
+["tab_side"] = {
 },
 ["stable"] = {
 ["pets"] = {
@@ -177,9 +265,7 @@ TrueshotLodgeDB = {
 ["slots"] = {
 },
 },
-["tab_side"] = {
-},
-["tab_hidden"] = {
+["tab_order"] = {
 },
 },
 ["Simonshaman Windseeker - "] = {
@@ -187,9 +273,7 @@ TrueshotLodgeDB = {
 },
 ["trained"] = {
 },
-["tab_hidden"] = {
-},
-["tab_side"] = {
+["tab_order"] = {
 },
 ["stable"] = {
 ["pets"] = {
@@ -197,10 +281,12 @@ TrueshotLodgeDB = {
 ["slots"] = {
 },
 },
-["tab_order"] = {
+["tab_side"] = {
+},
+["tab_hidden"] = {
 },
 },
-["Simonwarrior Windseeker - "] = {
+["Simonrogue Windseeker - "] = {
 ["trained_ids"] = {
 },
 ["trained"] = {
@@ -223,90 +309,31 @@ TrueshotLodgeDB = {
 ["trained_ids"] = {
 [17255] = true,
 [14916] = true,
-[16828] = true,
-[4187] = true,
-[24545] = true,
-[2649] = true,
-[4188] = true,
 [24549] = true,
+[4187] = true,
+[4188] = true,
+[2649] = true,
+[24545] = true,
+[16828] = true,
 },
 ["trained"] = {
 },
-["tab_order"] = {
+["tab_hidden"] = {
+},
+["tab_side"] = {
 },
 ["stable"] = {
 ["pets"] = {
-["Bear|Bear"] = {
-["attack_speed"] = 1.705000042915344,
-["stats"] = {
-["attack_power"] = 59,
-["xp_max"] = 2850,
-["crit"] = 0,
-["armor"] = 868,
-["health"] = 394,
-["damage_max"] = 30.8914852142334,
-["speed"] = 114.2857142857143,
-["res"] = {
-nil,
-0,
-0,
-0,
-0,
-0,
-},
-["damage_min"] = 23.8651237487793,
-["xp"] = 442,
-},
-["name"] = "Bear",
-["spells"] = {
-{
-["spell_id"] = 17255,
-["slot"] = 4,
-["name"] = "Bite",
-["rank"] = "Rank 2",
-},
-{
-["spell_id"] = 16828,
-["slot"] = 5,
-["name"] = "Claw",
-["rank"] = "Rank 2",
-},
-{
-["passive"] = true,
-["name"] = "Great Stamina",
-["slot"] = 8,
-["spell_id"] = 4188,
-["rank"] = "Rank 2",
-},
-{
-["spell_id"] = 14916,
-["slot"] = 9,
-["name"] = "Growl",
-["rank"] = "Rank 2",
-},
-{
-["passive"] = true,
-["name"] = "Natural Armor",
-["slot"] = 11,
-["spell_id"] = 24549,
-["rank"] = "Rank 2",
-},
-},
-["family"] = "Bear",
-["level"] = 13,
-["icon"] = 132183,
-["cached"] = 1795102859,
-},
 ["Fox|Fox"] = {
 ["cached"] = 1795242756,
 ["stats"] = {
 ["attack_power"] = 59,
-["xp_max"] = 2850,
-["crit"] = 4.252000331878662,
-["armor"] = 868,
+["xp"] = 2131,
+["damage_min"] = 19.71426200866699,
+["speed"] = 114.2857142857143,
 ["health"] = 365,
 ["damage_max"] = 25.51973533630371,
-["speed"] = 114.2857142857143,
+["armor"] = 868,
 ["res"] = {
 nil,
 0,
@@ -315,16 +342,18 @@ nil,
 0,
 0,
 },
-["damage_min"] = 19.71426200866699,
-["xp"] = 2131,
+["crit"] = 4.252000331878662,
+["xp_max"] = 2850,
 },
 ["name"] = "Fox",
+["level"] = 13,
+["family"] = "Fox",
 ["spells"] = {
 {
 ["spell_id"] = 17255,
-["slot"] = 4,
-["name"] = "Bite",
 ["rank"] = "Rank 2",
+["name"] = "Bite",
+["slot"] = 4,
 },
 {
 ["passive"] = true,
@@ -342,9 +371,9 @@ nil,
 },
 {
 ["spell_id"] = 14916,
-["slot"] = 9,
-["name"] = "Growl",
 ["rank"] = "Rank 2",
+["name"] = "Growl",
+["slot"] = 9,
 },
 {
 ["passive"] = true,
@@ -354,10 +383,69 @@ nil,
 ["rank"] = "Rank 2",
 },
 },
-["family"] = "Fox",
-["level"] = 13,
 ["icon"] = 458223,
 ["attack_speed"] = 1.281000018119812,
+},
+["Bear|Bear"] = {
+["attack_speed"] = 1.705000042915344,
+["stats"] = {
+["attack_power"] = 59,
+["xp"] = 442,
+["damage_min"] = 23.8651237487793,
+["speed"] = 114.2857142857143,
+["health"] = 394,
+["damage_max"] = 30.8914852142334,
+["armor"] = 868,
+["res"] = {
+nil,
+0,
+0,
+0,
+0,
+0,
+},
+["crit"] = 0,
+["xp_max"] = 2850,
+},
+["name"] = "Bear",
+["level"] = 13,
+["family"] = "Bear",
+["spells"] = {
+{
+["spell_id"] = 17255,
+["rank"] = "Rank 2",
+["name"] = "Bite",
+["slot"] = 4,
+},
+{
+["spell_id"] = 16828,
+["rank"] = "Rank 2",
+["name"] = "Claw",
+["slot"] = 5,
+},
+{
+["passive"] = true,
+["name"] = "Great Stamina",
+["slot"] = 8,
+["spell_id"] = 4188,
+["rank"] = "Rank 2",
+},
+{
+["spell_id"] = 14916,
+["rank"] = "Rank 2",
+["name"] = "Growl",
+["slot"] = 9,
+},
+{
+["passive"] = true,
+["name"] = "Natural Armor",
+["slot"] = 11,
+["spell_id"] = 24549,
+["rank"] = "Rank 2",
+},
+},
+["icon"] = 132183,
+["cached"] = 1795102859,
 },
 },
 ["active"] = "Fox|Fox",
@@ -368,9 +456,9 @@ nil,
 ["spells"] = {
 {
 ["spell_id"] = 17255,
-["slot"] = 4,
-["name"] = "Bite",
 ["rank"] = "Rank 2",
+["name"] = "Bite",
+["slot"] = 4,
 },
 {
 ["passive"] = true,
@@ -388,9 +476,9 @@ nil,
 },
 {
 ["spell_id"] = 14916,
-["slot"] = 9,
-["name"] = "Growl",
 ["rank"] = "Rank 2",
+["name"] = "Growl",
+["slot"] = 9,
 },
 {
 ["passive"] = true,
@@ -405,12 +493,12 @@ nil,
 ["attack_speed"] = 1.307000041007996,
 ["stats"] = {
 ["attack_power"] = 59,
-["xp_max"] = 2850,
-["crit"] = 4.252000331878662,
-["armor"] = 868,
+["xp"] = 2131,
+["damage_min"] = 19.71426200866699,
+["speed"] = 114.2857142857143,
 ["health"] = 365,
 ["damage_max"] = 25.51973533630371,
-["speed"] = 114.2857142857143,
+["armor"] = 868,
 ["res"] = {
 nil,
 0,
@@ -419,8 +507,8 @@ nil,
 0,
 0,
 },
-["damage_min"] = 19.71426200866699,
-["xp"] = 2131,
+["crit"] = 4.252000331878662,
+["xp_max"] = 2850,
 },
 ["family"] = "Fox",
 ["level"] = 13,
@@ -432,15 +520,15 @@ nil,
 ["spells"] = {
 {
 ["spell_id"] = 17255,
-["slot"] = 4,
-["name"] = "Bite",
 ["rank"] = "Rank 2",
+["name"] = "Bite",
+["slot"] = 4,
 },
 {
 ["spell_id"] = 16828,
-["slot"] = 5,
-["name"] = "Claw",
 ["rank"] = "Rank 2",
+["name"] = "Claw",
+["slot"] = 5,
 },
 {
 ["passive"] = true,
@@ -451,9 +539,9 @@ nil,
 },
 {
 ["spell_id"] = 14916,
-["slot"] = 9,
-["name"] = "Growl",
 ["rank"] = "Rank 2",
+["name"] = "Growl",
+["slot"] = 9,
 },
 {
 ["passive"] = true,
@@ -468,12 +556,12 @@ nil,
 ["attack_speed"] = 1.705000042915344,
 ["stats"] = {
 ["attack_power"] = 59,
-["xp_max"] = 2850,
-["crit"] = 0,
-["armor"] = 868,
+["xp"] = 442,
+["damage_min"] = 23.8651237487793,
+["speed"] = 114.2857142857143,
 ["health"] = 394,
 ["damage_max"] = 30.8914852142334,
-["speed"] = 114.2857142857143,
+["armor"] = 868,
 ["res"] = {
 nil,
 0,
@@ -482,8 +570,8 @@ nil,
 0,
 0,
 },
-["damage_min"] = 23.8651237487793,
-["xp"] = 442,
+["crit"] = 0,
+["xp_max"] = 2850,
 },
 ["family"] = "Bear",
 ["level"] = 13,
@@ -493,12 +581,11 @@ nil,
 },
 ["purchased"] = 1,
 },
-["tab_side"] = {
-},
-["tab_hidden"] = {
+["tab_order"] = {
 },
 },
-["Simonrogue Windseeker - "] = {
+["Simon Windseeker - CAMWOW US2 Realm 7 PvE"] = {
+["trained_version"] = 3,
 ["trained_ids"] = {
 },
 ["trained"] = {
@@ -522,9 +609,7 @@ nil,
 },
 ["trained"] = {
 },
-["tab_hidden"] = {
-},
-["tab_side"] = {
+["tab_order"] = {
 },
 ["stable"] = {
 ["pets"] = {
@@ -532,7 +617,9 @@ nil,
 ["slots"] = {
 },
 },
-["tab_order"] = {
+["tab_side"] = {
+},
+["tab_hidden"] = {
 },
 },
 ["Simonhunter Windseeker - "] = {
@@ -550,17 +637,19 @@ nil,
 [24493] = true,
 [17255] = true,
 [17256] = true,
-[24488] = true,
+[16829] = true,
 [24550] = true,
 [4187] = true,
 [1755] = true,
 [24492] = true,
 [24545] = true,
-[16829] = true,
+[24488] = true,
 },
 ["trained"] = {
 },
-["tab_order"] = {
+["tab_hidden"] = {
+},
+["tab_side"] = {
 },
 ["stable"] = {
 ["pets"] = {
@@ -568,12 +657,12 @@ nil,
 ["name"] = "Cat",
 ["stats"] = {
 ["xp_max"] = 6825,
-["attack_power"] = 100,
-["crit"] = 3.17680025100708,
-["armor"] = 1362,
+["xp"] = 26,
+["damage_min"] = 33.05241775512695,
+["speed"] = 148.5714231218611,
 ["health"] = 801,
 ["damage_max"] = 42.82841873168945,
-["speed"] = 148.5714231218611,
+["armor"] = 1362,
 ["res"] = {
 nil,
 30,
@@ -582,10 +671,12 @@ nil,
 30,
 30,
 },
-["damage_min"] = 33.05241775512695,
-["xp"] = 26,
+["crit"] = 3.17680025100708,
+["attack_power"] = 100,
 },
-["cached"] = 1795952684,
+["cached"] = 1796005149,
+["level"] = 22,
+["family"] = "Cat",
 ["spells"] = {
 {
 ["passive"] = true,
@@ -596,15 +687,15 @@ nil,
 },
 {
 ["spell_id"] = 17256,
-["slot"] = 5,
-["name"] = "Bite",
 ["rank"] = "Rank 3",
+["name"] = "Bite",
+["slot"] = 5,
 },
 {
 ["spell_id"] = 16829,
-["slot"] = 6,
-["name"] = "Claw",
 ["rank"] = "Rank 3",
+["name"] = "Claw",
+["slot"] = 6,
 },
 {
 ["passive"] = true,
@@ -636,9 +727,9 @@ nil,
 },
 {
 ["spell_id"] = 14917,
-["slot"] = 13,
-["name"] = "Growl",
 ["rank"] = "Rank 3",
+["name"] = "Growl",
+["slot"] = 13,
 },
 {
 ["passive"] = true,
@@ -662,8 +753,6 @@ nil,
 ["rank"] = "Rank 1",
 },
 },
-["family"] = "Cat",
-["level"] = 22,
 ["icon"] = 132185,
 ["attack_speed"] = 1.10699999332428,
 },
@@ -671,12 +760,12 @@ nil,
 ["cached"] = 1795857889,
 ["stats"] = {
 ["attack_power"] = 69,
-["xp_max"] = 3225,
-["crit"] = 0,
-["armor"] = 1021,
+["xp"] = 260,
+["damage_min"] = 26.89341354370117,
+["speed"] = 148.5714231218611,
 ["health"] = 486,
 ["damage_max"] = 34.60517120361328,
-["speed"] = 148.5714231218611,
+["armor"] = 1021,
 ["res"] = {
 nil,
 0,
@@ -685,22 +774,24 @@ nil,
 0,
 0,
 },
-["damage_min"] = 26.89341354370117,
-["xp"] = 260,
+["crit"] = 0,
+["xp_max"] = 3225,
 },
 ["name"] = "Bear",
+["level"] = 14,
+["family"] = "Bear",
 ["spells"] = {
 {
 ["spell_id"] = 17255,
-["rank"] = "Rank 2",
-["name"] = "Bite",
 ["slot"] = 4,
+["name"] = "Bite",
+["rank"] = "Rank 2",
 },
 {
 ["spell_id"] = 16828,
-["rank"] = "Rank 2",
-["name"] = "Claw",
 ["slot"] = 5,
+["name"] = "Claw",
+["rank"] = "Rank 2",
 },
 {
 ["passive"] = true,
@@ -711,9 +802,9 @@ nil,
 },
 {
 ["spell_id"] = 14916,
-["rank"] = "Rank 2",
-["name"] = "Growl",
 ["slot"] = 9,
+["name"] = "Growl",
+["rank"] = "Rank 2",
 },
 {
 ["passive"] = true,
@@ -723,8 +814,6 @@ nil,
 ["rank"] = "Rank 2",
 },
 },
-["family"] = "Bear",
-["level"] = 14,
 ["icon"] = 132183,
 ["attack_speed"] = 1.705000042915344,
 },
@@ -732,12 +821,12 @@ nil,
 ["attack_speed"] = 1.705000042915344,
 ["stats"] = {
 ["xp_max"] = 6300,
-["xp"] = 150,
-["damage_min"] = 36.44474792480469,
-["speed"] = 148.5714231218611,
+["attack_power"] = 94,
+["crit"] = 0,
+["armor"] = 1156,
 ["health"] = 678,
 ["damage_max"] = 47.32355880737305,
-["armor"] = 1156,
+["speed"] = 148.5714231218611,
 ["res"] = {
 nil,
 0,
@@ -746,20 +835,20 @@ nil,
 0,
 0,
 },
-["crit"] = 0,
-["attack_power"] = 94,
+["damage_min"] = 36.44474792480469,
+["xp"] = 150,
 },
 ["name"] = "Spider",
-["level"] = 21,
-["family"] = "Spider",
 ["spells"] = {
 {
 ["spell_id"] = 1265843,
-["rank"] = "Rank 1",
-["name"] = "Web",
 ["slot"] = 9,
+["name"] = "Web",
+["rank"] = "Rank 1",
 },
 },
+["family"] = "Spider",
+["level"] = 21,
 ["icon"] = 132196,
 ["cached"] = 1795857819,
 },
@@ -767,12 +856,12 @@ nil,
 ["attack_speed"] = 1.705000042915344,
 ["stats"] = {
 ["xp_max"] = 5800,
-["xp"] = 580,
-["damage_min"] = 41.15555953979492,
-["speed"] = 148.5714231218611,
+["attack_power"] = 91,
+["crit"] = 0,
+["armor"] = 1163,
 ["health"] = 638,
 ["damage_max"] = 53.42761993408203,
-["armor"] = 1163,
+["speed"] = 148.5714231218611,
 ["res"] = {
 nil,
 0,
@@ -781,20 +870,20 @@ nil,
 0,
 0,
 },
-["crit"] = 0,
-["attack_power"] = 91,
+["damage_min"] = 41.15555953979492,
+["xp"] = 580,
 },
 ["name"] = "Wolf",
-["level"] = 20,
-["family"] = "Wolf",
 ["spells"] = {
 {
 ["spell_id"] = 17256,
-["rank"] = "Rank 3",
-["name"] = "Bite",
 ["slot"] = 4,
+["name"] = "Bite",
+["rank"] = "Rank 3",
 },
 },
+["family"] = "Wolf",
+["level"] = 20,
 ["icon"] = 132203,
 ["cached"] = 1795857707,
 },
@@ -802,12 +891,12 @@ nil,
 ["cached"] = 1795585964,
 ["stats"] = {
 ["attack_power"] = 68,
-["xp_max"] = 3600,
-["crit"] = 0,
-["armor"] = 968,
+["xp"] = 907,
+["damage_min"] = 23.24572563171387,
+["speed"] = 114.2857142857143,
 ["health"] = 439,
 ["damage_max"] = 30.20096969604492,
-["speed"] = 114.2857142857143,
+["armor"] = 968,
 ["res"] = {
 nil,
 0,
@@ -816,16 +905,18 @@ nil,
 0,
 0,
 },
-["damage_min"] = 23.24572563171387,
-["xp"] = 907,
+["crit"] = 0,
+["xp_max"] = 3600,
 },
 ["name"] = "Fox",
+["level"] = 15,
+["family"] = "Fox",
 ["spells"] = {
 {
 ["spell_id"] = 17255,
-["slot"] = 4,
-["name"] = "Bite",
 ["rank"] = "Rank 2",
+["name"] = "Bite",
+["slot"] = 4,
 },
 {
 ["passive"] = true,
@@ -843,9 +934,9 @@ nil,
 },
 {
 ["spell_id"] = 14916,
-["slot"] = 9,
-["name"] = "Growl",
 ["rank"] = "Rank 2",
+["name"] = "Growl",
+["slot"] = 9,
 },
 {
 ["passive"] = true,
@@ -855,8 +946,6 @@ nil,
 ["rank"] = "Rank 2",
 },
 },
-["family"] = "Fox",
-["level"] = 15,
 ["icon"] = 458223,
 ["attack_speed"] = 1.281000018119812,
 },
@@ -876,15 +965,15 @@ nil,
 },
 {
 ["spell_id"] = 17256,
-["slot"] = 5,
-["name"] = "Bite",
 ["rank"] = "Rank 3",
+["name"] = "Bite",
+["slot"] = 5,
 },
 {
 ["spell_id"] = 16829,
-["slot"] = 6,
-["name"] = "Claw",
 ["rank"] = "Rank 3",
+["name"] = "Claw",
+["slot"] = 6,
 },
 {
 ["passive"] = true,
@@ -916,9 +1005,9 @@ nil,
 },
 {
 ["spell_id"] = 14917,
-["slot"] = 13,
-["name"] = "Growl",
 ["rank"] = "Rank 3",
+["name"] = "Growl",
+["slot"] = 13,
 },
 {
 ["passive"] = true,
@@ -942,17 +1031,17 @@ nil,
 ["rank"] = "Rank 1",
 },
 },
-["name"] = "Cat",
+["attack_speed"] = 1.10699999332428,
 ["display_id"] = 1977,
-["cached"] = 1795952681,
+["name"] = "Cat",
 ["stats"] = {
 ["xp_max"] = 6825,
-["attack_power"] = 100,
-["crit"] = 3.17680025100708,
-["armor"] = 1362,
+["xp"] = 26,
+["damage_min"] = 33.05241775512695,
+["speed"] = 148.5714231218611,
 ["health"] = 801,
 ["damage_max"] = 42.82841873168945,
-["speed"] = 148.5714231218611,
+["armor"] = 1362,
 ["res"] = {
 nil,
 30,
@@ -961,28 +1050,28 @@ nil,
 30,
 30,
 },
-["damage_min"] = 33.05241775512695,
-["xp"] = 26,
+["crit"] = 3.17680025100708,
+["attack_power"] = 100,
 },
 ["family"] = "Cat",
 ["level"] = 22,
 ["icon"] = 132185,
-["attack_speed"] = 1.129000067710877,
+["cached"] = 1796005146,
 },
 [3] = {
 ["creature_id"] = 250927,
 ["spells"] = {
 {
 ["spell_id"] = 17255,
-["rank"] = "Rank 2",
-["name"] = "Bite",
 ["slot"] = 4,
+["name"] = "Bite",
+["rank"] = "Rank 2",
 },
 {
 ["spell_id"] = 16828,
-["rank"] = "Rank 2",
-["name"] = "Claw",
 ["slot"] = 5,
+["name"] = "Claw",
+["rank"] = "Rank 2",
 },
 {
 ["passive"] = true,
@@ -993,9 +1082,9 @@ nil,
 },
 {
 ["spell_id"] = 14916,
-["rank"] = "Rank 2",
-["name"] = "Growl",
 ["slot"] = 9,
+["name"] = "Growl",
+["rank"] = "Rank 2",
 },
 {
 ["passive"] = true,
@@ -1005,17 +1094,17 @@ nil,
 ["rank"] = "Rank 2",
 },
 },
-["name"] = "Bear",
+["attack_speed"] = 1.705000042915344,
 ["display_id"] = 136605,
-["cached"] = 1795857889,
+["name"] = "Bear",
 ["stats"] = {
 ["attack_power"] = 69,
-["xp_max"] = 3225,
-["crit"] = 0,
-["armor"] = 1021,
+["xp"] = 260,
+["damage_min"] = 26.89341354370117,
+["speed"] = 148.5714231218611,
 ["health"] = 486,
 ["damage_max"] = 34.60517120361328,
-["speed"] = 148.5714231218611,
+["armor"] = 1021,
 ["res"] = {
 nil,
 0,
@@ -1024,20 +1113,18 @@ nil,
 0,
 0,
 },
-["damage_min"] = 26.89341354370117,
-["xp"] = 260,
+["crit"] = 0,
+["xp_max"] = 3225,
 },
 ["family"] = "Bear",
 ["level"] = 14,
 ["icon"] = 132183,
-["attack_speed"] = 1.705000042915344,
+["cached"] = 1795857889,
 },
 },
 ["purchased"] = 1,
 },
-["tab_side"] = {
-},
-["tab_hidden"] = {
+["tab_order"] = {
 },
 },
 ["Simonwarrior Windseeker - CAMWOW US2 Realm 7 PvE"] = {
@@ -1046,7 +1133,9 @@ nil,
 },
 ["trained"] = {
 },
-["tab_order"] = {
+["tab_hidden"] = {
+},
+["tab_side"] = {
 },
 ["stable"] = {
 ["pets"] = {
@@ -1054,16 +1143,11 @@ nil,
 ["slots"] = {
 },
 },
-["tab_side"] = {
-},
-["tab_hidden"] = {
+["tab_order"] = {
 },
 },
-["Simondruid Windseeker - "] = {
+["Simonwarrior Windseeker - "] = {
 ["trained_ids"] = {
-[24450] = true,
-[16827] = true,
-[1264494] = true,
 },
 ["trained"] = {
 },
@@ -1089,18 +1173,18 @@ TrueshotLodgeCollected = {
 ["map_id"] = 1454,
 ["services"] = {
 {
-["pet_ability"] = true,
-["name"] = "Nature Resistance",
 ["cost"] = 440,
+["name"] = "Nature Resistance",
+["pet_ability"] = true,
 ["spell_id"] = 24492,
 ["required_level"] = 20,
 ["icon"] = 136085,
 ["rank"] = "Rank 1",
 },
 {
-["pet_ability"] = true,
-["name"] = "Shadow Resistance",
 ["cost"] = 440,
+["name"] = "Shadow Resistance",
+["pet_ability"] = true,
 ["spell_id"] = 24488,
 ["required_level"] = 20,
 ["icon"] = 136121,
@@ -1108,25 +1192,25 @@ TrueshotLodgeCollected = {
 },
 },
 ["subzone"] = "Valley of Honor",
-["sig"] = "eb28165e",
-["name"] = "Xao'tsu",
-["faction"] = "Horde",
-["y"] = 15.09,
-["x"] = 66.45,
+["id"] = 10088,
 ["title"] = "Pet Trainer",
 ["last_seen"] = 1795693113,
+["y"] = 15.09,
+["x"] = 66.45,
+["name"] = "Xao'tsu",
+["faction"] = "Horde",
 ["reaction"] = 5,
 ["level"] = 40,
 ["ui_map_id"] = 1454,
-["id"] = 10088,
+["sig"] = "eb28165e",
 },
 },
 ["addon"] = {
 ["locale"] = "enUS",
 ["file_id"] = "fcd076d6676b7f2c",
 ["version"] = "1.60.1.47",
-["sig"] = "1e428ce0",
-["saved_at"] = 1795953229,
+["sig"] = "e115d176",
+["saved_at"] = 1796005736,
 },
 ["tames"] = {
 {
@@ -1139,14 +1223,14 @@ TrueshotLodgeCollected = {
 ["family_id"] = 2,
 ["classification"] = "normal",
 ["map_id"] = 1413,
-["x"] = 46.93,
+["pet_guid"] = "Pet-0-15296-1-4401315-165189-CB1471F6A5",
 ["sig"] = "3951d549",
 ["spells"] = {
 {
 ["spell_id"] = 1755,
-["slot"] = 4,
-["name"] = "Cower",
 ["rank"] = "Rank 4",
+["name"] = "Cower",
+["slot"] = 4,
 },
 {
 ["passive"] = true,
@@ -1156,11 +1240,11 @@ TrueshotLodgeCollected = {
 ["rank"] = "Rank 1",
 },
 },
-["attack_speed"] = 1.10699999332428,
+["name"] = "Savannah Patriarch",
 ["tame_spell_id"] = 1515,
 ["y"] = 13.99,
-["pet_guid"] = "Pet-0-15296-1-4401315-165189-CB1471F6A5",
-["name"] = "Savannah Patriarch",
+["x"] = 46.93,
+["attack_speed"] = 1.10699999332428,
 ["tamed"] = 1795585991,
 ["family"] = "Cat",
 ["pet_family_id"] = 2,
@@ -1176,15 +1260,15 @@ TrueshotLodgeCollected = {
 ["family_id"] = 4,
 ["classification"] = "normal",
 ["map_id"] = 1440,
-["x"] = 66.93,
+["pet_guid"] = "Pet-0-34668-1-13991261-165189-AE1EEBC1E6",
 ["sig"] = "82f936e0",
 ["spells"] = {
 },
-["name"] = "Ashenvale Bear",
+["attack_speed"] = 1.705000042915344,
 ["tame_spell_id"] = 1515,
 ["y"] = 76.86,
-["pet_guid"] = "Pet-0-34668-1-13991261-165189-AE1EEBC1E6",
-["attack_speed"] = 1.705000042915344,
+["x"] = 66.93,
+["name"] = "Ashenvale Bear",
 ["tamed"] = 1795857259,
 ["family"] = "Bear",
 ["pet_family_id"] = 4,
@@ -1201,15 +1285,15 @@ TrueshotLodgeCollected = {
 ["family_id"] = 1,
 ["classification"] = "normal",
 ["map_id"] = 1440,
-["pet_guid"] = "Pet-0-17023-1-14281251-165189-6B06656ED1",
+["x"] = 66.98,
 ["sig"] = "088283d3",
 ["spells"] = {
 },
-["name"] = "Ghostpaw Runner",
+["attack_speed"] = 1.705000042915344,
 ["tame_spell_id"] = 1515,
 ["y"] = 78.46,
-["x"] = 66.98,
-["attack_speed"] = 1.705000042915344,
+["pet_guid"] = "Pet-0-17023-1-14281251-165189-6B06656ED1",
+["name"] = "Ghostpaw Runner",
 ["tamed"] = 1795857470,
 ["family"] = "Wolf",
 ["pet_family_id"] = 1,
@@ -1226,15 +1310,15 @@ TrueshotLodgeCollected = {
 ["family_id"] = 3,
 ["classification"] = "normal",
 ["map_id"] = 1440,
-["pet_guid"] = "Pet-0-6229-1-13119653-165189-00D24CE92D",
+["x"] = 63.65,
 ["sig"] = "40cbde02",
 ["spells"] = {
 },
-["name"] = "Wildthorn Stalker",
+["attack_speed"] = 1.705000042915344,
 ["tame_spell_id"] = 1515,
 ["y"] = 77.86,
-["x"] = 63.65,
-["attack_speed"] = 1.705000042915344,
+["pet_guid"] = "Pet-0-6229-1-13119653-165189-00D24CE92D",
+["name"] = "Wildthorn Stalker",
 ["tamed"] = 1795857736,
 ["family"] = "Spider",
 ["pet_family_id"] = 3,
@@ -1246,12 +1330,12 @@ TrueshotLodgeCollected = {
 },
 ["beast_training"] = {
 ["Swipe|Rank 1"] = {
-["spell_id"] = 779,
+["sig"] = "301dae16",
 ["name"] = "Swipe",
 ["cost"] = 1400,
-["sig"] = "301dae16",
-["required_level"] = 16,
+["spell_id"] = 779,
 ["last_seen"] = 1795487187,
+["required_level"] = 16,
 ["rank"] = "Rank 1",
 },
 },

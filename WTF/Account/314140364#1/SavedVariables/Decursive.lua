@@ -1,359 +1,369 @@
 
 DecursiveDB = {
 ["global"] = {
-["LastVersionAnnounce"] = 1795951855,
+["LastVersionAnnounce"] = 1796004411,
 ["delayedDebuffOccurences"] = 48,
 ["delayedUnDebuffOccurences"] = 17,
 ["NonRelease"] = "2.9.0-RC5",
 ["t_SpellIDsSoundReg"] = {
 [1271513] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 8,
+["from"] = "history",
 },
 [853] = {
 ["enabled"] = true,
-["spellType"] = 1,
 ["from"] = "history",
+["spellType"] = 1,
 },
 [512] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
+},
+[12255] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 4,
 },
 [6922] = {
 ["enabled"] = true,
-["spellType"] = 4,
 ["from"] = "history",
+["spellType"] = 4,
 },
 [3256] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 16,
+["from"] = "history",
 },
 [1319539] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 16,
+["from"] = "history",
 },
 [6866] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [8137] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 16,
+["from"] = "history",
 },
 [7947] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 8,
+["from"] = "history",
 },
 [172] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [1297068] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [9991] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 8,
+["from"] = "history",
 },
 [7124] = {
 ["enabled"] = true,
-["spellType"] = 4,
 ["from"] = "history",
+["spellType"] = 4,
 },
 [1311677] = {
 ["enabled"] = true,
-["spellType"] = 4,
 ["from"] = "history",
+["spellType"] = 4,
 },
 [8014] = {
 ["enabled"] = true,
-["spellType"] = 16,
 ["from"] = "history",
+["spellType"] = 16,
 },
 [8078] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [8142] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
+},
+[8016] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 16,
 },
 [3485] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [16449] = {
 ["enabled"] = true,
-["spellType"] = 16,
 ["from"] = "history",
+["spellType"] = 16,
 },
 [14323] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [15848] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 16,
+["from"] = "history",
 },
 [3264] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [7068] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 4,
+["from"] = "history",
 },
 [6751] = {
 ["enabled"] = true,
-["spellType"] = 8,
 ["from"] = "history",
+["spellType"] = 8,
 },
 [3583] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 8,
+["from"] = "history",
 },
 [11922] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [13322] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [7964] = {
 ["enabled"] = true,
-["spellType"] = 1,
 ["from"] = "history",
+["spellType"] = 1,
 },
 [18267] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 4,
+["from"] = "history",
 },
 [3427] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 16,
+["from"] = "history",
 },
 [6950] = {
 ["enabled"] = true,
-["spellType"] = 1,
 ["from"] = "history",
+["spellType"] = 1,
 },
 [23103] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 1,
+["from"] = "history",
 },
 [7399] = {
 ["enabled"] = true,
-["spellType"] = 1,
 ["from"] = "history",
+["spellType"] = 1,
 },
 [707] = {
 ["enabled"] = true,
-["spellType"] = 1,
 ["from"] = "history",
+["spellType"] = 1,
 },
 [5116] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 1,
+},
+[8267] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 4,
+},
+[8040] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 1,
+},
+[7279] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 16,
+},
+[9672] = {
 ["enabled"] = true,
 ["spellType"] = 1,
 ["from"] = "history",
 },
-[8267] = {
+[700] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 1,
+},
+[589] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 1,
+},
+[3150] = {
+["enabled"] = true,
+["spellType"] = 16,
+["from"] = "history",
+},
+[8282] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 4,
+},
+[6205] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 4,
+},
+[15039] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 1,
+},
+[3358] = {
+["enabled"] = true,
+["spellType"] = 8,
+["from"] = "history",
+},
+[10251] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 16,
+},
+[1130] = {
+["enabled"] = true,
+["spellType"] = 1,
+["from"] = "history",
+},
+[980] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 4,
+},
+[8050] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 1,
+},
+[7098] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 4,
+},
+[6136] = {
+["enabled"] = true,
+["spellType"] = 1,
+["from"] = "history",
+},
+[7272] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 1,
+},
+[16458] = {
+["enabled"] = true,
+["spellType"] = 16,
+["from"] = "history",
+},
+[14517] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 1,
+},
+[6278] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 16,
+},
+[7992] = {
+["enabled"] = true,
+["spellType"] = 8,
+["from"] = "history",
+},
+[8138] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 16,
+},
+[744] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 8,
+},
+[17105] = {
 ["enabled"] = true,
 ["spellType"] = 4,
 ["from"] = "history",
 },
-[8040] = {
+[7357] = {
+["enabled"] = true,
+["spellType"] = 8,
+["from"] = "history",
+},
+[20792] = {
 ["enabled"] = true,
 ["spellType"] = 1,
 ["from"] = "history",
 },
-[7279] = {
+[7713] = {
+["enabled"] = true,
+["from"] = "history",
+["spellType"] = 4,
+},
+[8139] = {
 ["enabled"] = true,
 ["spellType"] = 16,
 ["from"] = "history",
 },
-[9672] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 1,
-},
-[700] = {
-["enabled"] = true,
-["spellType"] = 1,
-["from"] = "history",
-},
-[589] = {
-["enabled"] = true,
-["spellType"] = 1,
-["from"] = "history",
-},
-[3150] = {
+[6907] = {
 ["enabled"] = true,
 ["from"] = "history",
 ["spellType"] = 16,
 },
-[8282] = {
+[20800] = {
+["enabled"] = true,
+["spellType"] = 1,
+["from"] = "history",
+},
+[3237] = {
+["enabled"] = true,
+["spellType"] = 4,
+["from"] = "history",
+},
+[6870] = {
+["enabled"] = true,
+["spellType"] = 1,
+["from"] = "history",
+},
+[18266] = {
 ["enabled"] = true,
 ["spellType"] = 4,
 ["from"] = "history",
 },
 [1303309] = {
 ["enabled"] = true,
-["from"] = "history",
 ["spellType"] = 8,
-},
-[18266] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 4,
-},
-[6870] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 1,
-},
-[3237] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 4,
-},
-[1130] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 1,
-},
-[8050] = {
-["enabled"] = true,
-["spellType"] = 1,
-["from"] = "history",
-},
-[6907] = {
-["enabled"] = true,
-["spellType"] = 16,
-["from"] = "history",
-},
-[7098] = {
-["enabled"] = true,
-["spellType"] = 4,
-["from"] = "history",
-},
-[8139] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 16,
-},
-[7713] = {
-["enabled"] = true,
-["spellType"] = 4,
-["from"] = "history",
-},
-[16458] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 16,
-},
-[14517] = {
-["enabled"] = true,
-["spellType"] = 1,
-["from"] = "history",
-},
-[20792] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 1,
-},
-[7357] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 8,
-},
-[8138] = {
-["enabled"] = true,
-["spellType"] = 16,
-["from"] = "history",
-},
-[744] = {
-["enabled"] = true,
-["spellType"] = 8,
-["from"] = "history",
-},
-[17105] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 4,
-},
-[7992] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 8,
-},
-[6278] = {
-["enabled"] = true,
-["spellType"] = 16,
-["from"] = "history",
-},
-[7272] = {
-["enabled"] = true,
-["spellType"] = 1,
-["from"] = "history",
-},
-[6136] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 1,
-},
-[980] = {
-["enabled"] = true,
-["spellType"] = 4,
-["from"] = "history",
-},
-[20800] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 1,
-},
-[10251] = {
-["enabled"] = true,
-["spellType"] = 16,
-["from"] = "history",
-},
-[3358] = {
-["enabled"] = true,
-["from"] = "history",
-["spellType"] = 8,
-},
-[15039] = {
-["enabled"] = true,
-["spellType"] = 1,
-["from"] = "history",
-},
-[6205] = {
-["enabled"] = true,
-["spellType"] = 4,
 ["from"] = "history",
 },
 },

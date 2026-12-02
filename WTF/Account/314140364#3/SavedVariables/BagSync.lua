@@ -16,49 +16,12 @@ BagSyncDB = {
 ["guildrealm"] = "",
 ["bank"] = {
 [6] = {
-"2771;20",
-"2771;20",
-"2771;20",
-"2771;20",
-"2836;20",
-"2836;20",
-"2836;20",
-"2836;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
-"2840;20",
 "2770;20",
 "2770;20",
 "2770;20",
 "2770;20",
 "2770;20",
 "2770;20",
-"2770;20",
-"2770;20",
-"2770;20",
-"2770;20",
-"2770;20",
-"2835;20",
-"2835;20",
-"2835;20",
-"2835;20",
-"2835;20",
-"2835;20",
-"2835;20",
-"2835;20",
-"2835;20",
-"2835;20",
 "2835;20",
 "2835;20",
 "2835;20",
@@ -71,25 +34,20 @@ BagSyncDB = {
 ["rwsKey"] = "",
 ["gender"] = 3,
 ["equipbags"] = {
+["bank"] = {
+},
 ["bag"] = {
 "4496;1;bagslot=1",
 "4496;1;bagslot=2",
 "828;1;bagslot=3",
 "5572;1;bagslot=4",
 },
-["bank"] = {
-},
-},
-["currency"] = {
-},
-["class_id"] = 1,
-["race_id"] = 2,
-["money"] = 4,
-["faction"] = "Horde",
-["professions"] = {
 },
 ["bag"] = {
 {
+"2835;20",
+"2835;20",
+"2835;3",
 },
 {
 },
@@ -99,26 +57,34 @@ BagSyncDB = {
 },
 [0] = {
 "6948",
-"3577",
 "249391;20",
 "249391;2",
-"2771;20",
-"2771;20",
+"2841;20",
+"2841;20",
+"2841;20",
+"2841;20",
+"2841;20",
+"2841;20",
+"2841;4",
 "2771;14",
-"2836;20",
 "2836;6",
-"2842;2",
-"2775;14",
+"2842;11",
 "2840",
-"2770;20",
 "2770;20",
 "2770;6",
 "2835;20",
 "2835;20",
 "2835;20",
 "2835;20",
-"2835;2",
 },
+},
+["class_id"] = 1,
+["race_id"] = 2,
+["money"] = 4,
+["faction"] = "Horde",
+["professions"] = {
+},
+["currency"] = {
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
@@ -144,25 +110,25 @@ BagSyncDB = {
 ["realmKey"] = "",
 ["rwsKey"] = "",
 ["gender"] = 2,
-["local_class_name"] = "Warrior",
+["equipbags"] = {
+["bag"] = {
+},
+},
 ["bag"] = {
 [0] = {
 "6948",
 },
 },
-["currency"] = {
-},
+["class_id"] = 1,
 ["race_id"] = 2,
 ["money"] = 4,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["class_id"] = 1,
+["currency"] = {
+},
 ["local_race_name"] = "Orc",
-["equipbags"] = {
-["bag"] = {
-},
-},
+["local_class_name"] = "Warrior",
 },
 ["Simonfood Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-male",
@@ -200,12 +166,20 @@ BagSyncDB = {
 ["rwsKey"] = "",
 ["gender"] = 2,
 ["equipbags"] = {
-["bag"] = {
-},
 ["bank"] = {
 },
+["bag"] = {
 },
-["currency"] = {
+},
+["bag"] = {
+[0] = {
+"6948",
+"5342;5",
+"1179;11",
+"4536;2",
+"159;10",
+"2678;3",
+},
 },
 ["class_id"] = 1,
 ["race_id"] = 2,
@@ -213,15 +187,7 @@ BagSyncDB = {
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["bag"] = {
-[0] = {
-"6948",
-"5342;5",
-"1179;7",
-"4536;2",
-"159;10",
-"2678;3",
-},
+["currency"] = {
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
@@ -247,6 +213,7 @@ BagSyncDB = {
 "5635;5",
 "5635;5",
 "5635;5",
+"1475;5",
 "5134;5",
 "5134;5",
 "5134;5",
@@ -257,6 +224,9 @@ BagSyncDB = {
 "5134;5",
 "5134;5",
 "5134;5",
+"17056;20",
+"17056;20",
+"17056;20",
 "17056;20",
 "17056;20",
 "17056;20",
@@ -274,13 +244,21 @@ BagSyncDB = {
 ["rwsKey"] = "",
 ["gender"] = 2,
 ["equipbags"] = {
-["bank"] = {
-},
 ["bag"] = {
 "5572;1;bagslot=1",
 "5572;1;bagslot=2",
 "5572;1;bagslot=3",
 },
+["bank"] = {
+},
+},
+["currency"] = {
+},
+["class_id"] = 1,
+["race_id"] = 2,
+["money"] = 4,
+["faction"] = "Horde",
+["professions"] = {
 },
 ["bag"] = {
 {
@@ -293,18 +271,10 @@ BagSyncDB = {
 "6948",
 "6530",
 "5635;3",
-"1475;5",
-"5134;3",
+"1475;3",
+"5134;4",
 "17056",
 },
-},
-["class_id"] = 1,
-["race_id"] = 2,
-["money"] = 4,
-["faction"] = "Horde",
-["professions"] = {
-},
-["currency"] = {
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
@@ -325,57 +295,68 @@ BagSyncDB = {
 ["guildrealm"] = "",
 ["bank"] = {
 [6] = {
+"10978;20",
 "10939;20",
 "10939;20",
 "10939;20",
 "10939;20",
 "10939;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
+"10940;20",
 "10939;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
-"10940;20",
+"10939;20",
+"10939;20",
 "10940;20",
 "10940;20",
 },
 },
 ["realmKey"] = "",
 ["equipbags"] = {
-["bank"] = {
-},
 ["bag"] = {
+},
+["bank"] = {
 },
 },
 ["rwsKey"] = "",
 ["gender"] = 3,
 ["local_class_name"] = "Warrior",
-["bag"] = {
-[0] = {
-"6948",
-"10978;17",
-"10998;4",
-"10939;17",
-"10938;2",
-"10940;15",
-},
+["currency"] = {
 },
 ["class_id"] = 1,
 ["race_id"] = 2,
-["money"] = 3,
+["money"] = 0,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["currency"] = {
+["bag"] = {
+[0] = {
+"6948",
+"11082;2",
+"10978;9",
+"10998",
+"10939;4",
+"10940;16",
+"247786;19",
+},
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
@@ -441,6 +422,9 @@ BagSyncDB = {
 "2589;20",
 "2589;20",
 "2589;20",
+"2589;20",
+"2589;20",
+"2589;20",
 },
 },
 ["realmKey"] = "",
@@ -448,13 +432,21 @@ BagSyncDB = {
 ["rwsKey"] = "",
 ["gender"] = 3,
 ["equipbags"] = {
-["bank"] = {
-},
 ["bag"] = {
 "856;1;bagslot=1",
 "5573;1;bagslot=2",
 "5574;1;bagslot=3",
 },
+["bank"] = {
+},
+},
+["currency"] = {
+},
+["class_id"] = 1,
+["race_id"] = 2,
+["money"] = 4,
+["faction"] = "Horde",
+["professions"] = {
 },
 ["bag"] = {
 {
@@ -467,20 +459,12 @@ BagSyncDB = {
 "6948",
 "2997;20",
 "2997;20",
-"2997;12",
-"2592",
-"2996;2",
-"2589;20",
-"2589;15",
+"2997;14",
+"3182",
+"2592;3",
+"2996;3",
+"2589;4",
 },
-},
-["class_id"] = 1,
-["race_id"] = 2,
-["money"] = 4,
-["faction"] = "Horde",
-["professions"] = {
-},
-["currency"] = {
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
@@ -504,6 +488,7 @@ BagSyncDB = {
 "5503;20",
 "5503;20",
 "5469;20",
+"5469;20",
 "3174;10",
 "6889;20",
 "5465;20",
@@ -516,12 +501,29 @@ BagSyncDB = {
 ["rwsKey"] = "",
 ["gender"] = 3,
 ["equipbags"] = {
-["bank"] = {
-},
 ["bag"] = {
 },
+["bank"] = {
 },
-["currency"] = {
+},
+["bag"] = {
+[0] = {
+"6948",
+"3731;2",
+"5470;18",
+"1468;3",
+"1081;8",
+"5503;10",
+"2924;9",
+"2675;4",
+"730;3",
+"5469",
+"3174;10",
+"3174;7",
+"6889;15",
+"5465",
+"2672",
+},
 },
 ["class_id"] = 1,
 ["race_id"] = 2,
@@ -529,23 +531,7 @@ BagSyncDB = {
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["bag"] = {
-[0] = {
-"6948",
-"3731;2",
-"5470;12",
-"1468;3",
-"5503;10",
-"2924;9",
-"2675;4",
-"730;3",
-"5469;20",
-"5469",
-"3174;9",
-"6889;15",
-"5465",
-"2672",
-},
+["currency"] = {
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
@@ -564,23 +550,30 @@ BagSyncDB = {
 "12282",
 },
 ["guildrealm"] = "",
+["bank"] = {
+[6] = {
+},
+},
 ["realmKey"] = "",
 ["rwsKey"] = "",
 ["gender"] = 3,
 ["equipbags"] = {
+["bank"] = {
+},
 ["bag"] = {
 },
 },
+["class_id"] = 1,
 ["bag"] = {
 [0] = {
 "6948",
 "6311",
+"6292",
 "268109",
 "268109",
 "268109",
 },
 },
-["class_id"] = 1,
 ["race_id"] = 2,
 ["money"] = 4,
 ["faction"] = "Horde",
@@ -612,14 +605,6 @@ BagSyncDB = {
 ["rwsKey"] = "",
 ["gender"] = 2,
 ["local_class_name"] = "Warrior",
-["currency"] = {
-},
-["class_id"] = 1,
-["race_id"] = 2,
-["money"] = 4,
-["faction"] = "Horde",
-["professions"] = {
-},
 ["bag"] = {
 [0] = {
 "6948",
@@ -631,6 +616,14 @@ BagSyncDB = {
 "814;15",
 "4364",
 },
+},
+["class_id"] = 1,
+["race_id"] = 2,
+["money"] = 4,
+["faction"] = "Horde",
+["professions"] = {
+},
+["currency"] = {
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
@@ -652,26 +645,26 @@ BagSyncDB = {
 ["realmKey"] = "",
 ["rwsKey"] = "",
 ["gender"] = 2,
-["local_class_name"] = "Warrior",
+["equipbags"] = {
+["bag"] = {
+},
+},
 ["bag"] = {
 [0] = {
 "6948",
 "117;4",
 },
 },
-["currency"] = {
-},
+["class_id"] = 1,
 ["race_id"] = 2,
 ["money"] = 0,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["class_id"] = 1,
+["currency"] = {
+},
 ["local_race_name"] = "Orc",
-["equipbags"] = {
-["bag"] = {
-},
-},
+["local_class_name"] = "Warrior",
 },
 ["Simonherb Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-female",
@@ -727,14 +720,22 @@ BagSyncDB = {
 },
 ["realmKey"] = "",
 ["equipbags"] = {
-["bag"] = {
-},
 ["bank"] = {
+},
+["bag"] = {
 },
 },
 ["rwsKey"] = "",
 ["gender"] = 3,
 ["local_class_name"] = "Warrior",
+["class_id"] = 1,
+["currency"] = {
+},
+["race_id"] = 2,
+["money"] = 4,
+["faction"] = "Horde",
+["professions"] = {
+},
 ["bag"] = {
 [0] = {
 "6948",
@@ -750,14 +751,6 @@ BagSyncDB = {
 "765;12",
 },
 },
-["currency"] = {
-},
-["race_id"] = 2,
-["money"] = 4,
-["faction"] = "Horde",
-["professions"] = {
-},
-["class_id"] = 1,
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
 },
@@ -778,26 +771,26 @@ BagSyncDB = {
 ["realmKey"] = "",
 ["rwsKey"] = "",
 ["gender"] = 3,
-["equipbags"] = {
-["bag"] = {
-},
-},
+["local_class_name"] = "Warrior",
 ["bag"] = {
 [0] = {
 "6948",
 "117;4",
 },
 },
-["class_id"] = 1,
+["currency"] = {
+},
 ["race_id"] = 2,
 ["money"] = 0,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["currency"] = {
-},
+["class_id"] = 1,
 ["local_race_name"] = "Orc",
-["local_class_name"] = "Warrior",
+["equipbags"] = {
+["bag"] = {
+},
+},
 },
 ["Simongem Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-male",
@@ -824,22 +817,12 @@ BagSyncDB = {
 ["rwsKey"] = "",
 ["gender"] = 2,
 ["equipbags"] = {
+["bag"] = {
+},
 ["bank"] = {
 },
-["bag"] = {
 },
-},
-["bag"] = {
-[0] = {
-"6948",
-"1529",
-"1705;2",
-"1206;8",
-"1210;8",
-"5498;13",
-"818;7",
-"774;9",
-},
+["currency"] = {
 },
 ["class_id"] = 1,
 ["race_id"] = 2,
@@ -847,7 +830,17 @@ BagSyncDB = {
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["currency"] = {
+["bag"] = {
+[0] = {
+"6948",
+"1529",
+"1705;2",
+"1206;8",
+"1210;6",
+"5498;13",
+"818;7",
+"774;9",
+},
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
@@ -920,21 +913,28 @@ BagSyncDB = {
 },
 ["realmKey"] = "",
 ["equipbags"] = {
+["bank"] = {
+},
 ["bag"] = {
 "828;1;bagslot=1",
 "828;1;bagslot=2",
 "805;1;bagslot=3",
 "4496;1;bagslot=4",
 },
-["bank"] = {
-},
 },
 ["rwsKey"] = "",
 ["gender"] = 2,
 ["local_class_name"] = "Warrior",
+["class_id"] = 1,
+["currency"] = {
+},
+["race_id"] = 2,
+["money"] = 4,
+["faction"] = "Horde",
+["professions"] = {
+},
 ["bag"] = {
 {
-"2934;8",
 "6471;12",
 "6470;20",
 "6470;20",
@@ -956,8 +956,7 @@ BagSyncDB = {
 "2319;20",
 "2319;20",
 "2319;20",
-"2319;20",
-"2319",
+"2319;7",
 "5784",
 "2318;20",
 "2318;20",
@@ -968,57 +967,12 @@ BagSyncDB = {
 "783;20",
 "783;13",
 "5082;4",
+"2934;8",
 },
 },
-["currency"] = {
-},
-["race_id"] = 2,
-["money"] = 4,
-["faction"] = "Horde",
-["professions"] = {
-},
-["class_id"] = 1,
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
 },
-},
-["Fishgirl Windseeker"] = {
-["race_atlas"] = "raceicon128-troll-female",
-["guild"] = "Simon©",
-["guid"] = "Player-6794-05B6C450",
-["class"] = "WARLOCK",
-["race"] = "Troll",
-["equip"] = {
-"6129",
-"1396",
-"59",
-"2092",
-},
-["guildrealm"] = "",
-["realmKey"] = "",
-["rwsKey"] = "",
-["gender"] = 3,
-["equipbags"] = {
-["bag"] = {
-},
-},
-["bag"] = {
-[0] = {
-"6948",
-"117;4",
-"159;2",
-},
-},
-["class_id"] = 9,
-["race_id"] = 8,
-["money"] = 0,
-["faction"] = "Horde",
-["professions"] = {
-},
-["currency"] = {
-},
-["local_race_name"] = "Troll",
-["local_class_name"] = "Warlock",
 },
 ["Simonfish Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-female",
@@ -1045,15 +999,11 @@ BagSyncDB = {
 [0] = {
 "6948",
 "6308;20",
-"6308;2",
+"6308;10",
 "6361;13",
 },
 },
-["equipbags"] = {
-["bank"] = {
-},
-["bag"] = {
-},
+["currency"] = {
 },
 ["class_id"] = 1,
 ["race_id"] = 2,
@@ -1061,10 +1011,52 @@ BagSyncDB = {
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["currency"] = {
+["equipbags"] = {
+["bag"] = {
+},
+["bank"] = {
+},
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
+},
+},
+["Fishgirl Windseeker"] = {
+["race_atlas"] = "raceicon128-troll-female",
+["guild"] = "Simon©",
+["guid"] = "Player-6794-05B6C450",
+["class"] = "WARLOCK",
+["race"] = "Troll",
+["equip"] = {
+"6129",
+"1396",
+"59",
+"2092",
+},
+["guildrealm"] = "",
+["realmKey"] = "",
+["rwsKey"] = "",
+["gender"] = 3,
+["local_class_name"] = "Warlock",
+["bag"] = {
+[0] = {
+"6948",
+"117;4",
+"159;2",
+},
+},
+["currency"] = {
+},
+["race_id"] = 8,
+["money"] = 0,
+["faction"] = "Horde",
+["professions"] = {
+},
+["class_id"] = 9,
+["local_race_name"] = "Troll",
+["equipbags"] = {
+["bag"] = {
+},
 },
 },
 ["Simonlibrary Windseeker"] = {
@@ -1082,16 +1074,35 @@ BagSyncDB = {
 ["guildrealm"] = "",
 ["bank"] = {
 [6] = {
-"277489",
-"277487",
-"277486",
-"274947;3",
-"213564",
+"217495;4",
+"277489;2",
+"277488",
+"277487;2",
+"277486;2",
+"277485;2",
+"277483;3",
+"275067;3",
+"274947;5",
+"274947;5",
+"274947",
+"275069;5",
+"275069;5",
+"275069;5",
+"275069",
+"3012",
+"213564;5",
+"213564;5",
+"213564;5",
+"213564;5",
+"211787",
 "211787",
 "211787",
 "211786",
+"211786",
+"211786",
 "211785",
 "211785",
+"211780",
 "211780",
 },
 },
@@ -1100,10 +1111,18 @@ BagSyncDB = {
 ["rwsKey"] = "",
 ["gender"] = 2,
 ["equipbags"] = {
-["bag"] = {
-},
 ["bank"] = {
 },
+["bag"] = {
+},
+},
+["currency"] = {
+},
+["class_id"] = 1,
+["race_id"] = 2,
+["money"] = 4,
+["faction"] = "Horde",
+["professions"] = {
 },
 ["bag"] = {
 [0] = {
@@ -1123,14 +1142,6 @@ BagSyncDB = {
 "2408",
 "2408",
 },
-},
-["class_id"] = 1,
-["race_id"] = 2,
-["money"] = 4,
-["faction"] = "Horde",
-["professions"] = {
-},
-["currency"] = {
 },
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
@@ -1153,7 +1164,10 @@ BagSyncDB = {
 ["realmKey"] = "",
 ["rwsKey"] = "",
 ["gender"] = 2,
-["local_class_name"] = "Mage",
+["equipbags"] = {
+["bag"] = {
+},
+},
 ["bag"] = {
 [0] = {
 "4604;4",
@@ -1161,19 +1175,16 @@ BagSyncDB = {
 "6948",
 },
 },
-["currency"] = {
-},
+["class_id"] = 8,
 ["race_id"] = 5,
 ["money"] = 0,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["class_id"] = 8,
+["currency"] = {
+},
 ["local_race_name"] = "Undead",
-["equipbags"] = {
-["bag"] = {
-},
-},
+["local_class_name"] = "Mage",
 },
 ["Simonquest Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-male",
@@ -1188,30 +1199,43 @@ BagSyncDB = {
 "12282",
 },
 ["guildrealm"] = "",
+["bank"] = {
+[6] = {
+"248704",
+"248703;3",
+"248702;2",
+"248685;3",
+"248684;5",
+"248684;4",
+"248683;5",
+"248683;4",
+"248682;2",
+"2868",
+"2868",
+"2868",
+"2868",
+"2868",
+"2868",
+"2868",
+"2868",
+"2868",
+"2868",
+"2868",
+"2868",
+"2868",
+},
+},
 ["realmKey"] = "",
+["local_class_name"] = "Warrior",
 ["rwsKey"] = "",
 ["gender"] = 2,
-["local_class_name"] = "Warrior",
+["equipbags"] = {
+["bank"] = {
+},
 ["bag"] = {
-[0] = {
-"6948",
-"248704",
-"248703;2",
-"248702;2",
-"248685;2",
-"248684;5",
-"248684",
-"248683;5",
-"248683;3",
-"248682;2",
-"3388;2",
-"929;5",
-"929;5",
-"929;5",
-"929",
-"732",
 },
 },
+["class_id"] = 1,
 ["currency"] = {
 },
 ["race_id"] = 2,
@@ -1219,12 +1243,18 @@ BagSyncDB = {
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["class_id"] = 1,
-["local_race_name"] = "Orc",
-["equipbags"] = {
 ["bag"] = {
+[0] = {
+"6948",
+"3388;4",
+"929;5",
+"929;5",
+"929;5",
+"929;3",
+"732",
 },
 },
+["local_race_name"] = "Orc",
 },
 ["Simonconsum Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-male",
@@ -1244,6 +1274,7 @@ BagSyncDB = {
 "2459;5",
 "2459;5",
 "2459;5",
+"2459;5",
 "2455;5",
 "2455;5",
 "2455;5",
@@ -1254,13 +1285,14 @@ BagSyncDB = {
 ["rwsKey"] = "",
 ["gender"] = 2,
 ["equipbags"] = {
+["bank"] = {
+},
 ["bag"] = {
 "5571;1;bagslot=1",
 },
-["bank"] = {
 },
+["currency"] = {
 },
-["class_id"] = 1,
 ["bag"] = {
 {
 },
@@ -1280,7 +1312,7 @@ BagSyncDB = {
 "250339;15",
 "2458",
 "4596",
-"2459;4",
+"2459;3",
 "2455;2",
 },
 },
@@ -1289,8 +1321,7 @@ BagSyncDB = {
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["currency"] = {
-},
+["class_id"] = 1,
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
 },
@@ -1305,25 +1336,37 @@ BagSyncDB = {
 ["enableAddonCompartment"] = true,
 ["useIconLocations"] = true,
 ["showWarbandTabs"] = false,
-["extTT_FontSize"] = 12,
+["enableRealmIDTags"] = true,
 ["enableTooltipItemID"] = false,
 ["sortCurrencyByExpansion"] = true,
-["extTT_CustomAnchorLocation"] = "CENTER",
-["extTT_CustomAnchorEnabled"] = false,
+["tracking"] = {
+["warband"] = true,
+["bag"] = true,
+["guild"] = true,
+["bank"] = true,
+["auction"] = true,
+["reagents"] = false,
+["void"] = false,
+["equip"] = true,
+["professions"] = true,
+["currency"] = true,
+["mailbox"] = true,
+},
+["tooltipOnlySearch"] = false,
 ["enableCurrentRealmShortName"] = false,
-["sortShowCurrentPlayerOnTop"] = false,
+["showEquipBagSlots"] = false,
 ["debug"] = {
 ["SL2"] = false,
 ["cache"] = false,
 ["enable"] = false,
-["SL5"] = false,
+["SL3"] = false,
 ["INFO"] = true,
 ["SL1"] = false,
 ["DEBUG"] = false,
-["SL3"] = false,
-["SL4"] = false,
-["TRACE"] = true,
+["SL5"] = false,
 ["WARN"] = false,
+["TRACE"] = true,
+["SL4"] = false,
 ["FINE"] = false,
 },
 ["showGuildInGoldTooltip"] = true,
@@ -1335,17 +1378,17 @@ BagSyncDB = {
 },
 ["extTT_FontMonochrome"] = false,
 ["showTotal"] = true,
-["enableCR"] = true,
-["enableCurrencyWindowTooltipData"] = true,
-["extTT_Anchor"] = "BOTTOM",
+["cacheThrottle"] = "slow",
+["extTT_FontOutline"] = "OUTLINE",
+["showBankTabs"] = false,
 ["enableFactionIcons"] = false,
 ["showBNETCRInfoWindow"] = false,
-["alwaysShowSearchFilters"] = false,
 ["enableLoginVersionInfo"] = true,
+["enableRealmNames"] = true,
 ["enableAccurateBattlePets"] = true,
-["enableTooltipGreenCheck"] = true,
+["enableFaction"] = true,
 ["extTT_CustomAnchorX"] = 0,
-["enableBNET"] = false,
+["enableTooltipGreenCheck"] = true,
 ["extTT_CustomAnchorY"] = 0,
 ["addonversion"] = "20.41",
 ["minimap"] = {
@@ -1355,121 +1398,109 @@ BagSyncDB = {
 },
 ["showCurrentCharacterOnly"] = false,
 ["extTT_Font"] = "Friz Quadrata TT",
-["enableItemTypes"] = true,
-["enableCurrentRealmName"] = false,
 ["itemTotalsByClassColor"] = true,
-["enableTooltipSeparator"] = true,
-["enableUnitClass"] = true,
 ["enableShowUniqueItemsTotals"] = true,
 ["tooltipModifer"] = "NONE",
-["enableFaction"] = true,
+["enableItemTypes"] = true,
+["enableUnitClass"] = true,
+["enableCurrentRealmName"] = false,
+["enableBNET"] = false,
+["enableTooltipSeparator"] = true,
 ["enableRealmShortName"] = false,
-["enableRealmNames"] = true,
+["alwaysShowSearchFilters"] = false,
 ["enable_GSC_Display"] = false,
 ["enableTooltips"] = true,
-["showBankTabs"] = false,
-["cacheThrottle"] = "slow",
-["extTT_FontOutline"] = "OUTLINE",
+["extTT_Anchor"] = "BOTTOM",
+["enableCurrencyWindowTooltipData"] = true,
+["enableCR"] = true,
 ["showGuildTabs"] = false,
 ["colors"] = {
 ["warband"] = {
-["r"] = 1,
-["g"] = 0.2352941176470588,
 ["b"] = 0.2196078431372549,
+["g"] = 0.2352941176470588,
+["r"] = 1,
 },
 ["total"] = {
-["r"] = 0.9568627450980393,
-["g"] = 0.6431372549019608,
 ["b"] = 0.3764705882352941,
+["g"] = 0.6431372549019608,
+["r"] = 0.9568627450980393,
 },
 ["debug"] = {
-["r"] = 0.3019607843137255,
-["g"] = 0.8470588235294118,
 ["b"] = 0.1529411764705883,
+["g"] = 0.8470588235294118,
+["r"] = 0.3019607843137255,
 },
 ["currentrealm"] = {
-["r"] = 0.2980392156862745,
-["g"] = 0.7333333333333333,
 ["b"] = 0.09019607843137255,
+["g"] = 0.7333333333333333,
+["r"] = 0.2980392156862745,
 },
 ["guild"] = {
-["r"] = 0.396078431372549,
-["g"] = 0.7215686274509804,
 ["b"] = 0.7529411764705882,
+["g"] = 0.7215686274509804,
+["r"] = 0.396078431372549,
 },
 ["first"] = {
-["r"] = 0.5019607843137255,
-["g"] = 1,
 ["b"] = 0,
-},
-["bagslots"] = {
-["r"] = 0.2666666666666667,
-["g"] = 0.9333333333333333,
-["b"] = 0.4666666666666667,
-},
-["second"] = {
-["r"] = 1,
 ["g"] = 1,
-["b"] = 1,
-},
-["warbandtabs"] = {
-["r"] = 0.03529411764705882,
-["g"] = 0.8588235294117647,
-["b"] = 0.8784313725490196,
-},
-["expansion"] = {
-["r"] = 0.8117647058823529,
-["g"] = 0.6235294117647059,
-["b"] = 1,
-},
-["banktabs"] = {
-["r"] = 0.03529411764705882,
-["g"] = 0.8588235294117647,
-["b"] = 0.8784313725490196,
-},
-["guildtabs"] = {
-["r"] = 0.03529411764705882,
-["g"] = 0.8588235294117647,
-["b"] = 0.8784313725490196,
-},
-["itemid"] = {
-["r"] = 0.3215686274509804,
-["g"] = 0.8274509803921568,
-["b"] = 0.5254901960784314,
-},
-["itemtypes"] = {
-["r"] = 0.8,
-["g"] = 0.8117647058823529,
-["b"] = 0.4,
+["r"] = 0.5019607843137255,
 },
 ["bnet"] = {
-["r"] = 0.207843137254902,
-["g"] = 0.5333333333333333,
 ["b"] = 1,
+["g"] = 0.5333333333333333,
+["r"] = 0.207843137254902,
+},
+["second"] = {
+["b"] = 1,
+["g"] = 1,
+["r"] = 1,
+},
+["warbandtabs"] = {
+["b"] = 0.8784313725490196,
+["g"] = 0.8588235294117647,
+["r"] = 0.03529411764705882,
+},
+["expansion"] = {
+["b"] = 1,
+["g"] = 0.6235294117647059,
+["r"] = 0.8117647058823529,
+},
+["itemid"] = {
+["b"] = 0.5254901960784314,
+["g"] = 0.8274509803921568,
+["r"] = 0.3215686274509804,
+},
+["guildtabs"] = {
+["b"] = 0.8784313725490196,
+["g"] = 0.8588235294117647,
+["r"] = 0.03529411764705882,
+},
+["banktabs"] = {
+["b"] = 0.8784313725490196,
+["g"] = 0.8588235294117647,
+["r"] = 0.03529411764705882,
+},
+["itemtypes"] = {
+["b"] = 0.4,
+["g"] = 0.8117647058823529,
+["r"] = 0.8,
+},
+["bagslots"] = {
+["b"] = 0.4666666666666667,
+["g"] = 0.9333333333333333,
+["r"] = 0.2666666666666667,
 },
 ["cr"] = {
-["r"] = 1,
-["g"] = 0.4901960784313725,
 ["b"] = 0.0392156862745098,
+["g"] = 0.4901960784313725,
+["r"] = 1,
 },
 },
 ["enableWhitelist"] = false,
-["showEquipBagSlots"] = false,
-["tooltipOnlySearch"] = false,
-["tracking"] = {
-["warband"] = true,
-["bag"] = true,
-["guild"] = true,
-["mailbox"] = true,
-["auction"] = true,
-["currency"] = true,
-["void"] = false,
-["equip"] = true,
-["professions"] = true,
-["reagents"] = false,
-["bank"] = true,
-},
-["enableRealmIDTags"] = true,
+["sortShowCurrentPlayerOnTop"] = false,
+["extTT_CustomAnchorEnabled"] = false,
+["extTT_CustomAnchorLocation"] = "CENTER",
+["extTT_FontSize"] = 12,
 },
 ["blacklist§"] = {
 },
@@ -1490,26 +1521,26 @@ BagSyncDB = {
 ["realmKey"] = "CAMWOW US1 Realm 1 PvE",
 ["rwsKey"] = "CAMWOWUS1Realm1PvE",
 ["gender"] = 2,
-["equipbags"] = {
-["bag"] = {
-},
-},
+["local_class_name"] = "Warrior",
 ["class_id"] = 1,
-["bag"] = {
-[0] = {
-"6948",
-"117;4",
-},
+["currency"] = {
 },
 ["race_id"] = 2,
 ["money"] = 0,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["currency"] = {
+["bag"] = {
+[0] = {
+"6948",
+"117;4",
+},
 },
 ["local_race_name"] = "Orc",
-["local_class_name"] = "Warrior",
+["equipbags"] = {
+["bag"] = {
+},
+},
 },
 ["Simonmetal Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-female",
@@ -1525,26 +1556,26 @@ BagSyncDB = {
 ["realmKey"] = "CAMWOW US1 Realm 1 PvE",
 ["rwsKey"] = "CAMWOWUS1Realm1PvE",
 ["gender"] = 3,
-["equipbags"] = {
-["bag"] = {
-},
-},
+["local_class_name"] = "Warrior",
 ["bag"] = {
 [0] = {
 "6948",
 "117;4",
 },
 },
-["class_id"] = 1,
+["currency"] = {
+},
 ["race_id"] = 2,
 ["money"] = 0,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["currency"] = {
-},
+["class_id"] = 1,
 ["local_race_name"] = "Orc",
-["local_class_name"] = "Warrior",
+["equipbags"] = {
+["bag"] = {
+},
+},
 },
 ["Simonfish Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-female",
@@ -1560,61 +1591,26 @@ BagSyncDB = {
 ["realmKey"] = "CAMWOW US1 Realm 1 PvE",
 ["rwsKey"] = "CAMWOWUS1Realm1PvE",
 ["gender"] = 3,
-["local_class_name"] = "Warrior",
+["equipbags"] = {
+["bag"] = {
+},
+},
 ["bag"] = {
 [0] = {
 "6948",
 "117;4",
 },
 },
-["currency"] = {
-},
+["class_id"] = 1,
 ["race_id"] = 2,
 ["money"] = 0,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["class_id"] = 1,
+["currency"] = {
+},
 ["local_race_name"] = "Orc",
-["equipbags"] = {
-["bag"] = {
-},
-},
-},
-["Simongem Windseeker"] = {
-["race_atlas"] = "raceicon128-orc-male",
-["guid"] = "Player-6794-048B62A0",
-["class"] = "WARRIOR",
-["race"] = "Orc",
-["equip"] = {
-"6125",
-"139",
-"140",
-"12282",
-},
-["realmKey"] = "CAMWOW US1 Realm 1 PvE",
-["rwsKey"] = "CAMWOWUS1Realm1PvE",
-["gender"] = 2,
 ["local_class_name"] = "Warrior",
-["bag"] = {
-[0] = {
-"6948",
-"117;4",
-},
-},
-["currency"] = {
-},
-["race_id"] = 2,
-["money"] = 0,
-["faction"] = "Horde",
-["professions"] = {
-},
-["class_id"] = 1,
-["local_race_name"] = "Orc",
-["equipbags"] = {
-["bag"] = {
-},
-},
 },
 ["Simoncloth Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-female",
@@ -1630,26 +1626,61 @@ BagSyncDB = {
 ["realmKey"] = "CAMWOW US1 Realm 1 PvE",
 ["rwsKey"] = "CAMWOWUS1Realm1PvE",
 ["gender"] = 3,
-["local_class_name"] = "Warrior",
+["equipbags"] = {
+["bag"] = {
+},
+},
 ["bag"] = {
 [0] = {
 "6948",
 "117;4",
 },
 },
-["currency"] = {
-},
+["class_id"] = 1,
 ["race_id"] = 2,
 ["money"] = 0,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["class_id"] = 1,
+["currency"] = {
+},
 ["local_race_name"] = "Orc",
+["local_class_name"] = "Warrior",
+},
+["Simongem Windseeker"] = {
+["race_atlas"] = "raceicon128-orc-male",
+["guid"] = "Player-6794-048B62A0",
+["class"] = "WARRIOR",
+["race"] = "Orc",
+["equip"] = {
+"6125",
+"139",
+"140",
+"12282",
+},
+["realmKey"] = "CAMWOW US1 Realm 1 PvE",
+["rwsKey"] = "CAMWOWUS1Realm1PvE",
+["gender"] = 2,
 ["equipbags"] = {
 ["bag"] = {
 },
 },
+["bag"] = {
+[0] = {
+"6948",
+"117;4",
+},
+},
+["class_id"] = 1,
+["race_id"] = 2,
+["money"] = 0,
+["faction"] = "Horde",
+["professions"] = {
+},
+["currency"] = {
+},
+["local_race_name"] = "Orc",
+["local_class_name"] = "Warrior",
 },
 ["Simonmeat Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-female",
@@ -1665,26 +1696,26 @@ BagSyncDB = {
 ["realmKey"] = "CAMWOW US1 Realm 1 PvE",
 ["rwsKey"] = "CAMWOWUS1Realm1PvE",
 ["gender"] = 3,
-["equipbags"] = {
-["bag"] = {
-},
-},
+["local_class_name"] = "Warrior",
 ["bag"] = {
 [0] = {
 "6948",
 "117;4",
 },
 },
-["class_id"] = 1,
+["currency"] = {
+},
 ["race_id"] = 2,
 ["money"] = 0,
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["currency"] = {
-},
+["class_id"] = 1,
 ["local_race_name"] = "Orc",
-["local_class_name"] = "Warrior",
+["equipbags"] = {
+["bag"] = {
+},
+},
 },
 ["Simonfood Windseeker"] = {
 ["race_atlas"] = "raceicon128-orc-male",
@@ -1707,10 +1738,7 @@ BagSyncDB = {
 ["rwsKey"] = "CAMWOWUS1Realm1PvE",
 ["gender"] = 2,
 ["local_class_name"] = "Warrior",
-["equipbags"] = {
-["bag"] = {
-},
-},
+["class_id"] = 1,
 ["currency"] = {
 },
 ["race_id"] = 2,
@@ -1718,7 +1746,10 @@ BagSyncDB = {
 ["faction"] = "Horde",
 ["professions"] = {
 },
-["class_id"] = 1,
+["equipbags"] = {
+["bag"] = {
+},
+},
 ["local_race_name"] = "Orc",
 ["mailbox"] = {
 "5469;13",

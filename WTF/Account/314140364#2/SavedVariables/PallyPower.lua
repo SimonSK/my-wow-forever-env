@@ -35,10 +35,10 @@ PallyPowerDB = {
 ["Seal of Righteousness"] = 30,
 },
 ["display"] = {
-["frameLocked"] = true,
 ["offsetY"] = 63.33323287963867,
-["HideCountText"] = true,
+["frameLocked"] = true,
 ["offsetX"] = 389.4999389648438,
+["HideCountText"] = true,
 },
 ["autobuff"] = {
 ["buffDuration"] = false,
@@ -99,10 +99,9 @@ PallyPower_SavedPresets = {
 },
 }
 PallyPower_ChanNames = {
-[6] = "Curator",
-[7] = "TrueshotLodge",
-[8] = "CuratorNet",
-[9] = "TrueshotLodge1413",
+[6] = "TrueshotLodge",
+[7] = "TrueshotLodge1414",
+[8] = "TrueshotLodge1413",
 [4] = "Services",
 [5] = "TradeLocal",
 [0] = "None",

@@ -3,42 +3,42 @@ DataStore_Currencies_Characters = {
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949448,
+["lastUpdate"] = 1795991368,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949672,
+["lastUpdate"] = 1795991668,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949472,
+["lastUpdate"] = 1795998360,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949505,
+["lastUpdate"] = 1795995099,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949528,
+["lastUpdate"] = 1795991419,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949577,
+["lastUpdate"] = 1795991495,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949551,
+["lastUpdate"] = 1795991444,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795948835,
+["lastUpdate"] = 1796003921,
 },
 {
 ["Currencies"] = {
@@ -48,17 +48,17 @@ DataStore_Currencies_Characters = {
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949424,
+["lastUpdate"] = 1795998284,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949601,
+["lastUpdate"] = 1796004035,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795949657,
+["lastUpdate"] = 1796004066,
 },
 {
 ["Currencies"] = {
@@ -68,7 +68,7 @@ DataStore_Currencies_Characters = {
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795940257,
+["lastUpdate"] = 1795991697,
 },
 {
 ["Currencies"] = {
@@ -78,7 +78,7 @@ DataStore_Currencies_Characters = {
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795897614,
+["lastUpdate"] = 1795991854,
 },
 {
 ["Currencies"] = {
@@ -102,10 +102,10 @@ DataStore_Currencies_Characters = {
 },
 }
 DataStore_Currencies_Catalog = {
-["Set"] = {
+["List"] = {
 },
 ["Count"] = 0,
-["List"] = {
+["Set"] = {
 },
 }
 DataStore_Currencies_Info = {
@@ -113,10 +113,10 @@ DataStore_Currencies_Info = {
 DataStore_Currencies_Max = {
 }
 DataStore_Currencies_Headers = {
-["Set"] = {
+["List"] = {
 },
 ["Count"] = 0,
-["List"] = {
+["Set"] = {
 },
 }
 DataStore_Currencies_Archeology = {

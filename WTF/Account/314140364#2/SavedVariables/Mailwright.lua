@@ -18,7 +18,7 @@ MailwrightDB = {
 ["language"] = "auto",
 ["moneySubject"] = true,
 },
-["sessions"] = 414,
+["sessions"] = 420,
 ["contacts"] = {
 ["Foreversimonmisc windseeker"] = {
 ["name"] = "Simonmisc Windseeker",
@@ -200,22 +200,22 @@ MailwrightDB = {
 },
 ["ForeverPlayer-6923-01B20BD0"] = {
 ["guid"] = "Player-6923-01B20BD0",
-["client"] = "Forever",
+["level"] = 23,
 ["name"] = "Simonpriest Windseeker",
 ["faction"] = "Horde",
 ["ruleset"] = "",
+["client"] = "Forever",
 ["class"] = "PRIEST",
-["level"] = 23,
 ["realm"] = "",
 },
 ["ForeverPlayer-6923-005A94FC"] = {
 ["guid"] = "Player-6923-005A94FC",
-["level"] = 22,
+["client"] = "Forever",
 ["name"] = "Simonmage Windseeker",
 ["faction"] = "Horde",
 ["ruleset"] = "",
-["client"] = "Forever",
 ["class"] = "MAGE",
+["level"] = 24,
 ["realm"] = "",
 },
 ["ForeverPlayer-6923-01B20C57"] = {

@@ -10,49 +10,49 @@ PallyPowerDB = {
 },
 ["profiles"] = {
 ["Other"] = {
+["ShowPets"] = false,
 ["ForeverShamanColumn"] = true,
+["enable"] = true,
 ["ForeverSalvSplit"] = true,
-["seal"] = 11,
+["minimap"] = {
+["show"] = false,
+},
 ["display"] = {
 ["HideCountText"] = true,
 },
+["ForeverCountDefault"] = true,
+["ForeverSealRestored"] = true,
+["seal"] = 11,
+},
+["Simon"] = {
+["ForeverShamanColumn"] = true,
+["auraDurations"] = {
+["Seal of Righteousness"] = 30,
+["Seal of the Crusader"] = 30,
+["Seal of Fury"] = 30,
+["Righteous Fury"] = 1800,
+},
+["seal"] = 0,
+["display"] = {
+["HideCountText"] = true,
+["buffDuration"] = false,
+["frameLocked"] = true,
+["offsetX"] = -400,
+["showPlayerButtons"] = false,
+["offsetY"] = 143,
+},
+["freeassign"] = false,
 ["enable"] = true,
+["ForeverCountDefault"] = true,
 ["minimap"] = {
 ["show"] = false,
 },
 ["ForeverSealRestored"] = true,
 ["ShowPets"] = false,
-["ForeverCountDefault"] = true,
-},
-["Simon"] = {
-["ShowPets"] = false,
-["freeassign"] = false,
-["ForeverShamanColumn"] = true,
-["enable"] = true,
-["auraDurations"] = {
-["Seal of Fury"] = 30,
-["Seal of the Crusader"] = 30,
-["Seal of Righteousness"] = 30,
-["Righteous Fury"] = 1800,
-},
-["ForeverCountDefault"] = true,
-["seal"] = 0,
-["ForeverSalvSplit"] = true,
 ["autobuff"] = {
 ["buffDuration"] = false,
 },
-["display"] = {
-["frameLocked"] = true,
-["HideCountText"] = true,
-["buffDuration"] = false,
-["showPlayerButtons"] = false,
-["offsetY"] = 143,
-["offsetX"] = -400,
-},
-["minimap"] = {
-["show"] = false,
-},
-["ForeverSealRestored"] = true,
+["ForeverSalvSplit"] = true,
 ["rf"] = true,
 },
 ["Default"] = {
@@ -106,8 +106,9 @@ PallyPower_SavedPresets = {
 }
 PallyPower_ChanNames = {
 [6] = "TrueshotLodge",
-[7] = "CuratorNet",
+[7] = "TrueshotLodge1414",
 [8] = "TrueshotLodge1413",
+[9] = "CuratorNet",
 [4] = "Services",
 [5] = "TradeLocal",
 [0] = "None",

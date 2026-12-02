@@ -1,8 +1,6 @@
 
 CHATTYNATOR_CURRENT_PROFILE = "Simon"
 CHATTYNATOR_COMMAND_HISTORY = {
-"/g so much better than the glades",
-"/g i havent had that issue yet, but definitely having bagspace issue",
 "/g is |cnIQ1:|Hitem:255663::::::::7:1489:::::::::|h[Windstone]|h|r useful anything later or can i vendor this",
 "/g says currency, but maybe that was a beta thing",
 "/g its alright. done for the night anyways",

@@ -1,10 +1,10 @@
 
 DataStore_Mails_Characters = {
 {
-["lastUpdate"] = 1795583013,
+["lastUpdate"] = 1796002556,
 ["Mails"] = {
 },
-["lastVisitDate"] = "2026/11/24 22:03",
+["lastVisitDate"] = "2026/11/29 18:35",
 ["MailCache"] = {
 },
 },

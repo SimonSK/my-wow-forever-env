@@ -1,10 +1,10 @@
 
 RaidBarDB = {
 ["minimized"] = true,
-["buttonSize"] = 28,
 ["floating"] = false,
+["buttonSize"] = 28,
 ["scale"] = 0.75,
-["lx"] = 26,
+["hideLeave"] = true,
 ["tooltips"] = false,
 ["hideUnlessRaidLeadAssist"] = false,
 ["y"] = 1099,
@@ -13,6 +13,6 @@ RaidBarDB = {
 ["spacing"] = 2,
 ["orientation"] = "horizontal",
 ["bgPreset"] = 2,
-["hideLeave"] = true,
+["lx"] = 26,
 ["blizzui"] = true,
 }

@@ -44,7 +44,7 @@ NRCdatabase = {
 ["race"] = "Undead",
 ["guid"] = "Player-6923-005A94FC",
 ["faction"] = "Horde",
-["level"] = 22,
+["level"] = 24,
 ["englishClass"] = "MAGE",
 ["localizedClass"] = "Mage",
 ["savedInstances"] = {
@@ -69,22 +69,654 @@ NRCdatabase = {
 {
 ["meClass"] = "MAGE",
 ["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Cloak - Minor Protection",
+["itemLink"] = "|cnIQ2:|Hitem:15114::::::::24:1482:::1:12728::::::|h[Rigid Cape of Agility]|h|r",
+["texture"] = 133762,
+},
+},
+["tradeWho"] = "Simonhunter Windseeker",
+["tradeWhoClass"] = "HUNTER",
+["time"] = 1796005211,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Boots - Minor Stamina",
+["itemLink"] = "|cnIQ3:|Hitem:10411::::::::24:1482::1::1:28:5254:::::|h[Footpads of the Fang]|h|r",
+["texture"] = 132538,
+},
+},
+["tradeWho"] = "Simonhunter Windseeker",
+["tradeWhoClass"] = "HUNTER",
+["time"] = 1796005190,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Bracer - Minor Agility",
+["itemLink"] = "|cnIQ2:|Hitem:15112:924:::::::24:1482::1:1:12728:1:28:5254:::::|h[Rigid Bracelets of Agility]|h|r",
+["texture"] = 132600,
+},
+},
+["tradeWho"] = "Simonhunter Windseeker",
+["tradeWhoClass"] = "HUNTER",
+["time"] = 1796005176,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Cloak - Minor Protection",
+["itemLink"] = "|cnIQ3:|Hitem:6449::::::::24:1482::1::1:28:5254:::::|h[Glowing Lizardscale Cloak]|h|r",
+["texture"] = 132656,
+},
+},
+["tradeWho"] = "Simonrogue Windseeker",
+["tradeWhoClass"] = "ROGUE",
+["time"] = 1796005094,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Boots - Minor Stamina",
+["itemLink"] = "|cnIQ3:|Hitem:10411::::::::24:1482::1::1:28:5254:::::|h[Footpads of the Fang]|h|r",
+["texture"] = 132538,
+},
+},
+["tradeWho"] = "Simonrogue Windseeker",
+["tradeWhoClass"] = "ROGUE",
+["time"] = 1796005081,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Bracer - Minor Agility",
+["itemLink"] = "|cnIQ2:|Hitem:15112:924:::::::24:1482:::1:12733::::::|h[Rigid Bracelets of Power]|h|r",
+["texture"] = 132600,
+},
+},
+["tradeWho"] = "Simonrogue Windseeker",
+["tradeWhoClass"] = "ROGUE",
+["time"] = 1796005063,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Chest - Lesser Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:3313:41:::::::24:1482:::::::::|h[Ceremonial Leather Harness]|h|r",
+["texture"] = 132719,
+},
+},
+["tradeWho"] = "Simonrogue Windseeker",
+["tradeWhoClass"] = "ROGUE",
+["time"] = 1796005048,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Boots - Minor Stamina",
+["itemLink"] = "|cnIQ3:|Hitem:273007::::::::24:1482::1::1:28:5244:::::|h[Chasm Walkers]|h|r",
+["texture"] = 132540,
+},
+},
+["tradeWho"] = "Simonshaman Windseeker",
+["tradeWhoClass"] = "SHAMAN",
+["time"] = 1796004992,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Cloak - Minor Protection",
+["itemLink"] = "|cnIQ3:|Hitem:273005::::::::24:1482::1::1:28:5244:::::|h[Satyrskin Cloak]|h|r",
+["texture"] = 133770,
+},
+},
+["tradeWho"] = "Simondruid Windseeker",
+["tradeWhoClass"] = "DRUID",
+["time"] = 1796004921,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant 2H Weapon - Lesser Intellect",
+["itemLink"] = "|cnIQ3:|Hitem:270018::::::::24:1482::11:::::::|h[Hammerbone]|h|r",
+["texture"] = 133052,
+},
+},
+["tradeWho"] = "Simondruid Windseeker",
+["tradeWhoClass"] = "DRUID",
+["time"] = 1796004904,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Boots - Minor Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:14568::::::::24:1482::1::1:28:5254:::::|h[Bristlebark Boots]|h|r",
+["texture"] = 132542,
+},
+},
+["tradeWho"] = "Simondruid Windseeker",
+["tradeWhoClass"] = "DRUID",
+["time"] = 1796004890,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Bracer - Minor Strength",
+["itemLink"] = "|cnIQ2:|Hitem:15112:924:::::::24:1482::1:1:12731:1:28:5254:::::|h[Rigid Bracelets of Stamina]|h|r",
+["texture"] = 132600,
+},
+},
+["tradeWho"] = "Simondruid Windseeker",
+["tradeWhoClass"] = "DRUID",
+["time"] = 1796004876,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Chest - Lesser Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:15311:41:::::::24:1482::1:1:12727:1:28:5254:::::|h[Feral Harness of the Tiger]|h|r",
+["texture"] = 132719,
+},
+},
+["tradeWho"] = "Simondruid Windseeker",
+["tradeWhoClass"] = "DRUID",
+["time"] = 1796004859,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Cloak - Minor Protection",
+["itemLink"] = "|cnIQ2:|Hitem:279865::::::::24:1482::11:::::::|h[Grave Shroud]|h|r",
+["texture"] = 133762,
+},
+},
+["tradeWho"] = "Simon Windseeker",
+["tradeWhoClass"] = "PALADIN",
+["time"] = 1796004808,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant 2H Weapon - Lesser Intellect",
+["itemLink"] = "|cnIQ3:|Hitem:251533::::::::24:1482::11:::::::|h[Forsaken Greataxe]|h|r",
+["texture"] = 132409,
+},
+},
+["tradeWho"] = "Simon Windseeker",
+["tradeWhoClass"] = "PALADIN",
+["time"] = 1796004783,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Boots - Minor Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:9784::::::::24:1482:::1:12759::::::|h[Raider's Boots of Holy Wrath]|h|r",
+["texture"] = 132535,
+},
+},
+["tradeWho"] = "Simon Windseeker",
+["tradeWhoClass"] = "PALADIN",
+["time"] = 1796004750,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Boots - Minor Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:3482::::::::24:1482:::::::::|h[Silvered Bronze Boots]|h|r",
+["texture"] = 132535,
+},
+},
+["tradeWho"] = "Simon Windseeker",
+["tradeWhoClass"] = "PALADIN",
+["time"] = 1796004739,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Bracer - Minor Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:15495:924:::::::24:1482:::1:12734::::::|h[Bloodspattered Wristbands of Magic]|h|r",
+["texture"] = 132609,
+},
+},
+["tradeWho"] = "Simon Windseeker",
+["tradeWhoClass"] = "PALADIN",
+["time"] = 1796004723,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Bracer - Minor Strength",
+["itemLink"] = "|cnIQ3:|Hitem:286981:924:::::::24:1482::1::1:28:5256:::::|h[Death Bindings]|h|r",
+["texture"] = 132605,
+},
+},
+["tradeWho"] = "Simon Windseeker",
+["tradeWhoClass"] = "PALADIN",
+["time"] = 1796004709,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Chest - Lesser Stamina",
+["itemLink"] = "|cnIQ3:|Hitem:271205:41:::::::24:1482::1::1:28:5256:::::|h[Abomination Bones]|h|r",
+["texture"] = 132637,
+},
+},
+["tradeWho"] = "Simon Windseeker",
+["tradeWhoClass"] = "PALADIN",
+["time"] = 1796004683,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItems"] = {
+{
+["count"] = 2,
+["itemLink"] = "|cnIQ1:|Hitem:11083::::::::24:1482:::::::::|h[Soul Dust]|h|r",
+["texture"] = 132857,
+},
+{
+["count"] = 2,
+["itemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["texture"] = 132858,
+},
+},
+["tradeWho"] = "Simon Windseeker",
+["tradeWhoClass"] = "PALADIN",
+["time"] = 1796004638,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Cloak - Minor Protection",
+["itemLink"] = "|cnIQ2:|Hitem:4695::::::::24:1482:::::::::|h[Burnished Cloak]|h|r",
+["texture"] = 133758,
+},
+},
 ["tradeWho"] = "Simonwarrior Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1796004554,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Cloak - Minor Protection",
+["itemLink"] = "|cnIQ2:|Hitem:14161::::::::24:1482:::1:12722::::::|h[Pagan Cape of the Bear]|h|r",
+["texture"] = 133762,
+},
+},
+["tradeWho"] = "Simonwarrior Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1796004543,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Boots - Minor Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:3482::::::::24:1482:::::::::|h[Silvered Bronze Boots]|h|r",
+["texture"] = 132535,
+},
+},
+["tradeWho"] = "Simonwarrior Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1796004517,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Chest - Lesser Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:3306:41:::::::24:1482::1::1:28:5244:::::|h[Brackwater Vest]|h|r",
+["texture"] = 132647,
+},
+},
+["tradeWho"] = "Simonwarrior Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1796004463,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItems"] = {
+{
+["itemLink"] = "|cnIQ2:|Hitem:3480::::::::24:1482:::::::::|h[Rough Bronze Shoulders]|h|r",
+["texture"] = 135036,
+},
+{
+["itemLink"] = "|cnIQ2:|Hitem:3482::::::::24:1482:::::::::|h[Silvered Bronze Boots]|h|r",
+["texture"] = 132535,
+},
+},
+["tradeWho"] = "Simonwarrior Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1796004441,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Cloak - Minor Protection",
+["itemLink"] = "|cnIQ2:|Hitem:14123::::::::24:1482:::1:12723:1:28:5254:::::|h[Ritual Cape of the Gorilla]|h|r",
+["texture"] = 133766,
+},
+},
+["tradeWho"] = "Simonshaman Windseeker",
+["time"] = 1796004360,
+["tradeWhoClass"] = "SHAMAN",
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Bracer - Minor Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:6583:924:::::::24:1482:::1:12725::::::|h[Scouting Bracers of the Boar]|h|r",
+["texture"] = 132606,
+},
+},
+["tradeWho"] = "Simonshaman Windseeker",
+["time"] = 1796004307,
+["tradeWhoClass"] = "SHAMAN",
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant 2H Weapon - Lesser Intellect",
+["itemLink"] = "|cnIQ3:|Hitem:270018::::::::24:1482::11:::::::|h[Hammerbone]|h|r",
+["texture"] = 133052,
+},
+},
+["tradeWho"] = "Simonshaman Windseeker",
+["time"] = 1796004283,
+["tradeWhoClass"] = "SHAMAN",
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "Orgrimmar",
+["targetItemsEnchant"] = {
+{
+["enchant"] = "Enchant Bracer - Minor Stamina",
+["itemLink"] = "|cnIQ2:|Hitem:2868::::::::24:1482:::::::::|h[Patterned Bronze Bracers]|h|r",
+["texture"] = 132606,
+},
+},
+["tradeWho"] = "Simonwarrior Windseeker",
+["time"] = 1795999477,
+["tradeWhoClass"] = "WARRIOR",
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "Orgrimmar",
+["time"] = 1795999008,
+["tradeWho"] = "Simonwarrior Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["targetItems"] = {
+{
+["itemLink"] = "|cnIQ2:|Hitem:3482::::::::24:1482:::::::::|h[Silvered Bronze Boots]|h|r",
+["texture"] = 132535,
+},
+},
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "Orgrimmar",
+["time"] = 1795998869,
+["tradeWho"] = "Simonwarrior Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["targetItems"] = {
+{
+["itemLink"] = "|cnIQ1:|Hitem:11128::::::::24:1482:::::::::|h[Golden Rod]|h|r",
+["texture"] = 135147,
+},
+{
+["itemLink"] = "|cnIQ1:|Hitem:6338::::::::24:1482:::::::::|h[Silver Rod]|h|r",
+["texture"] = 135138,
+},
+{
+["itemLink"] = "|cnIQ1:|Hitem:6338::::::::24:1482:::::::::|h[Silver Rod]|h|r",
+["texture"] = 135138,
+},
+},
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "Orgrimmar",
+["tradeWho"] = "Simonenchant Windseeker",
+["playerItems"] = {
+{
+["count"] = 6,
+["itemLink"] = "|cnIQ3:|Hitem:10978::::::::24:1482:::::::::|h[Small Glimmering Shard]|h|r",
+["texture"] = 132877,
+},
+},
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1795991352,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "Orgrimmar",
+["targetItems"] = {
+{
+["count"] = 20,
+["itemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["texture"] = 132858,
+},
+{
+["count"] = 20,
+["itemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["texture"] = 132858,
+},
+{
+["count"] = 20,
+["itemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["texture"] = 132858,
+},
+{
+["count"] = 20,
+["itemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["texture"] = 132858,
+},
+},
+["tradeWho"] = "Simonenchant Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1795991154,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "Orgrimmar",
+["targetItems"] = {
+{
+["count"] = 20,
+["itemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["texture"] = 132858,
+},
+{
+["count"] = 20,
+["itemLink"] = "|cnIQ2:|Hitem:10939::::::::24:1482:::::::::|h[Greater Magic Essence]|h|r",
+["texture"] = 132866,
+},
+{
+["count"] = 20,
+["itemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["texture"] = 132858,
+},
+{
+["count"] = 20,
+["itemLink"] = "|cnIQ2:|Hitem:10939::::::::24:1482:::::::::|h[Greater Magic Essence]|h|r",
+["texture"] = 132866,
+},
+},
+["tradeWho"] = "Simonenchant Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1795990888,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "Orgrimmar",
+["targetItems"] = {
+{
+["count"] = 17,
+["itemLink"] = "|cnIQ2:|Hitem:10939::::::::24:1482:::::::::|h[Greater Magic Essence]|h|r",
+["texture"] = 132866,
+},
+{
+["count"] = 2,
+["itemLink"] = "|cnIQ2:|Hitem:10938::::::::24:1482:::::::::|h[Lesser Magic Essence]|h|r",
+["texture"] = 132867,
+},
+},
+["tradeWho"] = "Simonenchant Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1795990718,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItems"] = {
+{
+["count"] = 5,
+["itemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["texture"] = 132858,
+},
+},
+["tradeWho"] = "Simonwarrior Windseeker",
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1795990329,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["tradeWho"] = "Simonwarrior Windseeker",
+["playerItems"] = {
+{
+["itemLink"] = "|cnIQ2:|Hitem:9815::::::::24:1482:::1:12725::::::|h[Fortified Leggings of the Boar]|h|r",
+["texture"] = 134583,
+},
+},
+["tradeWhoClass"] = "WARRIOR",
+["time"] = 1795990267,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
+["targetItems"] = {
+{
+["itemLink"] = "|cnIQ3:|Hitem:10978::::::::24:1482:::::::::|h[Small Glimmering Shard]|h|r",
+["texture"] = 132877,
+},
+},
+["tradeWho"] = "Simonshaman Windseeker",
+["tradeWhoClass"] = "SHAMAN",
+["time"] = 1795990182,
+},
+{
+["meClass"] = "MAGE",
+["me"] = "Simonmage Windseeker",
+["where"] = "The Barrens",
 ["targetItems"] = {
 {
 ["itemLink"] = "|cnIQ1:|Hitem:5134::::::::22:1482:::::::::|h[Small Furry Paw]|h|r",
 ["texture"] = 132179,
 },
 },
-["where"] = "The Barrens",
 ["tradeWhoClass"] = "WARRIOR",
+["tradeWho"] = "Simonwarrior Windseeker",
 ["time"] = 1795953212,
 ["targetMoney"] = 7500,
 },
 {
 ["meClass"] = "MAGE",
 ["me"] = "Simonmage Windseeker",
-["tradeWho"] = "Simondruid Windseeker",
+["where"] = "The Barrens",
 ["targetItems"] = {
 {
 ["itemLink"] = "|cnIQ1:|Hitem:3388::::::::22:1482:::::::::|h[Lesser Troll's Blood Elixir]|h|r",
@@ -95,7 +727,7 @@ NRCdatabase = {
 ["texture"] = 134875,
 },
 },
-["where"] = "The Barrens",
+["tradeWho"] = "Simondruid Windseeker",
 ["tradeWhoClass"] = "DRUID",
 ["time"] = 1795953084,
 },
@@ -2009,8 +2641,8 @@ NRCdatabase = {
 ["meClass"] = "PRIEST",
 ["me"] = "Simonpriest Windseeker",
 ["where"] = "The Barrens",
-["tradeWhoClass"] = "SHAMAN",
 ["tradeWho"] = "Simonshaman Windseeker",
+["tradeWhoClass"] = "SHAMAN",
 ["time"] = 1795723447,
 ["targetMoney"] = 10000,
 },
@@ -2018,8 +2650,8 @@ NRCdatabase = {
 ["meClass"] = "PRIEST",
 ["me"] = "Simonpriest Windseeker",
 ["where"] = "The Barrens",
-["tradeWhoClass"] = "ROGUE",
 ["tradeWho"] = "Simonrogue Windseeker",
+["tradeWhoClass"] = "ROGUE",
 ["time"] = 1795723324,
 ["targetMoney"] = 10000,
 },
@@ -2133,8 +2765,8 @@ NRCdatabase = {
 },
 },
 ["where"] = "The Barrens",
-["tradeWhoClass"] = "HUNTER",
 ["tradeWho"] = "Simonhunter Windseeker",
+["tradeWhoClass"] = "HUNTER",
 ["time"] = 1795723212,
 },
 {
@@ -2165,14 +2797,14 @@ NRCdatabase = {
 ["me"] = "Simonpriest Windseeker",
 ["where"] = "The Barrens",
 ["time"] = 1795697341,
-["tradeWho"] = "Simonshaman Windseeker",
-["tradeWhoClass"] = "SHAMAN",
 ["playerItems"] = {
 {
 ["itemLink"] = "|cnIQ2:|Hitem:286535::::::::21:1487:::::::::|h[Sludge-Stained Band]|h|r",
 ["texture"] = 133354,
 },
 },
+["tradeWhoClass"] = "SHAMAN",
+["tradeWho"] = "Simonshaman Windseeker",
 },
 {
 ["meClass"] = "PRIEST",
@@ -2381,7 +3013,6 @@ NRCdatabase = {
 ["meClass"] = "WARLOCK",
 ["me"] = "Simonwarlock Windseeker",
 ["where"] = "The Barrens",
-["tradeWho"] = "Simonshaman Windseeker",
 ["playerItems"] = {
 {
 ["itemLink"] = "|cnIQ3:|Hitem:10978::::::::23:1490:::::::::|h[Small Glimmering Shard]|h|r",
@@ -2392,6 +3023,7 @@ NRCdatabase = {
 ["texture"] = 135651,
 },
 },
+["tradeWho"] = "Simonshaman Windseeker",
 ["tradeWhoClass"] = "SHAMAN",
 ["time"] = 1795684327,
 },
@@ -2722,6 +3354,7 @@ NRCdatabase = {
 ["meClass"] = "MAGE",
 ["me"] = "Simonmage Windseeker",
 ["where"] = "The Barrens",
+["tradeWho"] = "Simonwarrior Windseeker",
 ["playerItems"] = {
 {
 ["itemLink"] = "|cnIQ1:|Hitem:12226::::::::22:1482::14:::::::|h[Recipe: Crispy Bat Wing]|h|r",
@@ -2753,7 +3386,6 @@ NRCdatabase = {
 ["texture"] = 132889,
 },
 },
-["tradeWho"] = "Simonwarrior Windseeker",
 ["tradeWhoClass"] = "WARRIOR",
 ["time"] = 1795582867,
 },
@@ -4812,8 +5444,6 @@ NRCdatabase = {
 ["me"] = "Simonmage Windseeker",
 ["where"] = "Wailing Caverns",
 ["time"] = 1795119765,
-["tradeWho"] = "Varan Ragewanderer",
-["tradeWhoClass"] = "SHAMAN",
 ["playerItems"] = {
 {
 ["itemLink"] = "|cnIQ1:|Hitem:1113::::::::21:1482:::::::::|h[Conjured Bread]|h|r",
@@ -4831,6 +5461,8 @@ NRCdatabase = {
 ["texture"] = 132816,
 },
 },
+["tradeWhoClass"] = "SHAMAN",
+["tradeWho"] = "Varan Ragewanderer",
 },
 {
 ["meClass"] = "MAGE",
@@ -7382,6 +8014,7 @@ NRCdatabase = {
 ["meClass"] = "MAGE",
 ["me"] = "Simonmage Windseeker",
 ["where"] = "Ragefire Chasm",
+["tradeWho"] = "Jocko Theshocko",
 ["playerItems"] = {
 {
 ["count"] = 20,
@@ -7394,7 +8027,6 @@ NRCdatabase = {
 ["texture"] = 132794,
 },
 },
-["tradeWho"] = "Jocko Theshocko",
 ["tradeWhoClass"] = "SHAMAN",
 ["time"] = 1794725156,
 },
@@ -7402,6 +8034,7 @@ NRCdatabase = {
 ["meClass"] = "MAGE",
 ["me"] = "Simonmage Windseeker",
 ["where"] = "Ragefire Chasm",
+["tradeWho"] = "Angus Stoutshaft",
 ["playerItems"] = {
 {
 ["count"] = 20,
@@ -7409,7 +8042,6 @@ NRCdatabase = {
 ["texture"] = 133951,
 },
 },
-["tradeWho"] = "Angus Stoutshaft",
 ["tradeWhoClass"] = "WARRIOR",
 ["time"] = 1794723686,
 },
@@ -7417,6 +8049,7 @@ NRCdatabase = {
 ["meClass"] = "MAGE",
 ["me"] = "Simonmage Windseeker",
 ["where"] = "Ragefire Chasm",
+["tradeWho"] = "Aurelth Mortis",
 ["playerItems"] = {
 {
 ["count"] = 20,
@@ -7424,7 +8057,6 @@ NRCdatabase = {
 ["texture"] = 133951,
 },
 },
-["tradeWho"] = "Aurelth Mortis",
 ["tradeWhoClass"] = "PALADIN",
 ["time"] = 1794723680,
 },
@@ -7495,60 +8127,6 @@ NRCdatabase = {
 ["meClass"] = "MAGE",
 ["me"] = "Simonmage Windseeker",
 ["where"] = "Orgrimmar",
-["targetItemsEnchant"] = {
-{
-["enchant"] = "Enchant Chest - Inferior Stamina",
-["itemLink"] = "|cnIQ2:|Hitem:257344::::::::14:1482::11:::::::|h[Skywatcher's Vestments]|h|r",
-["texture"] = 7734196,
-},
-},
-["tradeWho"] = "Simondruid Windseeker",
-["tradeWhoClass"] = "DRUID",
-["time"] = 1794718537,
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItemsEnchant"] = {
-{
-["enchant"] = "Enchant Bracer - Minor Deflect",
-["itemLink"] = "|cnIQ2:|Hitem:281271::::::::14:1482::11:::::::|h[Puk's Friendship Bracelet]|h|r",
-["texture"] = 132603,
-},
-},
-["tradeWho"] = "Simondruid Windseeker",
-["tradeWhoClass"] = "DRUID",
-["time"] = 1794718523,
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:211780::::::::14:1482:::::::::|h[Scroll: KWYJIBO]|h|r",
-["texture"] = 237446,
-},
-{
-["count"] = 4,
-["itemLink"] = "|cnIQ1:|Hitem:4536::::::::14:1482:::::::::|h[Shiny Red Apple]|h|r",
-["texture"] = 133975,
-},
-{
-["count"] = 19,
-["itemLink"] = "|cnIQ1:|Hitem:159::::::::14:1482:::::::::|h[Refreshing Spring Water]|h|r",
-["texture"] = 132794,
-},
-},
-["tradeWho"] = "Simondruid Windseeker",
-["tradeWhoClass"] = "DRUID",
-["time"] = 1794718049,
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
 ["targetItems"] = {
 {
 ["itemLink"] = "|cnIQ2:|Hitem:3036::::::::14:1482:::::::::|h[Heavy Shortbow]|h|r",
@@ -7582,65 +8160,6 @@ NRCdatabase = {
 ["time"] = 1794718039,
 },
 {
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItems"] = {
-{
-["count"] = 20,
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::14:1482:::::::::|h[Linen Cloth]|h|r",
-["texture"] = 132889,
-},
-{
-["count"] = 19,
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::14:1482:::::::::|h[Linen Cloth]|h|r",
-["texture"] = 132889,
-},
-{
-["count"] = 20,
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::14:1482:::::::::|h[Linen Cloth]|h|r",
-["texture"] = 132889,
-},
-},
-["tradeWho"] = "Simondruid Windseeker",
-["tradeWhoClass"] = "DRUID",
-["time"] = 1794718015,
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItems"] = {
-{
-["count"] = 2,
-["itemLink"] = "|cnIQ2:|Hitem:10938::::::::14:1482:::::::::|h[Lesser Magic Essence]|h|r",
-["texture"] = 132867,
-},
-{
-["count"] = 6,
-["itemLink"] = "|cnIQ1:|Hitem:10940::::::::14:1482:::::::::|h[Strange Dust]|h|r",
-["texture"] = 132858,
-},
-},
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["time"] = 1794693917,
-},
-{
-["meClass"] = "WARLOCK",
-["me"] = "Simonwarlock Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794693429,
-["tradeWho"] = "Simonshaman Windseeker",
-["tradeWhoClass"] = "SHAMAN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:10938::::::::13:1490:::::::::|h[Lesser Magic Essence]|h|r",
-["texture"] = 132867,
-},
-},
-},
-{
 ["meClass"] = "WARLOCK",
 ["me"] = "Simonwarlock Windseeker",
 ["where"] = "Orgrimmar",
@@ -7651,77 +8170,6 @@ NRCdatabase = {
 {
 ["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1490:::::::::|h[Linen Cloth]|h|r",
 ["count"] = 4,
-["texture"] = 132889,
-},
-},
-},
-{
-["meClass"] = "WARLOCK",
-["me"] = "Simonwarlock Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794693246,
-["tradeWho"] = "Simonwarrior Windseeker",
-["tradeWhoClass"] = "WARRIOR",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:159::::::::13:1490:::::::::|h[Refreshing Spring Water]|h|r",
-["texture"] = 132794,
-},
-},
-},
-{
-["meClass"] = "WARLOCK",
-["me"] = "Simonwarlock Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794693226,
-["tradeWho"] = "Simonwarrior Windseeker",
-["tradeWhoClass"] = "WARRIOR",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1490:::::::::|h[Linen Cloth]|h|r",
-["count"] = 20,
-["texture"] = 132889,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1490:::::::::|h[Linen Cloth]|h|r",
-["count"] = 13,
-["texture"] = 132889,
-},
-},
-},
-{
-["meClass"] = "WARLOCK",
-["me"] = "Simonwarlock Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794693219,
-["tradeWho"] = "Simonwarrior Windseeker",
-["tradeWhoClass"] = "WARRIOR",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:15477::::::::13:1490:::1:12718::::::|h[Charger's Pants of the Eagle]|h|r",
-["texture"] = 134592,
-},
-{
-["itemLink"] = "|cnIQ2:|Hitem:10938::::::::13:1490:::::::::|h[Lesser Magic Essence]|h|r",
-["texture"] = 132867,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:10940::::::::13:1490:::::::::|h[Strange Dust]|h|r",
-["count"] = 6,
-["texture"] = 132858,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2770::::::::13:1490:::::::::|h[Copper Ore]|h|r",
-["count"] = 7,
-["texture"] = 134566,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2318::::::::13:1490:::::::::|h[Light Leather]|h|r",
-["texture"] = 134252,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1490:::::::::|h[Linen Cloth]|h|r",
-["count"] = 20,
 ["texture"] = 132889,
 },
 },
@@ -7769,50 +8217,6 @@ NRCdatabase = {
 ["where"] = "Orgrimmar",
 ["targetItemsEnchant"] = {
 {
-["enchant"] = "Enchant Chest - Inferior Stamina",
-["itemLink"] = "|cnIQ2:|Hitem:263333::::::::14:1482::11:::::::|h[Peacekeeper's Mail]|h|r",
-["texture"] = 7737715,
-},
-},
-["tradeWho"] = "Simonwarrior Windseeker",
-["time"] = 1794692985,
-["tradeWhoClass"] = "WARRIOR",
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItemsEnchant"] = {
-{
-["enchant"] = "Enchant Bracer - Minor Deflect",
-["itemLink"] = "|cnIQ2:|Hitem:263311::::::::14:1482::11:::::::|h[Scuffed Cuffs]|h|r",
-["texture"] = 7737713,
-},
-},
-["tradeWho"] = "Simonwarrior Windseeker",
-["time"] = 1794692972,
-["tradeWhoClass"] = "WARRIOR",
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794647047,
-["tradeWho"] = "Simonrogue Windseeker",
-["tradeWhoClass"] = "ROGUE",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:10938::::::::13:1482:::::::::|h[Lesser Magic Essence]|h|r",
-["texture"] = 132867,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItemsEnchant"] = {
-{
 ["enchant"] = "Enchant Chest - Minor Intellect",
 ["itemLink"] = "|cnIQ2:|Hitem:15010::::::::13:1482:::1:12727::::::|h[Primal Wraps of the Tiger]|h|r",
 ["texture"] = 132719,
@@ -7821,55 +8225,6 @@ NRCdatabase = {
 ["tradeWho"] = "Simonrogue Windseeker",
 ["time"] = 1794647027,
 ["tradeWhoClass"] = "ROGUE",
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794647009,
-["tradeWho"] = "Simonrogue Windseeker",
-["tradeWhoClass"] = "ROGUE",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:10940::::::::13:1482:::::::::|h[Strange Dust]|h|r",
-["count"] = 2,
-["texture"] = 132858,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItemsEnchant"] = {
-{
-["enchant"] = "Enchant Bracer - Minor Deflect",
-["itemLink"] = "|cnIQ2:|Hitem:281273::::::::13:1482::11:::::::|h[Migi's Friendship Bracelet]|h|r",
-["texture"] = 132602,
-},
-},
-["tradeWho"] = "Simon Windseeker",
-["time"] = 1794645846,
-["tradeWhoClass"] = "PALADIN",
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794645799,
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:10938::::::::13:1482:::::::::|h[Lesser Magic Essence]|h|r",
-["texture"] = 132867,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:10940::::::::13:1482:::::::::|h[Strange Dust]|h|r",
-["count"] = 2,
-["texture"] = 132858,
-},
-},
 },
 {
 ["meClass"] = "WARLOCK",
@@ -7907,71 +8262,6 @@ NRCdatabase = {
 ["time"] = 1794645705,
 },
 {
-["meClass"] = "WARLOCK",
-["me"] = "Simonwarlock Windseeker",
-["where"] = "Orgrimmar",
-["targetItems"] = {
-{
-["count"] = 20,
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1490:::::::::|h[Linen Cloth]|h|r",
-["texture"] = 132889,
-},
-{
-["count"] = 20,
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1490:::::::::|h[Linen Cloth]|h|r",
-["texture"] = 132889,
-},
-{
-["count"] = 20,
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1490:::::::::|h[Linen Cloth]|h|r",
-["texture"] = 132889,
-},
-{
-["count"] = 20,
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1490:::::::::|h[Linen Cloth]|h|r",
-["texture"] = 132889,
-},
-{
-["count"] = 20,
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1490:::::::::|h[Linen Cloth]|h|r",
-["texture"] = 132889,
-},
-},
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["time"] = 1794645694,
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItemsEnchant"] = {
-{
-["enchant"] = "Enchant Chest - Minor Intellect",
-["itemLink"] = "|cnIQ2:|Hitem:3288::::::::13:1482:::::::::|h[Tribal Vest]|h|r",
-["texture"] = 132657,
-},
-},
-["tradeWho"] = "Simonhunter Windseeker",
-["time"] = 1794643764,
-["tradeWhoClass"] = "HUNTER",
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItemsEnchant"] = {
-{
-["enchant"] = "Enchant Bracer - Minor Deflect",
-["itemLink"] = "|cnIQ2:|Hitem:281271::::::::13:1482::11:::::::|h[Puk's Friendship Bracelet]|h|r",
-["texture"] = 132603,
-},
-},
-["tradeWho"] = "Simonhunter Windseeker",
-["time"] = 1794643738,
-["tradeWhoClass"] = "HUNTER",
-},
-{
 ["meClass"] = "MAGE",
 ["me"] = "Simonmage Windseeker",
 ["where"] = "Orgrimmar",
@@ -7992,120 +8282,6 @@ NRCdatabase = {
 ["where"] = "Orgrimmar",
 ["targetItemsEnchant"] = {
 {
-["enchant"] = "Enchant Bracer - Minor Deflect",
-["itemLink"] = "|cnIQ2:|Hitem:281271::::::::13:1482::11:::::::|h[Puk's Friendship Bracelet]|h|r",
-["texture"] = 132603,
-},
-},
-["tradeWho"] = "Simonrogue Windseeker",
-["time"] = 1794643684,
-["tradeWhoClass"] = "ROGUE",
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794643659,
-["tradeWho"] = "Simonrogue Windseeker",
-["tradeWhoClass"] = "ROGUE",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:10940::::::::13:1482:::::::::|h[Strange Dust]|h|r",
-["count"] = 2,
-["texture"] = 132858,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794643367,
-["tradeWho"] = "Simonhunter Windseeker",
-["tradeWhoClass"] = "HUNTER",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:159::::::::13:1482:::::::::|h[Refreshing Spring Water]|h|r",
-["count"] = 15,
-["texture"] = 132794,
-},
-{
-["itemLink"] = "|cnIQ2:|Hitem:774::::::::13:1482:::::::::|h[Malachite]|h|r",
-["count"] = 3,
-["texture"] = 134106,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1482:::::::::|h[Linen Cloth]|h|r",
-["count"] = 20,
-["texture"] = 132889,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1482:::::::::|h[Linen Cloth]|h|r",
-["count"] = 20,
-["texture"] = 132889,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1482:::::::::|h[Linen Cloth]|h|r",
-["count"] = 19,
-["texture"] = 132889,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794643318,
-["tradeWho"] = "Simonhunter Windseeker",
-["tradeWhoClass"] = "HUNTER",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:17056::::::::13:1482:::::::::|h[Light Feather]|h|r",
-["texture"] = 132917,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794643075,
-["tradeWho"] = "Simonshaman Windseeker",
-["tradeWhoClass"] = "SHAMAN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:2672::::::::13:1482:::::::::|h[Stringy Wolf Meat]|h|r",
-["count"] = 3,
-["texture"] = 133970,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:6291::::::::13:1482:::::::::|h[Raw Brilliant Smallfish]|h|r",
-["count"] = 9,
-["texture"] = 133894,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2675::::::::13:1482:::::::::|h[Crawler Claw]|h|r",
-["count"] = 2,
-["texture"] = 133708,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:6289::::::::13:1482:::::::::|h[Raw Longjaw Mud Snapper]|h|r",
-["count"] = 10,
-["texture"] = 133918,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:159::::::::13:1482:::::::::|h[Refreshing Spring Water]|h|r",
-["count"] = 10,
-["texture"] = 132794,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItemsEnchant"] = {
-{
 ["enchant"] = "Enchant Chest - Minor Intellect",
 ["itemLink"] = "|cnIQ2:|Hitem:257344::::::::13:1482::11:::::::|h[Skywatcher's Vestments]|h|r",
 ["texture"] = 7734196,
@@ -8114,295 +8290,6 @@ NRCdatabase = {
 ["tradeWho"] = "Simonshaman Windseeker",
 ["time"] = 1794642945,
 ["tradeWhoClass"] = "SHAMAN",
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["targetItemsEnchant"] = {
-{
-["enchant"] = "Enchant Bracer - Minor Deflect",
-["itemLink"] = "|cnIQ2:|Hitem:263338::::::::13:1482::11:::::::|h[Defender's Bracers]|h|r",
-["texture"] = 132606,
-},
-},
-["tradeWho"] = "Simonshaman Windseeker",
-["time"] = 1794642882,
-["tradeWhoClass"] = "SHAMAN",
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794641852,
-["tradeWho"] = "Simonshaman Windseeker",
-["tradeWhoClass"] = "SHAMAN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:10938::::::::13:1482:::::::::|h[Lesser Magic Essence]|h|r",
-["count"] = 2,
-["texture"] = 132867,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Orgrimmar",
-["time"] = 1794641827,
-["tradeWho"] = "Simonshaman Windseeker",
-["tradeWhoClass"] = "SHAMAN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:10938::::::::13:1482:::::::::|h[Lesser Magic Essence]|h|r",
-["count"] = 4,
-["texture"] = 132867,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1482:::::::::|h[Linen Cloth]|h|r",
-["count"] = 20,
-["texture"] = 132889,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1482:::::::::|h[Linen Cloth]|h|r",
-["count"] = 20,
-["texture"] = 132889,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1482:::::::::|h[Linen Cloth]|h|r",
-["count"] = 20,
-["texture"] = 132889,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2589::::::::13:1482:::::::::|h[Linen Cloth]|h|r",
-["count"] = 16,
-["texture"] = 132889,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2770::::::::13:1482:::::::::|h[Copper Ore]|h|r",
-["count"] = 2,
-["texture"] = 134566,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Tirisfal Glades",
-["time"] = 1794641470,
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:253664::::::::13:1482:::::::::|h[Linen Reagent Bag]|h|r",
-["texture"] = 348520,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:253664::::::::13:1482:::::::::|h[Linen Reagent Bag]|h|r",
-["texture"] = 348520,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:253664::::::::13:1482:::::::::|h[Linen Reagent Bag]|h|r",
-["texture"] = 348520,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:253664::::::::13:1482:::::::::|h[Linen Reagent Bag]|h|r",
-["texture"] = 348520,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Tirisfal Glades",
-["time"] = 1794641448,
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:2579::::::::13:1482:::::::::|h[Green Linen Shirt]|h|r",
-["texture"] = 135024,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2577::::::::13:1482:::::::::|h[Blue Linen Shirt]|h|r",
-["texture"] = 135023,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2575::::::::13:1482:::::::::|h[Red Linen Shirt]|h|r",
-["texture"] = 135029,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:4344::::::::13:1482:::::::::|h[Brown Linen Shirt]|h|r",
-["texture"] = 135006,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2576::::::::13:1482:::::::::|h[White Linen Shirt]|h|r",
-["texture"] = 135030,
-},
-{
-["itemLink"] = "|cnIQ2:|Hitem:2580::::::::13:1482:::::::::|h[Reinforced Linen Cape]|h|r",
-["texture"] = 133759,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Undercity",
-["targetItems"] = {
-{
-["count"] = 2,
-["itemLink"] = "|cnIQ2:|Hitem:10938::::::::13:1482:::::::::|h[Lesser Magic Essence]|h|r",
-["texture"] = 132867,
-},
-{
-["count"] = 2,
-["itemLink"] = "|cnIQ1:|Hitem:10940::::::::13:1482:::::::::|h[Strange Dust]|h|r",
-["texture"] = 132858,
-},
-},
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["time"] = 1794641187,
-},
-{
-["meClass"] = "WARLOCK",
-["me"] = "Simonwarlock Windseeker",
-["where"] = "Undercity",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:11287::::::::13:1490:::::::::|h[Lesser Magic Wand]|h|r",
-["texture"] = 135139,
-},
-{
-["itemLink"] = "|cnIQ2:|Hitem:10047::::::::13:1490:::::::::|h[Simple Kilt]|h|r",
-["texture"] = 134591,
-},
-},
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["time"] = 1794641002,
-},
-{
-["meClass"] = "PRIEST",
-["me"] = "Simonpriest Windseeker",
-["where"] = "Undercity",
-["time"] = 1794640928,
-["playerItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:268415::::::::13:1487:::::::::|h[Commonplace Herb Seeds]|h|r",
-["count"] = 2,
-["texture"] = 656443,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:765::::::::13:1487:::::::::|h[Silverleaf]|h|r",
-["count"] = 20,
-["texture"] = 134190,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:765::::::::13:1487:::::::::|h[Silverleaf]|h|r",
-["count"] = 20,
-["texture"] = 134190,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:765::::::::13:1487:::::::::|h[Silverleaf]|h|r",
-["count"] = 2,
-["texture"] = 134190,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2447::::::::13:1487:::::::::|h[Peacebloom]|h|r",
-["count"] = 20,
-["texture"] = 133939,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:2447::::::::13:1487:::::::::|h[Peacebloom]|h|r",
-["count"] = 20,
-["texture"] = 133939,
-},
-},
-["tradeWhoClass"] = "PALADIN",
-["tradeWho"] = "Simon Windseeker",
-},
-{
-["meClass"] = "PRIEST",
-["me"] = "Simonpriest Windseeker",
-["where"] = "Undercity",
-["time"] = 1794640829,
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:11287::::::::13:1487:::::::::|h[Lesser Magic Wand]|h|r",
-["texture"] = 135139,
-},
-{
-["itemLink"] = "|cnIQ1:|Hitem:53::::::::13:1487::75:::::::|h[Neophyte's Shirt]|h|r",
-["texture"] = 135005,
-},
-},
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Undercity",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ2:|Hitem:6238::::::::13:1482:::::::::|h[Brown Linen Robe]|h|r",
-["texture"] = 132662,
-},
-},
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["time"] = 1794640342,
-},
-{
-["meClass"] = "MAGE",
-["me"] = "Simonmage Windseeker",
-["where"] = "Undercity",
-["targetItems"] = {
-{
-["count"] = 3,
-["itemLink"] = "|cnIQ2:|Hitem:774::::::::13:1482:::::::::|h[Malachite]|h|r",
-["texture"] = 134106,
-},
-{
-["count"] = 2,
-["itemLink"] = "|cnIQ2:|Hitem:10938::::::::13:1482:::::::::|h[Lesser Magic Essence]|h|r",
-["texture"] = 132867,
-},
-},
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["time"] = 1794640313,
-},
-{
-["meClass"] = "PRIEST",
-["me"] = "Simonpriest Windseeker",
-["where"] = "Undercity",
-["time"] = 1794640005,
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:2320::::::::13:1487:::::::::|h[Coarse Thread]|h|r",
-["count"] = 5,
-["texture"] = 132891,
-},
-},
-},
-{
-["meClass"] = "PRIEST",
-["me"] = "Simonpriest Windseeker",
-["where"] = "Undercity",
-["time"] = 1794639529,
-["tradeWho"] = "Simon Windseeker",
-["tradeWhoClass"] = "PALADIN",
-["targetItems"] = {
-{
-["itemLink"] = "|cnIQ1:|Hitem:2605::::::::13:1487:::::::::|h[Green Dye]|h|r",
-["texture"] = 134743,
-},
-},
 },
 },
 ["NRCRaidManaFrame_x"] = -224.9998931884766,

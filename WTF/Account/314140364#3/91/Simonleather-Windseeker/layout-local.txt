@@ -9,7 +9,7 @@ H: 535
 Frame: BagnonInventory1
 FrameLevel: 1
 Anchor: CENTER
-X: 5
-Y: 48
+X: 350
+Y: 28
 W: 404
 H: 291

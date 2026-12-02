@@ -105,25 +105,25 @@ DataStore_Talents_Specializations = {
 }
 DataStore_Talents_SpecializationInfos = {
 ["Roles"] = {
-["Set"] = {
-["DAMAGER"] = 1,
-},
-["Count"] = 1,
 ["List"] = {
 "DAMAGER",
 },
+["Count"] = 1,
+["Set"] = {
+["DAMAGER"] = 1,
+},
 },
 ["Names"] = {
-["Set"] = {
-["Warrior"] = 1,
-["Mage"] = 2,
-["Warlock"] = 3,
-},
-["Count"] = 3,
 ["List"] = {
 "Warrior",
 "Mage",
 "Warlock",
+},
+["Count"] = 3,
+["Set"] = {
+["Warrior"] = 1,
+["Mage"] = 2,
+["Warlock"] = 3,
 },
 },
 }

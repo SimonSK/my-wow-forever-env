@@ -1,7 +1,7 @@
 
 DataStore_Spells_Characters = {
 {
-["lastUpdate"] = 1795949448,
+["lastUpdate"] = 1795991368,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -22,7 +22,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795949672,
+["lastUpdate"] = 1795991668,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -43,7 +43,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795949472,
+["lastUpdate"] = 1795998360,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -64,7 +64,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795949505,
+["lastUpdate"] = 1795995099,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -85,7 +85,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795949528,
+["lastUpdate"] = 1795991419,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -106,7 +106,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795949577,
+["lastUpdate"] = 1795991495,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -127,7 +127,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795949551,
+["lastUpdate"] = 1795991444,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -148,7 +148,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795948835,
+["lastUpdate"] = 1796003921,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -190,7 +190,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795949424,
+["lastUpdate"] = 1795998284,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -211,7 +211,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795949601,
+["lastUpdate"] = 1796004035,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -232,7 +232,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795949657,
+["lastUpdate"] = 1796004066,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -274,7 +274,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795940257,
+["lastUpdate"] = 1795991697,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {
@@ -316,7 +316,7 @@ DataStore_Spells_Characters = {
 },
 },
 {
-["lastUpdate"] = 1795897614,
+["lastUpdate"] = 1795991854,
 ["englishClass"] = "WARRIOR",
 ["Spells"] = {
 ["General"] = {

@@ -29,9 +29,9 @@ W: 128
 H: 64
 Frame: AltoholicFrame
 FrameLevel: 1
-Anchor: CENTER
-X: 35
-Y: 93
+Anchor: TOPRIGHT
+X: -187
+Y: -68
 W: 925
 H: 538
 Frame: GRM_CoreFrame
@@ -62,13 +62,6 @@ X: 0
 Y: 0
 W: 975
 H: 635
-Frame: GRM_SyncTrackerWindow
-FrameLevel: 1
-Anchor: CENTER
-X: 0
-Y: 0
-W: 375
-H: 60
 Frame: BagnonInventory1
 FrameLevel: 1
 Anchor: RIGHT

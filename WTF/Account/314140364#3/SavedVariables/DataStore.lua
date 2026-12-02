@@ -1,40 +1,17 @@
 
 DataStore_GuildIDs = {
-["Set"] = {
-["Default.Forever.Simon"] = 1,
-},
-["Count"] = 1,
 ["List"] = {
 "Default.Forever.Simon",
+},
+["Count"] = 1,
+["Set"] = {
+["Default.Forever.Simon"] = 1,
 },
 }
 DataStore_GuildFactions = {
 "Horde",
 }
 DataStore_CharacterIDs = {
-["Set"] = {
-["Default.Forever.Simoncollect Windseeker"] = 16,
-["Default.Forever.Simonfood Windseeker"] = 5,
-["Default.Forever.Fishgirl Windseeker"] = 18,
-["Default.Forever.Simongear Windseeker"] = 15,
-["Default.Forever.Simongem Windseeker"] = 4,
-["Default.Forever.Simonmeat Windseeker"] = 7,
-["Default.Forever.Simonherb Windseeker"] = 9,
-["Default.Forever.Simonconsum Windseeker"] = 11,
-["Default.Forever.Simoncloth Windseeker"] = 1,
-["Default.Forever.Simonlibrary Windseeker"] = 14,
-["Default.Forever.Simonleather Windseeker"] = 10,
-["Default.Forever.Simonquest Windseeker"] = 12,
-["Default.Forever.Simonpart Windseeker"] = 13,
-["Default.Forever.Simonmisc Windseeker"] = 2,
-["Default.Forever.Simonglyph Windseeker"] = 20,
-["Default.Forever.Simonfish Windseeker"] = 6,
-["Default.Forever.Simonenchant Windseeker"] = 8,
-["Default.Forever.Simonmetal Windseeker"] = 3,
-["Default.Forever.Simonclicker Windseeker"] = 17,
-["Default.Forever.Simoncard Windseeker"] = 19,
-},
-["Count"] = 20,
 ["List"] = {
 "Default.Forever.Simoncloth Windseeker",
 "Default.Forever.Simonmisc Windseeker",
@@ -56,6 +33,29 @@ DataStore_CharacterIDs = {
 "Default.Forever.Fishgirl Windseeker",
 "Default.Forever.Simoncard Windseeker",
 "Default.Forever.Simonglyph Windseeker",
+},
+["Count"] = 20,
+["Set"] = {
+["Default.Forever.Simoncollect Windseeker"] = 16,
+["Default.Forever.Simonfood Windseeker"] = 5,
+["Default.Forever.Fishgirl Windseeker"] = 18,
+["Default.Forever.Simongear Windseeker"] = 15,
+["Default.Forever.Simongem Windseeker"] = 4,
+["Default.Forever.Simonmeat Windseeker"] = 7,
+["Default.Forever.Simonherb Windseeker"] = 9,
+["Default.Forever.Simonconsum Windseeker"] = 11,
+["Default.Forever.Simoncloth Windseeker"] = 1,
+["Default.Forever.Simonlibrary Windseeker"] = 14,
+["Default.Forever.Simonleather Windseeker"] = 10,
+["Default.Forever.Simonquest Windseeker"] = 12,
+["Default.Forever.Simonpart Windseeker"] = 13,
+["Default.Forever.Simonmisc Windseeker"] = 2,
+["Default.Forever.Simoncard Windseeker"] = 19,
+["Default.Forever.Simonclicker Windseeker"] = 17,
+["Default.Forever.Simonmetal Windseeker"] = 3,
+["Default.Forever.Simonenchant Windseeker"] = 8,
+["Default.Forever.Simonfish Windseeker"] = 6,
+["Default.Forever.Simonglyph Windseeker"] = 20,
 },
 }
 DataStore_CharacterGUIDs = {

@@ -1,7 +1,7 @@
 
 DataStore_Currencies_Characters = {
 {
-["lastUpdate"] = 1795952522,
+["lastUpdate"] = 1796005719,
 ["Totals"] = {
 [1792] = 3,
 },
@@ -12,15 +12,15 @@ DataStore_Currencies_Characters = {
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795952744,
+["lastUpdate"] = 1796005674,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795952627,
+["lastUpdate"] = 1796005586,
 },
 {
-["lastUpdate"] = 1795953077,
+["lastUpdate"] = 1796005617,
 ["Totals"] = {
 },
 ["Currencies"] = {
@@ -29,12 +29,12 @@ DataStore_Currencies_Characters = {
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795952677,
+["lastUpdate"] = 1796005319,
 },
 {
 ["Currencies"] = {
 },
-["lastUpdate"] = 1795953141,
+["lastUpdate"] = 1796005649,
 },
 {
 ["Currencies"] = {
@@ -74,12 +74,12 @@ DataStore_Currencies_Characters = {
 },
 }
 DataStore_Currencies_Catalog = {
-["List"] = {
-"Honor Points",
-},
-["Count"] = 1,
 ["Set"] = {
 ["Honor Points"] = 1,
+},
+["Count"] = 1,
+["List"] = {
+"Honor Points",
 },
 }
 DataStore_Currencies_Info = {
@@ -89,12 +89,12 @@ DataStore_Currencies_Max = {
 [1792] = 25000,
 }
 DataStore_Currencies_Headers = {
-["List"] = {
-"Player vs. Player",
-},
-["Count"] = 1,
 ["Set"] = {
 ["Player vs. Player"] = 1,
+},
+["Count"] = 1,
+["List"] = {
+"Player vs. Player",
 },
 }
 DataStore_Currencies_Archeology = {

@@ -14793,5 +14793,859 @@ true,
 },
 },
 },
+{
+["TargetName"] = "Simonshaman-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "15:09:36",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+{
+["Number"] = 1,
+["ItemLink"] = "|cnIQ3:|Hitem:10978::::::::24:1482:::::::::|h[Small Glimmering Shard]|h|r",
+["Name"] = "Small Glimmering Shard",
+},
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+{
+["Number"] = 1,
+["ItemLink"] = "|cnIQ2:|Hitem:9815::::::::24:1482:::1:12725::::::|h[Fortified Leggings of the Boar]|h|r",
+["Name"] = "Fortified Leggings of the Boar",
+},
+},
+["ReceiveMoney"] = 0,
+["Time"] = "15:11:03",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "15:12:06",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+{
+["Number"] = 5,
+["ItemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["Name"] = "Strange Dust",
+},
+},
+},
+{
+["TargetName"] = "Simonenchant-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "15:18:34",
+["GiveMoney"] = 0,
+["Location"] = "Orgrimmar",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+{
+["Number"] = 17,
+["ItemLink"] = "|cnIQ2:|Hitem:10939::::::::24:1482:::::::::|h[Greater Magic Essence]|h|r",
+["Name"] = "Greater Magic Essence",
+},
+{
+["Number"] = 2,
+["ItemLink"] = "|cnIQ2:|Hitem:10938::::::::24:1482:::::::::|h[Lesser Magic Essence]|h|r",
+["Name"] = "Lesser Magic Essence",
+},
+},
+},
+{
+["TargetName"] = "Simonenchant-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "15:21:23",
+["GiveMoney"] = 0,
+["Location"] = "Orgrimmar",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+{
+["Number"] = 20,
+["ItemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["Name"] = "Strange Dust",
+},
+{
+["Number"] = 20,
+["ItemLink"] = "|cnIQ2:|Hitem:10939::::::::24:1482:::::::::|h[Greater Magic Essence]|h|r",
+["Name"] = "Greater Magic Essence",
+},
+{
+["Number"] = 20,
+["ItemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["Name"] = "Strange Dust",
+},
+{
+["Number"] = 20,
+["ItemLink"] = "|cnIQ2:|Hitem:10939::::::::24:1482:::::::::|h[Greater Magic Essence]|h|r",
+["Name"] = "Greater Magic Essence",
+},
+},
+},
+{
+["TargetName"] = "Simonenchant-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "15:25:34",
+["GiveMoney"] = 0,
+["Location"] = "Orgrimmar",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+{
+["Number"] = 20,
+["ItemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["Name"] = "Strange Dust",
+},
+{
+["Number"] = 20,
+["ItemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["Name"] = "Strange Dust",
+},
+{
+["Number"] = 20,
+["ItemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["Name"] = "Strange Dust",
+},
+{
+["Number"] = 20,
+["ItemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["Name"] = "Strange Dust",
+},
+},
+},
+{
+["TargetName"] = "Simonenchant-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+{
+["Number"] = 6,
+["ItemLink"] = "|cnIQ3:|Hitem:10978::::::::24:1482:::::::::|h[Small Glimmering Shard]|h|r",
+["Name"] = "Small Glimmering Shard",
+},
+},
+["ReceiveMoney"] = 0,
+["Time"] = "15:29:09",
+["GiveMoney"] = 0,
+["Location"] = "Orgrimmar",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["Time"] = "17:34:22",
+["ReceiveMoney"] = 0,
+["GiveItems"] = {
+},
+["GiveMoney"] = 0,
+["Location"] = "Orgrimmar",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+{
+["Number"] = 1,
+["ItemLink"] = "|cnIQ1:|Hitem:11128::::::::24:1482:::::::::|h[Golden Rod]|h|r",
+["Name"] = "Golden Rod",
+},
+{
+["Number"] = 1,
+["ItemLink"] = "|cnIQ1:|Hitem:6338::::::::24:1482:::::::::|h[Silver Rod]|h|r",
+["Name"] = "Silver Rod",
+},
+{
+["Number"] = 1,
+["ItemLink"] = "|cnIQ1:|Hitem:6338::::::::24:1482:::::::::|h[Silver Rod]|h|r",
+["Name"] = "Silver Rod",
+},
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["Time"] = "17:36:43",
+["ReceiveMoney"] = 0,
+["GiveItems"] = {
+},
+["GiveMoney"] = 0,
+["Location"] = "Orgrimmar",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+{
+["Number"] = 1,
+["ItemLink"] = "|cnIQ2:|Hitem:3482::::::::24:1482:::::::::|h[Silvered Bronze Boots]|h|r",
+["Name"] = "Silvered Bronze Boots",
+},
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["Time"] = "17:44:24",
+["ReceiveMoney"] = 0,
+["GiveItems"] = {
+},
+["GiveMoney"] = 0,
+["Location"] = "Orgrimmar",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Bracer - Minor Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:2868::::::::24:1482:::::::::|h[Patterned Bronze Bracers]|h|r",
+["Name"] = "Patterned Bronze Bracers",
+},
+},
+},
+{
+["PlayerName"] = "Simonmage-",
+["Date"] = "2026-11-29",
+["Reason"] = 1,
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 10000,
+["Time"] = "18:33:43",
+["GiveMoney"] = 0,
+["Location"] = "Undercity",
+["TargetName"] = "Simon Windseeker-",
+["Result"] = "received",
+["ReceiveItems"] = {
+},
+},
+{
+["PlayerName"] = "Simonmage-",
+["Date"] = "2026-11-29",
+["Reason"] = 1,
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 10000,
+["Time"] = "18:35:55",
+["GiveMoney"] = 0,
+["Location"] = "Undercity",
+["TargetName"] = "Simonhunter Windseeker-",
+["Result"] = "received",
+["ReceiveItems"] = {
+},
+},
+{
+["TargetName"] = "Simonshaman-Windseeker",
+["Date"] = "2026-11-29",
+["Time"] = "19:03:35",
+["ReceiveMoney"] = 0,
+["GiveItems"] = {
+},
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant 2H Weapon - Lesser Intellect",
+["ItemLink"] = "|cnIQ3:|Hitem:270018::::::::24:1482::11:::::::|h[Hammerbone]|h|r",
+["Name"] = "Hammerbone",
+},
+},
+},
+{
+["TargetName"] = "Simonshaman-Windseeker",
+["Date"] = "2026-11-29",
+["Time"] = "19:04:44",
+["ReceiveMoney"] = 0,
+["GiveItems"] = {
+},
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Bracer - Minor Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:6583:924:::::::24:1482:::1:12725::::::|h[Scouting Bracers of the Boar]|h|r",
+["Name"] = "Scouting Bracers of the Boar",
+},
+},
+},
+{
+["TargetName"] = "Simonshaman-Windseeker",
+["Date"] = "2026-11-29",
+["Time"] = "19:05:09",
+["ReceiveMoney"] = 0,
+["GiveItems"] = {
+},
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Cloak - Minor Protection",
+["ItemLink"] = "|cnIQ2:|Hitem:14123::::::::24:1482:::1:12723:1:28:5254:::::|h[Ritual Cape of the Gorilla]|h|r",
+["Name"] = "Ritual Cape of the Gorilla",
+},
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:07:14",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+{
+["Number"] = 1,
+["ItemLink"] = "|cnIQ2:|Hitem:3480::::::::24:1482:::::::::|h[Rough Bronze Shoulders]|h|r",
+["Name"] = "Rough Bronze Shoulders",
+},
+{
+["Number"] = 1,
+["ItemLink"] = "|cnIQ2:|Hitem:3482::::::::24:1482:::::::::|h[Silvered Bronze Boots]|h|r",
+["Name"] = "Silvered Bronze Boots",
+},
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:07:23",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Chest - Lesser Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:3306:41:::::::24:1482::1::1:28:5244:::::|h[Brackwater Vest]|h|r",
+["Name"] = "Brackwater Vest",
+},
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:07:59",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Boots - Minor Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:3482::::::::24:1482:::::::::|h[Silvered Bronze Boots]|h|r",
+["Name"] = "Silvered Bronze Boots",
+},
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:08:39",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Cloak - Minor Protection",
+["ItemLink"] = "|cnIQ2:|Hitem:14161::::::::24:1482:::1:12722::::::|h[Pagan Cape of the Bear]|h|r",
+["Name"] = "Pagan Cape of the Bear",
+},
+},
+},
+{
+["TargetName"] = "Simonwarrior-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:09:08",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Cloak - Minor Protection",
+["ItemLink"] = "|cnIQ2:|Hitem:4695::::::::24:1482:::::::::|h[Burnished Cloak]|h|r",
+["Name"] = "Burnished Cloak",
+},
+},
+},
+{
+["TargetName"] = "Simon-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:10:34",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+{
+["Number"] = 2,
+["ItemLink"] = "|cnIQ1:|Hitem:11083::::::::24:1482:::::::::|h[Soul Dust]|h|r",
+["Name"] = "Soul Dust",
+},
+{
+["Number"] = 2,
+["ItemLink"] = "|cnIQ1:|Hitem:10940::::::::24:1482:::::::::|h[Strange Dust]|h|r",
+["Name"] = "Strange Dust",
+},
+},
+},
+{
+["TargetName"] = "Simon-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:11:04",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Chest - Lesser Stamina",
+["ItemLink"] = "|cnIQ3:|Hitem:271205:41:::::::24:1482::1::1:28:5256:::::|h[Abomination Bones]|h|r",
+["Name"] = "Abomination Bones",
+},
+},
+},
+{
+["TargetName"] = "Simon-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:11:25",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Bracer - Minor Strength",
+["ItemLink"] = "|cnIQ3:|Hitem:286981:924:::::::24:1482::1::1:28:5256:::::|h[Death Bindings]|h|r",
+["Name"] = "Death Bindings",
+},
+},
+},
+{
+["TargetName"] = "Simon-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:11:51",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Bracer - Minor Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:15495:924:::::::24:1482:::1:12734::::::|h[Bloodspattered Wristbands of Magic]|h|r",
+["Name"] = "Bloodspattered Wristbands of Magic",
+},
+},
+},
+{
+["TargetName"] = "Simon-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:12:06",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Boots - Minor Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:3482::::::::24:1482:::::::::|h[Silvered Bronze Boots]|h|r",
+["Name"] = "Silvered Bronze Boots",
+},
+},
+},
+{
+["TargetName"] = "Simon-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:12:21",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Boots - Minor Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:9784::::::::24:1482:::1:12759::::::|h[Raider's Boots of Holy Wrath]|h|r",
+["Name"] = "Raider's Boots of Holy Wrath",
+},
+},
+},
+{
+["TargetName"] = "Simon-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:12:51",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant 2H Weapon - Lesser Intellect",
+["ItemLink"] = "|cnIQ3:|Hitem:251533::::::::24:1482::11:::::::|h[Forsaken Greataxe]|h|r",
+["Name"] = "Forsaken Greataxe",
+},
+},
+},
+{
+["TargetName"] = "Simon-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:13:20",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Cloak - Minor Protection",
+["ItemLink"] = "|cnIQ2:|Hitem:279865::::::::24:1482::11:::::::|h[Grave Shroud]|h|r",
+["Name"] = "Grave Shroud",
+},
+},
+},
+{
+["TargetName"] = "Simondruid-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:14:06",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Chest - Lesser Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:15311:41:::::::24:1482::1:1:12727:1:28:5254:::::|h[Feral Harness of the Tiger]|h|r",
+["Name"] = "Feral Harness of the Tiger",
+},
+},
+},
+{
+["TargetName"] = "Simondruid-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:14:21",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Bracer - Minor Strength",
+["ItemLink"] = "|cnIQ2:|Hitem:15112:924:::::::24:1482::1:1:12731:1:28:5254:::::|h[Rigid Bracelets of Stamina]|h|r",
+["Name"] = "Rigid Bracelets of Stamina",
+},
+},
+},
+{
+["TargetName"] = "Simondruid-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:14:39",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Boots - Minor Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:14568::::::::24:1482::1::1:28:5254:::::|h[Bristlebark Boots]|h|r",
+["Name"] = "Bristlebark Boots",
+},
+},
+},
+{
+["TargetName"] = "Simondruid-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:14:53",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant 2H Weapon - Lesser Intellect",
+["ItemLink"] = "|cnIQ3:|Hitem:270018::::::::24:1482::11:::::::|h[Hammerbone]|h|r",
+["Name"] = "Hammerbone",
+},
+},
+},
+{
+["TargetName"] = "Simondruid-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:15:06",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Cloak - Minor Protection",
+["ItemLink"] = "|cnIQ3:|Hitem:273005::::::::24:1482::1::1:28:5244:::::|h[Satyrskin Cloak]|h|r",
+["Name"] = "Satyrskin Cloak",
+},
+},
+},
+{
+["TargetName"] = "Simonshaman-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:16:17",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Boots - Minor Stamina",
+["ItemLink"] = "|cnIQ3:|Hitem:273007::::::::24:1482::1::1:28:5244:::::|h[Chasm Walkers]|h|r",
+["Name"] = "Chasm Walkers",
+},
+},
+},
+{
+["TargetName"] = "Simonrogue-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:16:58",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Chest - Lesser Stamina",
+["ItemLink"] = "|cnIQ2:|Hitem:3313:41:::::::24:1482:::::::::|h[Ceremonial Leather Harness]|h|r",
+["Name"] = "Ceremonial Leather Harness",
+},
+},
+},
+{
+["TargetName"] = "Simonrogue-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:17:31",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Bracer - Minor Agility",
+["ItemLink"] = "|cnIQ2:|Hitem:15112:924:::::::24:1482:::1:12733::::::|h[Rigid Bracelets of Power]|h|r",
+["Name"] = "Rigid Bracelets of Power",
+},
+},
+},
+{
+["TargetName"] = "Simonrogue-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:17:46",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Boots - Minor Stamina",
+["ItemLink"] = "|cnIQ3:|Hitem:10411::::::::24:1482::1::1:28:5254:::::|h[Footpads of the Fang]|h|r",
+["Name"] = "Footpads of the Fang",
+},
+},
+},
+{
+["TargetName"] = "Simonrogue-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:18:03",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Cloak - Minor Protection",
+["ItemLink"] = "|cnIQ3:|Hitem:6449::::::::24:1482::1::1:28:5254:::::|h[Glowing Lizardscale Cloak]|h|r",
+["Name"] = "Glowing Lizardscale Cloak",
+},
+},
+},
+{
+["TargetName"] = "Simonhunter-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:19:07",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Bracer - Minor Agility",
+["ItemLink"] = "|cnIQ2:|Hitem:15112:924:::::::24:1482::1:1:12728:1:28:5254:::::|h[Rigid Bracelets of Agility]|h|r",
+["Name"] = "Rigid Bracelets of Agility",
+},
+},
+},
+{
+["TargetName"] = "Simonhunter-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:19:37",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Boots - Minor Stamina",
+["ItemLink"] = "|cnIQ3:|Hitem:10411::::::::24:1482::1::1:28:5254:::::|h[Footpads of the Fang]|h|r",
+["Name"] = "Footpads of the Fang",
+},
+},
+},
+{
+["TargetName"] = "Simonhunter-Windseeker",
+["Date"] = "2026-11-29",
+["GiveItems"] = {
+},
+["ReceiveMoney"] = 0,
+["Time"] = "19:19:52",
+["GiveMoney"] = 0,
+["Location"] = "The Barrens",
+["PlayerName"] = "Simonmage-",
+["Result"] = "completed",
+["ReceiveItems"] = {
+[7] = {
+["Number"] = 1,
+["Enchantment"] = "Enchant Cloak - Minor Protection",
+["ItemLink"] = "|cnIQ2:|Hitem:15114::::::::24:1482:::1:12728::::::|h[Rigid Cape of Agility]|h|r",
+["Name"] = "Rigid Cape of Agility",
+},
+},
+},
 },
 }

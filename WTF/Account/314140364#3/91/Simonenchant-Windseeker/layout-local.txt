@@ -13,3 +13,10 @@ X: 0
 Y: 0
 W: 375
 H: 60
+Frame: BagnonInventory1
+FrameLevel: 1
+Anchor: CENTER
+X: 350
+Y: 86
+W: 404
+H: 174

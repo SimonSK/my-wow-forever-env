@@ -58,7 +58,7 @@ H: 635
 Frame: BagnonInventory1
 FrameLevel: 1
 Anchor: RIGHT
-X: -185
-Y: 158
+X: -314
+Y: 118
 W: 384
 H: 355
