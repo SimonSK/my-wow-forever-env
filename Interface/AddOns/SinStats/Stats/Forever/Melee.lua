@@ -571,6 +571,11 @@ function Ns.FunctionList.Expertise(HUD, data, options, ...)
 	local EB = options.Value_Rating
 	local expertisePercent, offhandExpertisePercent = GetExpertisePercent()
 	local expertiseRating = GetCombatRating(CR_EXPERTISE)
+
+	if not issecretvalue(expertiseRating) and expertiseRating == nil then
+		expertiseRating = 0
+	end
+
 	local returnText, decimals, decimalsV, statusbar
 	local cc, ratingColor, ec = "", "", ""
 	local mainHandFormat, offHandFormat = "", ""
@@ -593,8 +598,8 @@ function Ns.FunctionList.Expertise(HUD, data, options, ...)
 
 	if not options.Display_MainHand and not issecretvalue(offhandExpertisePercent) and offhandExpertisePercent > 0 then
 		local ohID = GetInventoryItemID("player", 17)
-		local item = ohID and C_Item.GetItemInfoInstant(ohID)
-		if item and item.classID == Enum.ItemClass.Weapon then
+		local classID = ohID and select(6, C_Item.GetItemInfoInstant(ohID))
+		if classID == Enum.ItemClass.Weapon then
 			if options.Display_Expertise then
 				offHandFormat = "/" .. (decimals):format(offhandExpertisePercent)
 			else

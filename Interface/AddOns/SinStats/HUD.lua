@@ -181,6 +181,8 @@ local function KillStat(stat)
 	stat.widget._cachedBarWidth = nil
 	stat.widget._barHeight = nil
 	stat.widget._textHeight = nil
+	stat.widget._barYOff = nil
+	stat.widget._textTop = nil
 	stat.widget._staticOnly = false
 	if stat.widget.BarBg then
 		stat.widget.BarBg:Hide()
@@ -313,15 +315,13 @@ function Ns.StatMixin.UpdateBar(self, data, value, maxValue)
 		end
 	end
 
-	-- BarHeight: 0 = auto (fills the row), > 0 = fixed height, centered on the
-	-- text line. _textHeight is a plain value set by InitStat (never read here:
-	-- GetHeight() returns a secret in restricted content).
+	-- BarHeight: 0 = auto (fills the row), > 0 = fixed height. The vertical
+	-- offset is computed in InitStat from plain values only: 0 for auto bars
+	-- and grown rows (bar fills the row, text vertically centered on it), and
+	-- (barH-textH)/2 when the bar fits inside the text row (centered on the
+	-- text line).
 	local barH = self._barHeight or 0
-	local textH = self._textHeight or 0
-	local yOff = 0
-	if barH > 0 and textH > 0 then
-		yOff = (barH - textH) / 2 -- negative = below text top, positive = above
-	end
+	local yOff = self._barYOff or 0
 
 	if not options.ShowBar then
 		-- clearing garbage..
@@ -517,8 +517,7 @@ function Ns:InitStat(self, profile, statdata)
 	if profile.StatIcons and (statdata.spell or statdata.item or statdata.currency) then
     self.ProfileSettings.Icon = Ns:GetSpellIcon(statdata)
 	end
-	-- 12.0.7: SetShadowOffset directly on FontString is broken after SetFont.
-	-- Workaround: set font + shadow on a Font object, then assign via SetFontObject.
+	-- 12.0.7 workaround: set font + shadow on a Font object
 	if not self._fontObj then
 		fontObjCounter = fontObjCounter + 1
 		self._fontObj = CreateFont("SinStats_Stat_" .. fontObjCounter)
@@ -565,10 +564,6 @@ function Ns:InitStat(self, profile, statdata)
 	local curH = self:GetHeight()
 
 	if (issecretvalue and issecretvalue(curH)) or not curH or curH < fontH then
-		-- Restricted content (or unmeasurable): reuse the last plain line
-		-- height measured for this exact font config so row spacing and bar
-		-- centering are identical in and out of combat. fontH is only the
-		-- first-session seed before any readable measurement exists.
 		local cache = hud and hud._textHeightCache
 		curH = (cache and cache.key == fontKey and cache.h) or fontH
 	else
@@ -584,12 +579,15 @@ function Ns:InitStat(self, profile, statdata)
 	if self.Bar and statOpts and (statOpts.StaticBar or statOpts.ShowBar) then
 		local barHeight = statOpts.BarHeight or 0
 		self._barHeight = barHeight
-		-- BarHeight: never read GetHeight() again here — in restricted content it
-		-- returns a secret value and any comparison would error. curH is the
-		-- guarded plain height just measured and applied above.
 		self._textHeight = curH
+		self._barYOff = 0
+		self._textTop = 0
 		if barHeight > curH then
-			self:SetHeight((curH + barHeight) / 2) -- reserve the bar's lower half
+			self:SetHeight(barHeight)
+			self:SetJustifyV("MIDDLE")
+			self._textTop = -(barHeight - curH) / 2
+		elseif barHeight > 0 then
+			self._barYOff = (barHeight - curH) / 2
 		end
 		local barTexPath
 		if statOpts.BarTexture then
@@ -692,11 +690,6 @@ function Ns.ResizeBackground(profile, panelFrame, NumCols, NumRows, onerow)
 	local width = 0
 	local height = 0
 
-	-- Measure only: in restricted content geometry reads return secret values,
-	-- so if ANY read is secret we keep the panel and background at their
-	-- current size (last readable measurement) and try again on the next
-	-- non-restricted refresh. Estimating (StatWidth or cached widths) is what
-	-- made the header expand/shrink around combat.
 	local anySecret = false
 	local function plain(v)
 		if issecretvalue and issecretvalue(v) then
@@ -706,8 +699,6 @@ function Ns.ResizeBackground(profile, panelFrame, NumCols, NumRows, onerow)
 		return v
 	end
 	local function safeWidth(widget)
-		-- AlignedBarWidth is stored plain data (not a geometry read), use it
-		-- when available.
 		return plain(widget.AlignedBarWidth or widget:GetWidth())
 	end
 	local function safeHeight(widget)
@@ -744,8 +735,6 @@ function Ns.ResizeBackground(profile, panelFrame, NumCols, NumRows, onerow)
 		height = (NumRows * safeHeight(hud.StatList[1].widget)) + (NumRows - 1) * profile.StatSpacingV
 	end
 	if anySecret then
-		-- Restricted content: keep the current panel/background size. The next
-		-- readable refresh re-measures and resizes correctly.
 		return
 	end
 	height = height + 2
@@ -852,7 +841,7 @@ function Ns:AlignStatValues(profile, panelFrame, NumCols)
 		if vt then
 			vt:ClearAllPoints()
 			if isRight then
-				vt:SetPoint("TOPLEFT", v.widget, "TOPRIGHT", gap, 0)
+				vt:SetPoint("TOPLEFT", v.widget, "TOPRIGHT", gap, v.widget._textTop or 0)
 				vt:SetJustifyH("RIGHT")
 				if isMultiCol then
 					local labelArea = math.max(1, statWidth - maxValueWidth - gap)
@@ -861,7 +850,7 @@ function Ns:AlignStatValues(profile, panelFrame, NumCols)
 					vt:SetWidth(maxValueWidth)
 				end
 			else
-				vt:SetPoint("TOPLEFT", v.widget, "TOPLEFT", maxLabelWidth + gap, 0)
+				vt:SetPoint("TOPLEFT", v.widget, "TOPLEFT", maxLabelWidth + gap, v.widget._textTop or 0)
 				vt:SetJustifyH("LEFT")
 				if isMultiCol then
 					local availWidth = statWidth - maxLabelWidth - gap
@@ -929,6 +918,11 @@ function Ns:InitialisePanel(panelName)
 	if not profile or not panelFrame then return end
 	local hud = panelFrame.HUD
 
+	if not panelFrame._levelAboveHUD then
+		panelFrame._levelAboveHUD = true
+		panelFrame:SetFrameLevel(panelFrame:GetFrameLevel() + 1)
+	end
+
 	if not byPlayerClassId then
 		byPlayerClassId = {}
 		for k, v in pairs(Ns.byPlayerClass) do
@@ -950,7 +944,6 @@ function Ns:InitialisePanel(panelName)
 	if profile.LockHUD or profile.HideHUD then
 		panelFrame:Hide()
 	elseif panelFrame.mouseOverHidden then
-		-- already hidden by mouse-over event
 	else
 		panelFrame:Show()
 	end
@@ -1178,7 +1171,7 @@ function Ns:InitialisePanel(panelName)
 				lastAnchor = v.widget
 			else
 				if v.newcolumn then
-					v.widget:SetPoint("LEFT", firstOnRow, "RIGHT", profile.StatSpacingH, 0)
+					v.widget:SetPoint("TOPLEFT", firstOnRow, "TOPRIGHT", profile.StatSpacingH, 0)
 					firstOnRow = v.widget
 					RowCount = 1
 				else
@@ -1211,7 +1204,7 @@ function Ns:InitialisePanel(panelName)
 			if i == #hud.StatList then
 				v.widget:SetPoint("TOPRIGHT", panelFrame, "BOTTOMRIGHT", 0, 0)
 			else
-				v.widget:SetPoint("RIGHT", hud.StatList[i + 1].widget, "LEFT", -profile.StatSpacingH, 0)
+				v.widget:SetPoint("TOPRIGHT", hud.StatList[i + 1].widget, "TOPLEFT", -profile.StatSpacingH, 0)
 			end
 		end
 	end
