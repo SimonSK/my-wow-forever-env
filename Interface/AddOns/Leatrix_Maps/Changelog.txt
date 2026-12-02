@@ -1,4 +1,16 @@
-﻿1.60.38 - 22nd November 2026
+﻿1.60.39 - 1st December 2026
+- The configuration panel has been redesigned.
+- Many options no longer require a reload.  The code for those options will be skipped over when you login if the option is unchecked.
+- Added a search box to the top right of the options panel.  Type to find any option or configuration panel setting and click a result to go to it.
+- Added a new option 'Enhance player icons' which contains the 'Enlarge player arrow' and 'Class colored icons' settings.
+- For 'Unlock map frame' and 'Unlock battlefield map', the reset button in the configuration panels for those options will also reset the size and position of those frames.
+- For 'Show points of interest', you can now adjust the icon size and hide points of interest icons that you have not yet discovered.
+- The 'Show unexplored areas' and 'Show discovery button' options now have a new color picker.
+- The dropdown menus and configuration panel tooltips have been refreshed.
+- Fixed a rare, situational issue with Gemfall which could have caused progress to be lost if you reloaded or logged out while gems were moving.
+- Updated the dungeon maps (some of them drawn by the very talented Santiago Reyes) including map layouts, boss icons and dungeon entrances.
+
+1.60.38 - 22nd November 2026
 - Gemfall no longer gives you free hints.
 - Toggling the 'Show discovery areas' option now requires a UI reload to ensure it does nothing at all if not enabled.  When it is enabled, it will do virtually nothing now until you click the map button to enable it.  The option has a new configuration panel that lets you show areas that you've already explored and change the color of explored and unexplored areas.
 - The 'Show unexplored areas' option now has a new color picker.  The default color hasn't changed and your current color will be carried over.

@@ -1,6 +1,6 @@
 ﻿
 	----------------------------------------------------------------------
-	-- 	Leatrix Maps 1.60.38 (26th November 2026)
+	-- 	Leatrix Maps 1.60.39 (1st December 2026)
 	----------------------------------------------------------------------
 
 	-- 10:Func, 20:Comm, 30:Evnt, 40:Panl
@@ -12,7 +12,7 @@
 	local LeaMapsLC, LeaMapsCB, LeaConfigList, LeaLockList = {}, {}, {}, {}
 
 	-- Version
-	LeaMapsLC["AddonVer"] = "1.60.38"
+	LeaMapsLC["AddonVer"] = "1.60.39"
 
 	-- Get locale table
 	local void, Leatrix_Maps = ...
@@ -42,8 +42,27 @@
 		local r = color.r * 255;
 		local g = color.g * 255;
 		local b = color.b * 255;
-		colorString = colorString..string.format("%2x%2x%2x", r, g, b);
+		colorString = colorString..string.format("%02x%02x%02x", r, g, b); -- (always 2 digits, a color part of 0 would otherwise give a space)
 		return colorString;
+	end
+
+	-- Function to check if the pointer is over the world map itself (IsMouseOver alone is true even when a panel or
+	-- another frame is on top of the map, so the frame the pointer is actually over must be the map or something on it)
+	function LeaMapsLC:IsPointerOnMap()
+		local container = WorldMapFrame.ScrollContainer
+		if not container:IsMouseOver() then return false end
+		local focus
+		if GetMouseFoci then
+			local foci = GetMouseFoci()
+			focus = foci and foci[1]
+		elseif GetMouseFocus then
+			focus = GetMouseFocus()
+		end
+		while focus do
+			if focus == container then return true end
+			focus = focus:GetParent()
+		end
+		return false
 	end
 
 	-- Create a random global name that changes every time the addon loads
@@ -63,7 +82,7 @@
 
 	-- Create a dropdown menu (the standard dropdown button but it opens a pop-up list instead of the game's menu, see
 	-- LeaMapsLC:CreatePopupList for why)
-	function LeaMapsLC:CreateDropdown(frame, label, width, anchor, parent, relative, x, y, reload, items)
+	function LeaMapsLC:CreateDropdown(frame, label, width, anchor, parent, relative, x, y, reload, items, tip)
 
 		local dropdown = CreateFrame("DropdownButton", nil, parent, "WowStyle1DropdownTemplate")
 		LeaMapsCB[frame] = dropdown
@@ -71,6 +90,15 @@
 		dropdown:SetWidth(width)
 
 		local lf = dropdown:CreateFontString(nil, "OVERLAY", "GameFontNormal"); lf:SetPoint("TOPLEFT", dropdown, 0, 20); lf:SetPoint("TOPRIGHT", dropdown, -5, 20); lf:SetJustifyH("LEFT"); lf:SetText(L[label])
+
+		-- Tooltip (if one is given; it stays while the pointer is over the button)
+		if tip then
+			dropdown.tiptitle = L[label]
+			dropdown.tiptext = L[tip]
+			if reload then dropdown.tipnotes = {L["Requires UI reload."]} end
+			dropdown:HookScript("OnEnter", LeaMapsLC.TipSee)
+			dropdown:HookScript("OnLeave", LeaMapsLC.HideTip)
+		end
 
 		-- List entries
 		local entries = {}
@@ -317,18 +345,46 @@
 	-- Main function
 	function LeaMapsLC:MainFunc()
 
-		-- Load Battlefield addon
-		if not C_AddOns.IsAddOnLoaded("Blizzard_BattlefieldMap") then
-			LoadAddOnWithErrorHandling("Blizzard_BattlefieldMap")
-		end
-
 		-- Get player faction
 		local playerFaction = UnitFactionGroup("player")
 
-		-- Remove blackout frame
-		if LeaMapsLC["HideBlackoutFrame"] == "On" then
-			WorldMapFrame.BlackoutFrame:SetAlpha(0)
-			WorldMapFrame.BlackoutFrame:EnableMouse(false)
+		-- Remove blackout frame (the option doesn't need a reload). Turning it off puts back the blackout frame's alpha and
+		-- mouse setting from before the option first changed them.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing here may run at login
+		-- (the blackout frame must not be touched), apart from the checkbox click hook. Anything new goes in
+		-- SetBlackoutFrame, which only runs when the option is on or has been on.
+		do
+			local blackoutAlpha, blackoutMouse -- Blackout frame settings from before the option first changed them
+			local blackoutPending, blackoutWaiting
+
+			-- Function to set the blackout frame (if the map frame can't be changed now, it's done when it can be)
+			local function SetBlackoutFrame()
+				local blackout = WorldMapFrame.BlackoutFrame
+				if not blackout then return end
+				if not LeaMapsLC:CanChangeMap() then
+					blackoutPending = true
+					if not blackoutWaiting then
+						blackoutWaiting = true
+						LeaMapsLC:AddMapLock(function(lock)
+							if not lock and blackoutPending then SetBlackoutFrame() end
+						end)
+					end
+					return
+				end
+				blackoutPending = nil
+				if LeaMapsLC["HideBlackoutFrame"] == "On" then
+					if blackoutAlpha == nil then blackoutAlpha, blackoutMouse = blackout:GetAlpha(), blackout:IsMouseEnabled() end
+					blackout:SetAlpha(0)
+					blackout:EnableMouse(false)
+				elseif blackoutAlpha ~= nil then
+					blackout:SetAlpha(blackoutAlpha)
+					blackout:EnableMouse(blackoutMouse)
+				end
+			end
+
+			-- Set the blackout frame at login if the option is on and when the option is clicked
+			if LeaMapsLC["HideBlackoutFrame"] == "On" then SetBlackoutFrame() end
+			LeaMapsCB["HideBlackoutFrame"]:HookScript("OnClick", LeaMapsLC:OutOfCombat(SetBlackoutFrame, "HideBlackoutFrame"))
 		end
 
 		-- Hide the world map tutorial button
@@ -543,7 +599,7 @@
 
 			-- Function to set quest count
 			local function SetQuestCount()
-				local numEntries, numQuests = C_QuestLog.GetNumQuestLogEntries()
+				local void, numQuests = C_QuestLog.GetNumQuestLogEntries()
 				local maxQuests = Constants.QuestLogConsts.MAXIMUM_NUM_QUESTS_LOG_CAN_ACCEPT
 				if numQuests > maxQuests then
 					questCount:SetFormattedText("%s%d|r/%d", RED_FONT_COLOR_CODE, numQuests, maxQuests)
@@ -782,13 +838,14 @@
 			SetFrameLayout()
 			SetQuestCount()
 
-			-- Set quest count when quest log is updated and set map after combat
+			-- Set quest count when quest log is updated and set map after combat (the count is also set when the map
+			-- is shown, so it's only updated here while the map is open)
 			local mapEvents = CreateFrame("Frame")
 			mapEvents:RegisterEvent("QUEST_LOG_UPDATE")
 			mapEvents:RegisterEvent("PLAYER_REGEN_ENABLED")
 			mapEvents:SetScript("OnEvent", function(self, event)
 				if event == "QUEST_LOG_UPDATE" then
-					SetQuestCount()
+					if WorldMapFrame:IsShown() then SetQuestCount() end
 				elseif event == "PLAYER_REGEN_ENABLED" then
 					if WorldMapFrame:IsShown() then SetFrameLayout() end
 				end
@@ -837,7 +894,7 @@
 				accent = {0.85, 0.90, 1}, hover = {1, 1, 1, 0.18}, icon = {0.90, 0.94, 1}, box = {1, 1, 1, 0.22},
 				list = {0.08, 0.10, 0.14, 0.75, 0.82, 0.92, 0.82}, search = {{0, 0, 0, 0.35}, {0, 0, 0, 0.55}}},
 				-- 14: Handheld (the map is the screen of a chunky games handheld held sideways: a rounded charcoal black plastic
-				-- body, a dark screen surround with a red power light, a D-pad on the left, A and B buttons and speaker holes
+				-- body, a dark screen surround with a red power light, a D-pad on the left, round buttons and speaker holes
 				-- on the right). pads is the body size on the left, right, top and bottom.
 				{handheld = true, pads = {96, 96, 18, 30}, bgBottom = {0.07, 0.07, 0.09}, bgTop = {0.12, 0.115, 0.15}, accent = {0.80, 0.45, 0.70}, hover = {0.90, 0.55, 0.80, 0.20}, icon = {0.88, 0.85, 0.94},
 				list = {0.12, 0.11, 0.15, 0.62, 0.58, 0.72, 0.97}},
@@ -968,7 +1025,7 @@
 			-- applied and when the coordinates bar is shown or resized)
 			local function SetFooterArt()
 				local footerRock = mapTheme.footerRock
-				if not footerRock or not footerRock:IsShown() then return end
+				if not footerRock or not footerRock:IsShown() or not mapTheme.footer then return end -- (no footer while Show coordinates is off)
 				local file, texTop, texBottom, tileWidth = GetTitleArt()
 				local width = mapTheme.footer:GetWidth()
 				if not file or not width or (issecretvalue and issecretvalue(width)) then return end
@@ -1684,6 +1741,7 @@
 			local hhLed, hhLedGlow -- Power light and its glow
 			local hhScreen, hhPowerOn, hhPowerAnim, hhPowerTime, hhResetting = nil, true, nil, 0, false
 			local hhBootSounds = {} -- Boot sounds that have played this time
+			local hhRevealed -- The boot has reached the fade into the map (the discovery button fades in with it)
 			local GemMusic -- Defined below (gem game music, the power switch turns it off and on)
 
 			-- Function to create a button frame over a drawn button (onDown and onUp run when it's pressed and let go, onUp
@@ -1822,7 +1880,11 @@
 						HHPlacePieces(0.6, 0, 1, 24)
 						p.name:SetAlpha(1); p.licence:SetAlpha(1)
 					elseif t < 4.8 then
-						-- Everything fades away to show the map
+						-- Everything fades away to show the map (the discovery button fades in with it, once)
+						if not hhRevealed then
+							hhRevealed = true
+							if LeaMapsLC.OnScreenCover then LeaMapsLC.OnScreenCover(false) end
+						end
 						local f = (t - 4.3) / 0.5
 						self.dark:SetAlpha(1 - f)
 						HHPlacePieces(0.6, 0, 1 - f, 24)
@@ -1844,6 +1906,7 @@
 				if GemMusic then GemMusic() end
 				HHSetLed(hhPowerOn)
 				hhPowerTime = 0
+				hhRevealed = nil
 				wipe(hhBootSounds)
 				hhPowerAnim = hhPowerOn and "on" or "off"
 				hhScreen.dark:SetAlpha(hhPowerOn and 1 or 0)
@@ -1867,17 +1930,16 @@
 				if GemMusic then GemMusic() end
 			end
 
-			-- Gem match (a match 3 game over the map: start deals a new board, swap two gems next to each other to make a
+			-- Gem match (a match 3 game over the map: gemfall deals a new board, swap two gems next to each other to make a
 			-- line of 3 or more of the same gem, matched gems clear, the gems above fall down, new gems drop in from the top
 			-- and chain reactions score more). Drag a gem towards a gem next to it, or click a gem and then a gem next to it,
-			-- to swap them, or move the highlight with
-			-- the D-pad, press A to pick up a gem and press a direction to swap it that way (B puts it down). A swap that
-			-- makes no line swaps back. If no swap can make a line, the game is over. Start hides the game and shows it
-			-- again where it was left (closing the map or changing the theme hides it too), reset starts a new game, and the
-			-- best score is saved with the addon settings. The gems are
-			-- the game's gem icons on colored tiles. The board is a frame of our own over the map which takes the mouse while
-			-- it's showing, so the map underneath isn't clicked by mistake. The animations run in an OnUpdate that is only
-			-- set while gems are moving.
+			-- to swap them, or move the highlight with the D-pad, press A to pick up a gem and press a direction to swap it
+			-- that way (A again puts it down). A swap that makes no line swaps back. If no swap can make a line, the game is
+			-- over. Gemfall hides the game and shows it again where it was left (closing the map or changing the theme hides
+			-- it too), reset starts a new game, and the best score is saved with the addon settings. The gems are the game's
+			-- gem icons on colored tiles. The board is a frame of our own over the map which takes the mouse while it's
+			-- showing, so the map underneath isn't clicked by mistake. The animations run in an OnUpdate that is only set
+			-- while gems are moving.
 			local gems -- Board frame
 
 			-- Function to check if the handheld screen is covered by the gem board or the power screen (the points of
@@ -1907,9 +1969,11 @@
 			local gemMatched = {} -- Squares in matched lines (column * 100 + row)
 			-- Special gems ([column][row]: "flame", "star" or "cube", a hypercube's kind on the board is 0 so it never makes a
 			-- line) and special gem state (runs: the lines found, swapA and swapB: the two squares of the move, forced: a
-			-- hypercube set the squares to clear, preBlasts: its effect, newBoard: a fresh board after the chain ends)
+			-- hypercube set the squares to clear, preBlasts: its effect, newBoard: a fresh board after the chain ends, snapshot:
+			-- the game as it was before the move being played, saved instead while gems are moving)
 			local gemSpecial, gemX = {}, {runs = {}}
 			local gemDirs = {U = {0, -1}, D = {0, 1}, L = {-1, 0}, R = {1, 0}}
+			local gemNext = {{1, 0}, {0, 1}} -- The squares to the right and below (each pair of neighbours is checked once)
 			local GemResolve -- Defined below
 
 			-- Function to check if the gem on a square is in a line of 3 or more
@@ -1943,7 +2007,7 @@
 				end
 				for c = 1, gemSize do
 					for r = 1, gemSize do
-						for void, d in ipairs({{1, 0}, {0, 1}}) do
+						for void, d in ipairs(gemNext) do
 							local c2, r2 = c + d[1], r + d[2]
 							if c2 <= gemSize and r2 <= gemSize then
 								GemSwapData(c, r, c2, r2)
@@ -2447,7 +2511,6 @@
 				gemFxParts[#gemFxParts + 1] = p
 			end
 
-			-- Function to add points floating up from a point on the board (spare ones are reused)
 			-- Function to add text floating up from a point on the board, such as points (spare ones are reused)
 			local function GemText(x, y, text, r, g, b, speed, life)
 				local p = table.remove(gemTextSpare)
@@ -2629,6 +2692,7 @@
 			-- Function to swap two gems next to each other (it swaps back if it makes no line). A hypercube swapped with a
 			-- gem clears every gem of that kind, two hypercubes swapped together clear the whole board.
 			local function GemSwap(c1, r1, c2, r2)
+				gemX.snapshot = LeaMapsLC.GemSaveText() -- (taken while it's still waiting for a move)
 				gemState = "busy"
 				gemX.swapA, gemX.swapB = c2 * 100 + r2, c1 * 100 + r1
 				gemPickC, gemPickR = nil, nil
@@ -2707,9 +2771,15 @@
 				GemSwap(c, r, c2, r2)
 			end
 
+			-- Function to check if the D-pad and A button can play the game (the game is on the screen, the power is on and
+			-- the help and the reset box aren't over the board)
+			gemX.CanPlay = function()
+				return gems and gems:IsVisible() and hhPowerOn and not hhPowerAnim and not gems.help:IsShown() and not gems.confirm:IsShown()
+			end
+
 			-- Function for the D-pad (moves the highlight, or swaps the gem picked up that way)
 			local function GemDpad(key)
-				if gemState ~= "play" then return end
+				if gemState ~= "play" or not gemX.CanPlay() then return end
 				gems.dpadActive = true
 				local d = gemDirs[key]
 				if gemPickC then
@@ -2728,7 +2798,7 @@
 			-- Function for the A button (shows a hint, or while playing with the D-pad picks up, puts down or swaps the
 			-- highlighted gem)
 			local function GemButtonA()
-				if not gems or not gems:IsVisible() then return end
+				if not gemX.CanPlay() then return end
 				if gems.dpadActive or gemPickC then
 					GemClick(gemCursorC, gemCursorR)
 				elseif gemState == "play" and (gems.hints or 0) > 0 then
@@ -2837,6 +2907,7 @@
 					return
 				end
 				GemFill()
+				gemX.snapshot = nil -- (a new game that's still dropping in isn't saved)
 				gems.grid:SetAlpha(1)
 				gemScore, gemCombo, gemCursorC, gemCursorR, gemPickC, gemPickR = 0, 0, 1, 1, nil, nil
 				gems.dpadActive = false
@@ -2853,9 +2924,9 @@
 				end)
 			end
 
-			-- Function for the start button (hides the game, or shows it again where it was left, or starts a new game if
-			-- there isn't one or the game is over, not while the power is off or turning on or off). A hidden game is paused, gems that were
-			-- moving carry on when it's shown again.
+			-- Function for the gemfall button (hides the game, or shows it again where it was left, or starts a new game if
+			-- there isn't one or the game is over, not while the power is off or turning on or off). A hidden game is paused,
+			-- gems that were moving carry on when it's shown again.
 			local function GemStart()
 				PlayPowerSound(567481) -- iuiinterfacebuttona
 				if not hhPowerOn or hhPowerAnim then return end
@@ -3242,9 +3313,15 @@
 					end
 				end
 				-- Special gem looks (made to stand out: the tile gets a bright colored frame and its whole square glows and
-				-- gently pulses, two big bursts of light spin round it in opposite directions). Flame gems are fiery orange and yellow, star gems gold and white with a spinning star on top, and
-				-- hypercubes have red, green and blue bursts that make a rainbow. All animation groups, made the first time a
-				-- tile shows a special gem and only playing while it does.
+				-- gently pulses, two big bursts of light spin round it in opposite directions). Flame gems are fiery orange and
+				-- yellow, star gems gold and white with a spinning star on top, and hypercubes have red, green and blue bursts
+				-- that make a rainbow. All animation groups, made the first time a tile shows a special gem and only playing while
+				-- it does.
+				local specialColors = { -- (made once, flame and star gems use their gem's color instead, see below)
+					flame = {frame = {1, 0.45, 0.05}, aura = {1, 0.40, 0.05}, bursts = {{1, 0.35, 0}, {1, 0.80, 0.10}}},
+					star = {frame = {1, 0.90, 0.40}, aura = {1, 0.90, 0.50}, bursts = {{1, 0.85, 0.30}, {1, 1, 0.85}}},
+					cube = {frame = {0.85, 0.75, 1}, aura = {0.70, 0.55, 1}, bursts = {{1, 0.15, 0.15}, {0.15, 1, 0.25}, {0.25, 0.40, 1}}},
+				}
 				gems.SpecialLook = function(tile, special)
 					if not special and not tile.looks then return end
 					if not tile.looks then
@@ -3312,22 +3389,15 @@
 						Pulse(looks.star, 0.5, 0.35)
 					end
 					local looks = tile.looks
-					local colors = {
-						flame = {frame = {1, 0.45, 0.05}, aura = {1, 0.40, 0.05}, bursts = {{1, 0.35, 0}, {1, 0.80, 0.10}}},
-						star = {frame = {1, 0.90, 0.40}, aura = {1, 0.90, 0.50}, bursts = {{1, 0.85, 0.30}, {1, 1, 0.85}}},
-						cube = {frame = {0.85, 0.75, 1}, aura = {0.70, 0.55, 1}, bursts = {{1, 0.15, 0.15}, {0.15, 1, 0.25}, {0.25, 0.40, 1}}},
-					}
-					local set = colors[special]
-					-- The frame is the gem's color for flame and star gems (so you can see which color they match)
+					local set = specialColors[special]
+					-- The frame, glow and bursts are the gem's color for flame and star gems (so you can see which color they
+					-- match, the bursts a bright and a pale shade of it)
 					local g = gemIcons[gemBoard[tile.c][tile.r]]
-					if set and g and special ~= "cube" then set = {frame = {g[2], g[3], g[4]}, aura = set.aura, bursts = set.bursts} end
+					if set and g and special ~= "cube" then
+						set = {frame = {g[2], g[3], g[4]}, aura = {g[2], g[3], g[4]}, bursts = {{g[2], g[3], g[4]}, {0.5 + g[2] * 0.5, 0.5 + g[3] * 0.5, 0.5 + g[4] * 0.5}}}
+					end
 					looks.badge:Hide()
 					looks.badgeEdge:Hide()
-					if set and g and special ~= "cube" then
-						-- Bursts in the gem's color too (a bright and a pale shade)
-						set.bursts = {{g[2], g[3], g[4]}, {0.5 + g[2] * 0.5, 0.5 + g[3] * 0.5, 0.5 + g[4] * 0.5}}
-						set.aura = {g[2], g[3], g[4]}
-					end
 					looks.frame:SetShown(set ~= nil)
 					looks.aura:SetShown(set ~= nil)
 					looks.star:SetShown(special == "star")
@@ -3467,7 +3537,7 @@
 					local moves = {}
 					for c = 1, gemSize do
 						for r = 1, gemSize do
-							for void, d in ipairs({{1, 0}, {0, 1}}) do
+							for void, d in ipairs(gemNext) do
 								local c2, r2 = c + d[1], r + d[2]
 								if c2 <= gemSize and r2 <= gemSize then
 									if gemSpecial[c][r] == "cube" or gemSpecial[c2][r2] == "cube" then
@@ -3949,9 +4019,6 @@
 					block:ClearAllPoints()
 					block:SetPoint("LEFT", helpArea, "LEFT")
 					block:SetPoint("RIGHT", helpArea, "RIGHT")
-					pageNumber:SetFormattedText("%d / %d", helpPage, #helpPages)
-					gems.help.prev:SetEnabled(helpPage > 1)
-					gems.help.next:SetEnabled(helpPage < #helpPages)
 				end
 				-- Arrow buttons (previous and next page)
 				for void, side in ipairs({{"prev", "Prev", -60, -1}, {"next", "Next", 60, 1}}) do
@@ -4040,7 +4107,6 @@
 					PlayPowerSound(567407) -- uchatscrollbutton
 					gems.help:SetShown(not gems.help:IsShown())
 				end)
-				-- Hide the game when the map is closed, fit the board again when the map changes size
 				-- The game fades in when it's shown and fades out when the gemfall button hides it (animation groups, so
 				-- there's no OnUpdate)
 				gems.fadeIn = gems:CreateAnimationGroup()
@@ -4060,6 +4126,7 @@
 					gems:Hide()
 					gems:SetAlpha(1)
 				end)
+				-- Hide the game when the map is closed, fit the board again when the map changes size
 				gems:SetScript("OnHide", function(self)
 					self:Hide() -- Stays hidden when the map is opened again
 					self.help:Hide()
@@ -4079,7 +4146,7 @@
 				-- Carry on with a game that was saved when the UI was last reloaded or you logged out (it's checked first: 64
 				-- gems with no lines and at least one move, a game that doesn't check out is dropped). It stays hidden until
 				-- the gemfall button is pressed.
-				local board, score, best, shown, level, levelGems, hints, specials = string.match(LeaMapsLC["GemGame"] or "", "^(%d+):(%d+):(%d+):(%d):?(%d*):?(%d*):?(%d*):?(%d*)$")
+				local board, score, best, void, level, levelGems, hints, specials = string.match(LeaMapsLC["GemGame"] or "", "^(%d+):(%d+):(%d+):(%d):?(%d*):?(%d*):?(%d*):?(%d*)$")
 				if specials and #specials ~= gemSize * gemSize then specials = nil end
 				LeaMapsLC["GemGame"] = ""
 				if board and #board == gemSize * gemSize then
@@ -4113,9 +4180,11 @@
 			end
 
 			-- Function to get the game to save when the UI is reloaded or you log out (empty if there's no game to carry on:
-			-- none started or no more moves, a game that was never loaded this session is kept)
+			-- none started or no more moves, a game that was never loaded this session is kept). While gems are moving
+			-- (including a game hidden or switched off in the middle of a move), the game as it was before that move is saved.
 			LeaMapsLC.GemSaveText = function()
 				if not gems then return LeaMapsLC["GemGame"] or "" end
+				if gemState == "busy" then return gemX.snapshot or "" end
 				if gemState ~= "play" then return "" end
 				local digits = {}
 				for c = 1, gemSize do
@@ -4183,6 +4252,10 @@
 				p.licence = BootText(9, 0.55, 0.55, 0.60, -52, L["Licensed for use in Azeroth"])
 				hhScreen.boot = p
 				hhScreen:SetScript("OnHide", HHResetPower)
+				-- Tell the discovery button when the screen is covered (it's above the screen cover, so it fades out with the
+				-- screen while the power is off and comes back when the screen shows the map again)
+				hhScreen:HookScript("OnShow", function() if LeaMapsLC.OnScreenCover then LeaMapsLC.OnScreenCover(true) end end)
+				hhScreen:HookScript("OnHide", function() if LeaMapsLC.OnScreenCover then LeaMapsLC.OnScreenCover(false) end end)
 				-- Gem board
 				CreateGems()
 			end
@@ -4235,9 +4308,9 @@
 						GemDpad(key)
 					end, function() shade:Hide() end, function() glow:Show() end, function() glow:Hide() end)
 				end
-				-- A button under the gemfall button with a label underneath (with a darker copy below for depth, it lights up a little when the pointer is
-				-- over it, presses down and darkens while it's held, with a click, iuiinterfacebuttona, and shows a hint in the
-				-- gem game)
+				-- A button under the gemfall button with a label underneath (with a darker copy below for depth, it lights up a
+				-- little when the pointer is over it, presses down and darkens while it's held, with a click, iuiinterfacebuttona,
+				-- and shows a hint in the gem game)
 				local faceTop, faceBottom = CreateColor(0.74, 0.40, 0.64, 1), CreateColor(0.48, 0.17, 0.40, 1)
 				local heldTop, heldBottom = CreateColor(0.58, 0.28, 0.50, 1), CreateColor(0.38, 0.12, 0.31, 1)
 				for void, button in ipairs({{"A", "RIGHT", 54, -30, 567481, GemButtonA, L["HINT"]}}) do
@@ -4273,7 +4346,8 @@
 				end
 				-- Big round buttons in the bottom corners of the body (each one has a darker copy below for depth and a small
 				-- label, lights up a little when the pointer is over it, and presses down and darkens while it's held): power in
-				-- the bottom left corner (dark red), gemfall (starts the gem game) on the right side (green) and reset in the bottom right corner (blue)
+				-- the bottom left corner (dark red), gemfall (starts the gem game) on the right side (green) and reset in the
+				-- bottom right corner (blue)
 				local function HHBigButton(point, x, y, label, top, bottom, heldTop, heldBottom, action)
 					HHDisc("ARTWORK", 0, 30, 0.02, 0.02, 0.03, 1, point, x, y - 3)
 					local face = HHDisc("ARTWORK", 1, 30, 1, 1, 1, 1, point, x, y)
@@ -4467,8 +4541,708 @@
 			LeaMapsLC:MakeCB(simplePanel, "ShowZoneMenu", "Show zone menus", 16, -92, false, "If checked, continent and zone menus will be shown in the map title bar.|n|nThe menus cannot be used in combat.")
 
 			-- Map theme dropdown (applies straight away)
-			LeaMapsLC:CreateDropdown("MapTheme", "Map Theme", 146, "TOPLEFT", simplePanel, "TOPLEFT", 16, -152, false, {{L["Classic"], 1}, {L["Warm"], 2}, {L["Charcoal"], 3}, {L["Class Color"], 4}, {L["Alliance"], 6}, {L["Horde"], 7}, {L["Green"], 10}, {L["Teal"], 9}, {L["Purple"], 8}, {L["Pink"], 5}, {L["Rainbow"], 11}, {L["Glass"], 13}, {L["Games"], 14}, {L["Retro TV"], 15}, {L["Blizzard"], 12}})
-			LeaMapsCB["MapTheme"].onChange = ApplyMapTheme
+			LeaMapsLC:CreateDropdown("MapTheme", "Map Theme", 146, "TOPLEFT", simplePanel, "TOPLEFT", 16, -152, false, {{L["Classic"], 1}, {L["Warm"], 2}, {L["Charcoal"], 3}, {L["Class Color"], 4}, {L["Alliance"], 6}, {L["Horde"], 7}, {L["Green"], 10}, {L["Teal"], 9}, {L["Purple"], 8}, {L["Pink"], 5}, {L["Rainbow"], 11}, {L["Glass"], 13}, {L["Gamer"], 14}, {L["Retro TV"], 15}, {L["Blizzard"], 12}}, "Choose the colors of the map frame.")
+
+			-- Map theme preview (a small map frame in the theme's colors with Stormwind or Orgrimmar in it).  The Blizzard theme
+			-- uses the game's own frame art and the Glass, Handheld and Retro TV themes are simpler versions of the real ones
+			-- (the Handheld switches to Gemfall now and then and the Retro TV loses its vertical hold now and then).
+			-- It's built the first time the panel is shown and updated when the theme is changed or the panel is shown.
+			-- (in its own function as the main function is near the limit for local variables, it sets simplePanel.UpdatePreview)
+			do (function()
+				local UpdatePreview
+				local white = "Interface\\Buttons\\WHITE8X8"
+				local circleFile = "Interface\\CHARACTERFRAME\\TempPortraitAlphaMask"
+				local boxW, boxH = 198, 150 -- Space for the preview
+				local titleH, footerH = 12, 10 -- Title bar and coordinates bar height
+				local padScale = 0.2 -- Casing size compared with the real map frame (Handheld and Retro TV)
+				local built, holder, frame, screen, title, titleTex, mapArea, footer, footerTex, footerRock
+				local buttons, casing, casingShade, glassParts, blizzParts, tvParts, hhParts, scanlines = {}, nil, nil, {}, {}, {}, {}, {}
+				local tiles, shownMapID, shownW, shownH, mapArt, effects, screenTop = {}, nil, nil, nil
+				local currentTheme -- Theme shown in the preview
+				local gemScreen, gemTiles, holdFrame, holdParts = nil, {}, nil, nil -- Gemfall screen (Handheld) and vertical hold effect (Retro TV)
+				local nextEvent, eventTime, eventKind = 2, 0, nil -- Seconds until the next effect, time into the effect playing and which one
+				local StopEffects, Tick -- (set below, used when the preview is built)
+
+				-- Function to create a plain texture
+				local function Tex(parent, layer, sub)
+					local t = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
+					t:SetTexture(white)
+					return t
+				end
+
+				-- Function to create a round texture
+				local function Circle(parent, layer, sub, size)
+					local t = parent:CreateTexture(nil, layer or "ARTWORK", nil, sub or 0)
+					t:SetTexture(circleFile)
+					t:SetSize(size, size)
+					return t
+				end
+
+				-- Function to get a theme's colors (the same recipe as ApplyMapTheme)
+				local function ThemeColors(theme)
+					local r, g, b
+					if theme.classColor then
+						local color = RAID_CLASS_COLORS[select(2, UnitClass("player"))] or NORMAL_FONT_COLOR
+						r, g, b = color.r, color.g, color.b
+					elseif theme.color then
+						r, g, b = theme.color[1], theme.color[2], theme.color[3]
+					end
+					if r then
+						return {r * 0.85, g * 0.85, b * 0.85}, CreateColor(r * 0.10, g * 0.10, b * 0.10, 1), CreateColor(r * 0.20, g * 0.20, b * 0.20, 1)
+					end
+					return {theme.accent[1], theme.accent[2], theme.accent[3]}, CreateColor(theme.bgBottom[1], theme.bgBottom[2], theme.bgBottom[3], theme.bgBottom[4] or 1), CreateColor(theme.bgTop[1], theme.bgTop[2], theme.bgTop[3], theme.bgTop[4] or 1)
+				end
+
+				-- Map shown in the preview (Stormwind or Orgrimmar depending on faction, like the Enhance battlefield map preview)
+				local previewMapID = UnitFactionGroup("player") == "Horde" and 1454 or 1453
+
+				-- Function to draw the map (cover fit, only redrawn when the map size changes)
+				local function DrawMap(w, h)
+					local mapID = previewMapID
+					if not mapID or (mapID == shownMapID and w == shownW and h == shownH) then return end
+					local layers = C_Map.GetMapArtLayers(mapID)
+					local layerInfo = layers and layers[1]
+					local textures = layerInfo and C_Map.GetMapArtLayerTextures(mapID, 1)
+					if not textures then return end
+					shownMapID, shownW, shownH = mapID, w, h
+					for i, t in ipairs(tiles) do t:Hide() end
+					local layerW, layerH = layerInfo.layerWidth, layerInfo.layerHeight
+					local tileW, tileH = layerInfo.tileWidth, layerInfo.tileHeight
+					local scale = math.max(w / layerW, h / layerH)
+					local left, top = (w - layerW * scale) / 2, -(h - layerH * scale) / 2
+					local cols = ceil(layerW / tileW)
+					for i, fileID in ipairs(textures) do
+						local t = tiles[i]
+						if not t then
+							t = mapArt:CreateTexture(nil, "BACKGROUND", nil, 1)
+							tiles[i] = t
+						end
+						local col, row = (i - 1) % cols, floor((i - 1) / cols)
+						t:SetTexture(fileID, nil, nil, "TRILINEAR")
+						t:SetSize(tileW * scale, tileH * scale)
+						t:ClearAllPoints()
+						t:SetPoint("TOPLEFT", mapArt, "TOPLEFT", left + col * tileW * scale, top - row * tileH * scale)
+						t:Show()
+					end
+				end
+
+				-- Function to create the preview
+				local function Build()
+					holder = CreateFrame("Frame", nil, simplePanel)
+					holder:SetPoint("TOPLEFT", 356, -92)
+					holder:SetSize(boxW, boxH)
+					frame = CreateFrame("Frame", nil, holder)
+					frame:SetAlpha(0.85) -- (a little faded so it reads as a picture in the panel, not a frame of its own)
+
+					-- Recessed well behind the preview (a dark fill with a dark top and left edge and a faint light bottom and
+					-- right edge, like a slot cut into the panel)
+					local well = holder:CreateTexture(nil, "BACKGROUND", nil, -8)
+					well:SetPoint("TOPLEFT", -5, 5)
+					well:SetPoint("BOTTOMRIGHT", 5, -5)
+					well:SetColorTexture(0, 0, 0, 0.35)
+					for i, v in ipairs({{"TOPLEFT", "TOPRIGHT", true, 0, 0, 0, 0.6}, {"TOPLEFT", "BOTTOMLEFT", false, 0, 0, 0, 0.6}, {"BOTTOMLEFT", "BOTTOMRIGHT", true, 1, 1, 1, 0.08}, {"TOPRIGHT", "BOTTOMRIGHT", false, 1, 1, 1, 0.08}}) do
+						local edge = holder:CreateTexture(nil, "BACKGROUND", nil, -7)
+						edge:SetPoint(v[1], well, v[1])
+						edge:SetPoint(v[2], well, v[2])
+						if v[3] then edge:SetHeight(1) else edge:SetWidth(1) end
+						edge:SetColorTexture(v[4], v[5], v[6], v[7])
+					end
+
+					-- Shading over the preview (a light dark tint and a soft inner shadow round the edges, on a frame above it)
+					local shade = CreateFrame("Frame", nil, holder)
+					shade:SetAllPoints(frame)
+					shade:SetFrameLevel(frame:GetFrameLevel() + 30)
+					local tint = shade:CreateTexture(nil, "OVERLAY")
+					tint:SetAllPoints()
+					tint:SetColorTexture(0, 0, 0, 0.12)
+					local dark, clear = CreateColor(0, 0, 0, 0.45), CreateColor(0, 0, 0, 0)
+					for i, v in ipairs({{"TOP", "VERTICAL", clear, dark}, {"BOTTOM", "VERTICAL", dark, clear}, {"LEFT", "HORIZONTAL", dark, clear}, {"RIGHT", "HORIZONTAL", clear, dark}}) do
+						local t = shade:CreateTexture(nil, "OVERLAY")
+						t:SetTexture(white)
+						t:SetPoint(v[1])
+						if v[1] == "TOP" or v[1] == "BOTTOM" then
+							t:SetPoint("LEFT"); t:SetPoint("RIGHT"); t:SetHeight(6)
+						else
+							t:SetPoint("TOP"); t:SetPoint("BOTTOM"); t:SetWidth(6)
+						end
+						t:SetGradient(v[2], v[3], v[4])
+					end
+
+					-- Casing (Handheld and Retro TV)
+					casing = Tex(frame, "BACKGROUND", -8)
+					casing:SetAllPoints()
+					casingShade = Tex(frame, "BACKGROUND", -7)
+					casingShade:SetAllPoints()
+
+					-- Screen (title bar, map and coordinates bar) with a black edge
+					screen = CreateFrame("Frame", nil, frame)
+					local edge = Tex(screen, "BACKGROUND", -8)
+					edge:SetPoint("TOPLEFT", -1, 1)
+					edge:SetPoint("BOTTOMRIGHT", 1, -1)
+					edge:SetColorTexture(0, 0, 0, 1)
+					screen.edge = edge
+
+					-- Title bar with the zone name and the close and maximise (or minimise) buttons
+					title = CreateFrame("Frame", nil, screen)
+					title:SetPoint("TOPLEFT")
+					title:SetPoint("TOPRIGHT")
+					title:SetHeight(titleH)
+					titleTex = Tex(title, "BACKGROUND", 0)
+					titleTex:SetAllPoints()
+					local name = title:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+					name:SetPoint("LEFT", 4, 0)
+					name:SetFont(name:GetFont(), 8, "")
+					title.name = name
+					-- Game's own close button for the Blizzard theme (mouse turned off so it's only a picture)
+					local blizzClose = CreateFrame("Button", nil, title, "UIPanelCloseButton")
+					blizzClose:EnableMouse(false)
+					blizzClose:SetSize(13, 13)
+					blizzClose:SetPoint("RIGHT", 3, 1)
+					blizzClose:SetFrameLevel(title:GetFrameLevel() + 2)
+					title.blizzClose = blizzClose
+					-- Game's own maximise and minimise button for the Blizzard theme (the same template as the map's own, mouse off,
+					-- pcall in case the template isn't in this client, the preview then has no maximise button)
+					local ok, blizzMax = pcall(CreateFrame, "Frame", nil, title, "MaximizeMinimizeButtonFrameTemplate")
+					if ok and blizzMax then
+						blizzMax:SetSize(13, 13)
+						blizzMax:SetPoint("RIGHT", blizzClose, "LEFT", -1.5, 0)
+						blizzMax:SetFrameLevel(title:GetFrameLevel() + 2)
+						for i, child in ipairs({blizzMax:GetChildren()}) do
+							child:EnableMouse(false)
+							child:SetFrameLevel(title:GetFrameLevel() + 3)
+						end
+						title.blizzMax = blizzMax
+					end
+					for i, coords in ipairs({{0, 0.125}, {0.125, 0.25}}) do
+						local icon = title:CreateTexture(nil, "ARTWORK")
+						icon:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps.blp")
+						icon:SetTexCoord(coords[1], coords[2], 0.25, 0.375)
+						icon:SetSize(9, 9)
+						icon:SetPoint("RIGHT", -2 - (i - 1) * 10, 0)
+						buttons[i] = icon
+					end
+
+					-- Map
+					mapArea = CreateFrame("Frame", nil, screen)
+					mapArea:SetPoint("TOPLEFT", title, "BOTTOMLEFT")
+					mapArea:SetPoint("BOTTOMRIGHT", 0, footerH)
+					mapArea:SetClipsChildren(true)
+					local mapBg = Tex(mapArea, "BACKGROUND", 0)
+					mapBg:SetAllPoints()
+					mapBg:SetColorTexture(0, 0, 0, 1)
+					mapArt = CreateFrame("Frame", nil, mapArea) -- Map tiles (clipped by the map area)
+					mapArt:SetAllPoints()
+					effects = CreateFrame("Frame", nil, mapArea) -- Retro TV scanlines and vignette (above the map)
+					effects:SetAllPoints()
+					effects:SetFrameLevel(mapArt:GetFrameLevel() + 2)
+
+					-- Handheld: Gemfall screen (shown now and then, like the real game: deep indigo background with the gems on
+					-- colored tiles, they drop in when it appears)
+					gemScreen = CreateFrame("Frame", nil, mapArea)
+					gemScreen:SetAllPoints()
+					gemScreen:SetFrameLevel(mapArt:GetFrameLevel() + 1)
+					gemScreen:Hide()
+					local gemBack = Tex(gemScreen, "BACKGROUND", 0)
+					gemBack:SetAllPoints()
+					gemBack:SetGradient("VERTICAL", CreateColor(0.02, 0.02, 0.05, 1), CreateColor(0.09, 0.06, 0.17, 1))
+					local gemGlow = Circle(gemScreen, "BACKGROUND", 1, 10)
+					gemGlow:SetPoint("CENTER")
+					gemGlow:SetVertexColor(0.45, 0.25, 0.85, 0.18)
+					gemScreen.glow = gemGlow
+					gemScreen.board = CreateFrame("Frame", nil, gemScreen)
+					gemScreen.board:SetClipsChildren(true)
+					for c = 1, 8 do
+						gemTiles[c] = {}
+						for r = 1, 8 do
+							local tile = {}
+							tile.bg = Tex(gemScreen.board, "ARTWORK", 0)
+							tile.icon = gemScreen.board:CreateTexture(nil, "ARTWORK", nil, 1)
+							tile.icon:SetPoint("CENTER", tile.bg)
+							tile.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+							gemTiles[c][r] = tile
+						end
+					end
+
+					-- Retro TV: vertical hold (the picture loses its hold for a moment like the real theme's second knob: a dark
+					-- bar rolls down the screen three times, slowing down, with tearing lines and a flicker)
+					holdFrame = CreateFrame("Frame", nil, screen)
+					holdFrame:SetAllPoints()
+					holdFrame:SetClipsChildren(true)
+					holdFrame:SetFrameLevel(screen:GetFrameLevel() + 8)
+					holdFrame:Hide()
+					holdParts = {}
+					local dark, clear = CreateColor(0, 0, 0, 0.85), CreateColor(0, 0, 0, 0)
+					holdParts.barTop = Tex(holdFrame, "ARTWORK", 0)
+					holdParts.barTop:SetGradient("VERTICAL", dark, clear)
+					holdParts.barBottom = Tex(holdFrame, "ARTWORK", 0)
+					holdParts.barBottom:SetPoint("TOPLEFT", holdParts.barTop, "BOTTOMLEFT")
+					holdParts.barBottom:SetPoint("TOPRIGHT", holdParts.barTop, "BOTTOMRIGHT")
+					holdParts.barBottom:SetGradient("VERTICAL", clear, dark)
+					holdParts.flicker = Tex(holdFrame, "BORDER", 0)
+					holdParts.flicker:SetAllPoints()
+					holdParts.flicker:SetAlpha(0)
+					holdParts.tears = {}
+					for i = 1, 6 do
+						holdParts.tears[i] = Tex(holdFrame, "OVERLAY", 0)
+						holdParts.tears[i]:Hide()
+					end
+
+					-- Coordinates bar
+					footer = CreateFrame("Frame", nil, screen)
+					footer:SetPoint("BOTTOMLEFT")
+					footer:SetPoint("BOTTOMRIGHT")
+					footer:SetHeight(footerH)
+					footerTex = Tex(footer, "BACKGROUND", 0)
+					footerTex:SetAllPoints()
+					footerRock = footer:CreateTexture(nil, "BACKGROUND", nil, 3)
+					footerRock:SetAllPoints()
+					footerRock:SetTexture("Interface\\FrameGeneral\\UI-Background-Rock", "REPEAT", "REPEAT")
+					footerRock:SetHorizTile(true)
+					footerRock:SetVertTile(true)
+					local coords = footer:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+					coords:SetPoint("CENTER")
+					coords:SetFont(coords:GetFont(), 7, "")
+					coords:SetText("42.6, 65.3")
+
+					-- Glass: bright rim (on a frame above the title bar, map and coordinates bar) and a light reflection on the
+					-- top of the title bar
+					screenTop = CreateFrame("Frame", nil, screen)
+					screenTop:SetAllPoints()
+					screenTop:SetFrameLevel(screen:GetFrameLevel() + 10)
+					local function Rim(p1, p2, horizontal)
+						local t = Tex(screenTop, "OVERLAY", 6)
+						t:SetPoint(p1, screenTop, p1)
+						t:SetPoint(p2, screenTop, p2)
+						if horizontal then t:SetHeight(1) else t:SetWidth(1) end
+						t:SetColorTexture(1, 1, 1, 0.55)
+						glassParts[#glassParts + 1] = t
+					end
+					Rim("TOPLEFT", "TOPRIGHT", true); Rim("BOTTOMLEFT", "BOTTOMRIGHT", true); Rim("TOPLEFT", "BOTTOMLEFT"); Rim("TOPRIGHT", "BOTTOMRIGHT")
+					local shine = Tex(title, "ARTWORK", -1)
+					shine:SetPoint("TOPLEFT")
+					shine:SetPoint("TOPRIGHT")
+					shine:SetHeight(titleH / 2)
+					shine:SetGradient("VERTICAL", CreateColor(1, 1, 1, 0), CreateColor(1, 1, 1, 0.12))
+					glassParts[#glassParts + 1] = shine
+					-- Glass: a see-through hole in the panel background behind the preview, so whatever is behind the panel (the
+					-- game world or the map) shows through the see-through title bar and coordinates bar like the real theme.
+					-- The mask is the game's own fully see-through texture (spacer) the size of the preview and everything outside
+					-- it counts as solid.
+					local hole = simplePanel:CreateMaskTexture()
+					hole:SetTexture("Interface\\Common\\spacer", "CLAMPTOWHITE", "CLAMPTOWHITE")
+					hole:SetAllPoints(frame)
+					glassParts.hole = hole
+
+					-- Blizzard: the game's frame border art (the same layout as the real Blizzard theme, drawn at half size on
+					-- a frame below the screen so the title bar, map and coordinates bar draw over its inner part)
+					local bzFrame = CreateFrame("Frame", nil, frame)
+					bzFrame:SetScale(0.5)
+					bzFrame:SetFrameLevel(frame:GetFrameLevel() + 1)
+					screen:SetFrameLevel(frame:GetFrameLevel() + 3)
+					local shadowCrop = 4
+					local bzPos = CreateFrame("Frame", nil, bzFrame)
+					bzPos:SetPoint("TOPLEFT", screen, "TOPLEFT", -10, 0)
+					bzPos:SetPoint("BOTTOMRIGHT", screen, "BOTTOMRIGHT", 5, -5 + shadowCrop)
+					local pieces = {}
+					function bzPos:GetNineSlicePiece(pieceName)
+						if not pieces[pieceName] then pieces[pieceName] = bzFrame:CreateTexture(nil, "BORDER") end
+						return pieces[pieceName]
+					end
+					if NineSliceUtil and NineSliceUtil.ApplyLayoutByName and NineSliceUtil.GetLayout and NineSliceUtil.GetLayout(blizzLayout) then
+						NineSliceUtil.ApplyLayoutByName(bzPos, blizzLayout)
+						if pieces.Center then pieces.Center:Hide() pieces.Center = nil end
+						for void, name in ipairs({"BottomEdge", "BottomLeftCorner", "BottomRightCorner"}) do
+							local piece = pieces[name]
+							local h = piece and piece:GetHeight()
+							if h and h > shadowCrop then
+								local f = (h - shadowCrop) / h
+								local ulx, uly, llx, lly, urx, ury, lrx, lry = piece:GetTexCoord()
+								piece:SetTexCoord(ulx, uly, ulx + (llx - ulx) * f, uly + (lly - uly) * f, urx, ury, urx + (lrx - urx) * f, ury + (lry - ury) * f)
+								piece:SetHeight(h - shadowCrop)
+							end
+						end
+					end
+					-- Title bar background (the game's frame background behind the top edge art, like the real theme)
+					local bzTitleBg = bzFrame:CreateTexture(nil, "BACKGROUND", nil, 2)
+					bzTitleBg:SetAllPoints(title)
+					bzTitleBg:SetTexture("Interface\\FrameGeneral\\UI-Background-Rock", "REPEAT", "REPEAT")
+					bzTitleBg:SetHorizTile(true)
+					bzTitleBg:SetVertTile(true)
+					pieces.TitleBg = bzTitleBg
+					for name, piece in pairs(pieces) do blizzParts[#blizzParts + 1] = piece end
+					blizzParts.topEdge = pieces.TopEdge
+
+					-- Retro TV: scanlines and a dark vignette on the screen, two knobs, a grille and a power light on the side panel
+					for i = 1, 60 do
+						local t = Tex(effects, "ARTWORK", 2)
+						t:SetHeight(1)
+						t:SetColorTexture(0, 0, 0, 0.28)
+						scanlines[i] = t
+						tvParts[#tvParts + 1] = t
+					end
+					for i, v in ipairs({{"TOP", "VERTICAL", 0, 0.55}, {"BOTTOM", "VERTICAL", 0.55, 0}, {"LEFT", "HORIZONTAL", 0.55, 0}, {"RIGHT", "HORIZONTAL", 0, 0.55}}) do
+						local t = Tex(effects, "ARTWORK", 3)
+						t:SetPoint(v[1])
+						if v[1] == "TOP" or v[1] == "BOTTOM" then
+							t:SetPoint("LEFT"); t:SetPoint("RIGHT"); t:SetHeight(14)
+						else
+							t:SetPoint("TOP"); t:SetPoint("BOTTOM"); t:SetWidth(18)
+						end
+						t:SetGradient(v[2], CreateColor(0, 0, 0, v[3]), CreateColor(0, 0, 0, v[4]))
+						tvParts[#tvParts + 1] = t
+					end
+					tvParts.knobs = {}
+					for i = 1, 2 do
+						local ring = Circle(frame, "ARTWORK", 1, 9)
+						ring:SetVertexColor(0.55, 0.42, 0.25)
+						local knob = Circle(frame, "ARTWORK", 2, 7)
+						knob:SetPoint("CENTER", ring)
+						knob:SetVertexColor(0.12, 0.08, 0.05)
+						tvParts.knobs[i] = ring
+						tvParts[#tvParts + 1] = ring
+						tvParts[#tvParts + 1] = knob
+					end
+					tvParts.grille = {}
+					for i = 1, 5 do
+						local t = Tex(frame, "ARTWORK", 1)
+						t:SetSize(8, 1)
+						t:SetColorTexture(0.10, 0.06, 0.03, 1)
+						tvParts.grille[i] = t
+						tvParts[#tvParts + 1] = t
+					end
+					local tvLight = Circle(frame, "ARTWORK", 3, 3)
+					tvLight:SetVertexColor(1, 0.25, 0.15)
+					tvParts.light = tvLight
+					tvParts[#tvParts + 1] = tvLight
+
+					-- Handheld: D-pad and a power light on the left, two round buttons and speaker holes on the right
+					local padH = Tex(frame, "ARTWORK", 1); padH:SetSize(13, 4)
+					local padV = Tex(frame, "ARTWORK", 1); padV:SetSize(4, 13)
+					padV:SetPoint("CENTER", padH)
+					for i, t in ipairs({padH, padV}) do t:SetColorTexture(0.03, 0.03, 0.04, 1); hhParts[#hhParts + 1] = t end
+					hhParts.pad = padH
+					hhParts.ab = {}
+					for i = 1, 2 do
+						local t = Circle(frame, "ARTWORK", 1, 7)
+						hhParts.ab[i] = t
+						hhParts[#hhParts + 1] = t
+					end
+					hhParts.holes = {}
+					for i = 1, 6 do
+						local t = Circle(frame, "ARTWORK", 1, 2)
+						t:SetVertexColor(0.02, 0.02, 0.03)
+						hhParts.holes[i] = t
+						hhParts[#hhParts + 1] = t
+					end
+					local hhLight = Circle(frame, "ARTWORK", 2, 3)
+					hhLight:SetVertexColor(1, 0.15, 0.15)
+					hhParts.light = hhLight
+					hhParts[#hhParts + 1] = hhLight
+
+					-- Effects driver (set in UpdatePreview for the Handheld and Retro TV themes only, the holder is only shown while
+					-- the panel is)
+					holder:SetScript("OnHide", function() StopEffects() end)
+
+					built = true
+				end
+
+				-- Function to show the part of the top edge art that is behind the title bar on the coordinates bar (Blizzard
+				-- theme, the same as the real theme, the game's frame background is shown if the art can't be placed)
+				local function SetFooterArt()
+					footerRock:SetTexture("Interface\\FrameGeneral\\UI-Background-Rock", "REPEAT", "REPEAT")
+					footerRock:SetTexCoord(0, 1, 0, 1)
+					footerRock:SetHorizTile(true)
+					footerRock:SetVertTile(true)
+					local piece = blizzParts.topEdge
+					local atlas = piece and piece.GetAtlas and piece:GetAtlas()
+					local info = atlas and C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(atlas)
+					if not info or not info.file or not info.width or info.width <= 0 or info.leftTexCoord ~= 0 or info.rightTexCoord ~= 1 then return end
+					local pTop, pBottom, tTop, tBottom = piece:GetTop(), piece:GetBottom(), title:GetTop(), title:GetBottom()
+					if not (pTop and pBottom and tTop and tBottom) then return end
+					local pScale, tScale = piece:GetEffectiveScale(), title:GetEffectiveScale()
+					pTop, pBottom, tTop, tBottom = pTop * pScale, pBottom * pScale, tTop * tScale, tBottom * tScale
+					local pHeight = pTop - pBottom
+					if pHeight <= 0 then return end
+					local f1 = math.max(0, math.min(1, (pTop - tTop) / pHeight))
+					local f2 = math.max(0, math.min(1, (pTop - tBottom) / pHeight))
+					if f2 <= f1 then return end
+					footerRock:SetHorizTile(false)
+					footerRock:SetVertTile(false)
+					footerRock:SetTexture(info.file, "REPEAT", "CLAMP")
+					footerRock:SetTexCoord(0, footer:GetWidth() * footer:GetEffectiveScale() / (info.width * pScale), info.topTexCoord + (info.bottomTexCoord - info.topTexCoord) * f1, info.topTexCoord + (info.bottomTexCoord - info.topTexCoord) * f2)
+				end
+
+				-- Function to deal a new Gemfall board (random gems, no three in a row so it looks like a fresh game)
+				local function DealGems()
+					local kinds = {}
+					for c = 1, 8 do
+						kinds[c] = {}
+						for r = 1, 8 do
+							local k
+							repeat
+								k = math.random(1, #gemIcons)
+							until not ((c > 2 and kinds[c - 1][r] == k and kinds[c - 2][r] == k) or (r > 2 and kinds[c][r - 1] == k and kinds[c][r - 2] == k))
+							kinds[c][r] = k
+							local g, tile = gemIcons[k], gemTiles[c][r]
+							tile.icon:SetTexture(g[1])
+							tile.bg:SetColorTexture(g[2], g[3], g[4], 0.40)
+						end
+					end
+				end
+
+				-- Function to place the Gemfall gems (drop is how far each column still has to fall, 0 to 1)
+				local function PlaceGems(drop)
+					local board = gemScreen.board
+					local cell = board.cell
+					for c = 1, 8 do
+						local fall = drop and drop[c] or 0
+						for r = 1, 8 do
+							local tile = gemTiles[c][r]
+							local y = -(r - 1) * cell + fall * (8 * cell + 4)
+							tile.bg:ClearAllPoints()
+							tile.bg:SetPoint("TOPLEFT", board, "TOPLEFT", (c - 1) * cell + 0.5, y - 0.5)
+							if not drop then
+								tile.bg:SetSize(cell - 1, cell - 1)
+								tile.icon:SetSize(cell - 2, cell - 2)
+							end
+						end
+					end
+				end
+
+				-- Function to play the vertical hold animation (t is the time into it, it lasts 1.4 seconds)
+				local function HoldStep(t, elapsed)
+					local p, length = holdParts, 1.4
+					local h = holdFrame:GetHeight()
+					if t >= length or not h then holdFrame:Hide() return true end
+					local k = 1 - t / length
+					local rolls = 3 * (1 - k * k * k)
+					local barH = h * 0.22
+					local y = (rolls % 1) * (h + barH) - barH
+					p.barTop:ClearAllPoints()
+					p.barTop:SetPoint("TOPLEFT", holdFrame, "TOPLEFT", 0, -y)
+					p.barTop:SetPoint("TOPRIGHT", holdFrame, "TOPRIGHT", 0, -y)
+					p.barTop:SetHeight(barH / 2)
+					p.barBottom:SetHeight(barH / 2)
+					p.flicker:SetAlpha(math.random() * 0.07 * k)
+					p.tear = (p.tear or 0) - elapsed
+					if p.tear <= 0 then
+						p.tear = 0.04
+						for i, tear in ipairs(p.tears) do
+							if math.random() < 0.75 * k then
+								local ty = math.random() * h
+								tear:ClearAllPoints()
+								tear:SetPoint("TOPLEFT", holdFrame, "TOPLEFT", 0, -ty)
+								tear:SetPoint("TOPRIGHT", holdFrame, "TOPRIGHT", 0, -ty)
+								tear:SetHeight(math.random(1, 2))
+								if math.random() < 0.5 then tear:SetVertexColor(1, 1, 1, 0.10 + math.random() * 0.15) else tear:SetVertexColor(0, 0, 0, 0.35) end
+								tear:Show()
+							else
+								tear:Hide()
+							end
+						end
+					end
+				end
+
+				-- Function to stop any effect that's playing (the next one plays 4 to 8 seconds after one ends, or 2 seconds after
+				-- the panel is shown or the theme is changed)
+				StopEffects = function(ended)
+					eventKind, eventTime = nil, 0
+					nextEvent = ended and 4 + math.random() * 4 or 2
+					if gemScreen then gemScreen:Hide() end
+					if holdFrame then holdFrame:Hide() end
+				end
+
+				-- Function to run the effects (Gemfall now and then on the Handheld, the vertical hold now and then on the
+				-- Retro TV), runs every frame while the panel is shown with one of those themes
+				local gemDrop = {}
+				Tick = function(self, elapsed)
+					local theme = currentTheme
+					if not eventKind then
+						nextEvent = nextEvent - elapsed
+						if nextEvent > 0 then return end
+						eventKind, eventTime = theme.handheld and "gems" or "hold", 0
+						if eventKind == "gems" then
+							DealGems()
+							gemScreen:SetAlpha(0)
+							gemScreen:Show()
+						else
+							holdParts.tear = 0
+							holdFrame:Show()
+						end
+					end
+					eventTime = eventTime + elapsed
+					local t = eventTime
+					if eventKind == "gems" then
+						-- Fade in, the columns drop in one after another, the game shows for 2 seconds once they've landed, then
+						-- it fades out
+						local show = 3.4
+						gemScreen:SetAlpha(math.min(1, t / 0.3, (show - t) / 0.5))
+						if t < 1.4 then
+							for c = 1, 8 do
+								local f = math.max(0, math.min(1, (t - 0.2 - (c - 1) * 0.08) / 0.45))
+								gemDrop[c] = 1 - f * f
+							end
+							PlaceGems(gemDrop)
+						elseif t < 1.5 then
+							PlaceGems()
+						end
+						if t >= show then StopEffects(true) end
+					elseif eventKind == "hold" then
+						if HoldStep(t, elapsed) then StopEffects(true) end
+					end
+				end
+
+				-- Function to show the selected theme
+				UpdatePreview = function()
+					if not simplePanel:IsShown() then return end
+					if not built then Build() end
+					local theme = mapThemes[LeaMapsLC["MapTheme"]] or mapThemes[1]
+					local accent, bgBottom, bgTop = ThemeColors(theme)
+					if theme ~= currentTheme then StopEffects() end
+					currentTheme = theme
+					holder:SetScript("OnUpdate", (theme.handheld or theme.tv) and Tick or nil)
+
+					-- Size and place the frame (the screen keeps the map's shape, the casing goes round it)
+					local pads = theme.pads or {0, 0, 0, 0}
+					local pl, pr, pt, pb = pads[1] * padScale, pads[2] * padScale, pads[3] * padScale, pads[4] * padScale
+					if theme.handheld then pl, pr = 26, 26 end -- (room for the D-pad and buttons)
+					if theme.tv then pr = 16 end -- (room for the knobs)
+					local screenW = boxW - pl - pr - 2
+					local screenH = titleH + footerH + screenW / 1.5
+					if screenH + pt + pb + 2 > boxH then
+						screenH = boxH - pt - pb - 2
+						screenW = (screenH - titleH - footerH) * 1.5
+					end
+					local frameW, frameH = screenW + pl + pr + 2, screenH + pt + pb + 2
+					frame:ClearAllPoints()
+					frame:SetPoint("CENTER", holder)
+					frame:SetSize(frameW, frameH)
+					screen:ClearAllPoints()
+					screen:SetPoint("TOPLEFT", frame, "TOPLEFT", pl + 1, -pt - 1)
+					screen:SetSize(screenW, screenH)
+
+					-- Title bar and coordinates bar
+					for i, tex in ipairs({titleTex, footerTex}) do
+						tex:SetGradient("VERTICAL", bgBottom, bgTop)
+						tex:SetShown(not theme.blizzard)
+					end
+					footerRock:SetShown(theme.blizzard == true)
+					if theme.blizzard then C_Timer.After(0, SetFooterArt) end
+					SetRainbow(title, theme.rainbow)
+					SetRainbow(footer, theme.rainbow)
+					local mapInfo = C_Map.GetMapInfo(previewMapID)
+					title.name:SetText(mapInfo and mapInfo.name or "")
+					title.name:SetTextColor(theme.blizzard and 1 or 0.9, theme.blizzard and 0.82 or 0.9, theme.blizzard and 0 or 0.9)
+
+					-- Buttons (the game's own close button and maximise button art for Blizzard, placed like the real theme at half
+					-- size, otherwise the flat icons in a bright accent color)
+					local brightest = math.max(accent[1], accent[2], accent[3])
+					local boost = brightest > 0 and 1 / brightest or 1
+					title.blizzClose:SetShown(theme.blizzard == true)
+					local blizzMax = title.blizzMax
+					if blizzMax then
+						blizzMax:SetShown(theme.blizzard == true)
+						-- Show the same button as the map (minimise when the map is maximised, otherwise maximise)
+						local real = WorldMapFrame.BorderFrame.MaximizeMinimizeFrame
+						local minimised = not (real and real.MinimizeButton and real.MinimizeButton:IsShown())
+						if blizzMax.MaximizeButton then blizzMax.MaximizeButton:SetShown(minimised) end
+						if blizzMax.MinimizeButton then blizzMax.MinimizeButton:SetShown(not minimised) end
+					end
+					for i, icon in ipairs(buttons) do
+						icon:ClearAllPoints()
+						if theme.blizzard then
+							-- The game's own buttons are used (above)
+							icon:Hide()
+						else
+							icon:Show()
+							icon:SetPoint("RIGHT", -2 - (i - 1) * 10, 0)
+							if theme.icon then
+								icon:SetVertexColor(theme.icon[1], theme.icon[2], theme.icon[3])
+							else
+								icon:SetVertexColor(accent[1] * boost, accent[2] * boost, accent[3] * boost)
+							end
+						end
+					end
+
+					-- Edge, rim and border
+					screen.edge:SetShown(not theme.glass and not theme.blizzard)
+					for i, t in ipairs(glassParts) do t:SetShown(theme.glass == true) end
+					-- See-through hole in the panel background (the panel's own textures, not the preview's)
+					local wantHole = theme.glass == true
+					if wantHole ~= (glassParts.holeOn or false) then
+						glassParts.holeOn = wantHole
+						for i, region in ipairs({simplePanel:GetRegions()}) do
+							if region:GetObjectType() == "Texture" and region ~= glassParts.hole then
+								if wantHole then region:AddMaskTexture(glassParts.hole) else region:RemoveMaskTexture(glassParts.hole) end
+							end
+						end
+					end
+					for i, t in ipairs(blizzParts) do t:SetShown(theme.blizzard == true) end
+
+					-- Casing
+					casing:SetShown(theme.handheld or theme.tv or false)
+					casingShade:SetShown(theme.handheld or theme.tv or false)
+					casingShade:SetGradient("VERTICAL", CreateColor(0, 0, 0, 0.35), CreateColor(0, 0, 0, 0))
+					if theme.tv then
+						casing:SetColorTexture(0.36, 0.22, 0.11, 1)
+					elseif theme.handheld then
+						casing:SetColorTexture(0.13, 0.13, 0.15, 1)
+					end
+
+					-- Retro TV parts
+					for i, t in ipairs(tvParts) do t:SetShown(theme.tv == true) end
+					if theme.tv then
+						local mapH = screenH - titleH - footerH
+						for i, t in ipairs(scanlines) do
+							local y = i * 2
+							t:ClearAllPoints()
+							t:SetPoint("TOPLEFT", mapArea, "TOPLEFT", 0, -y)
+							t:SetPoint("TOPRIGHT", mapArea, "TOPRIGHT", 0, -y)
+							t:SetShown(y < mapH)
+						end
+						local panelX = frameW - pr / 2
+						tvParts.knobs[1]:SetPoint("CENTER", frame, "TOPLEFT", panelX, -frameH * 0.22)
+						tvParts.knobs[2]:SetPoint("CENTER", frame, "TOPLEFT", panelX, -frameH * 0.40)
+						for i, t in ipairs(tvParts.grille) do
+							t:SetPoint("CENTER", frame, "TOPLEFT", panelX, -frameH * 0.56 - i * 3)
+						end
+						tvParts.light:SetPoint("CENTER", frame, "TOPLEFT", panelX, -frameH + 6)
+					end
+
+					-- Handheld parts
+					for i, t in ipairs(hhParts) do t:SetShown(theme.handheld == true) end
+					if theme.handheld then
+						hhParts.pad:SetPoint("CENTER", frame, "LEFT", pl / 2, 0)
+						hhParts.ab[1]:SetPoint("CENTER", frame, "RIGHT", -pr / 2 + 4, 4)
+						hhParts.ab[2]:SetPoint("CENTER", frame, "RIGHT", -pr / 2 - 4, -4)
+						for i, t in ipairs(hhParts.ab) do t:SetVertexColor(accent[1], accent[2], accent[3]) end
+						for i, t in ipairs(hhParts.holes) do
+							local col, row = (i - 1) % 3, floor((i - 1) / 3)
+							t:SetPoint("CENTER", frame, "BOTTOMRIGHT", -pr / 2 - 4 + col * 4, 10 + row * 4)
+						end
+						hhParts.light:SetPoint("CENTER", frame, "TOPLEFT", pl / 2, -10)
+					end
+
+					-- Gemfall board (a square in the middle of the screen)
+					local mapH = screenH - titleH - footerH
+					local cell = floor(math.min(screenW, mapH) / 8)
+					gemScreen.board.cell = cell
+					gemScreen.board:ClearAllPoints()
+					gemScreen.board:SetPoint("CENTER", gemScreen)
+					gemScreen.board:SetSize(cell * 8, cell * 8)
+					gemScreen.glow:SetSize(cell * 11, cell * 11)
+					PlaceGems()
+
+					-- Zone map
+					DrawMap(screenW, mapH)
+				end
+
+				simplePanel:HookScript("OnShow", function() UpdatePreview() end)
+				LeaMapsLC:MakeTx(simplePanel, "Preview", 356, -72)
+				simplePanel.UpdatePreview = UpdatePreview
+			end)() end
+
+			LeaMapsCB["MapTheme"].onChange = function() ApplyMapTheme() simplePanel.UpdatePreview() end
 
 			-- Back to Main Menu button click
 			simplePanel.b:HookScript("OnClick", function()
@@ -4670,18 +5444,30 @@
 						end
 					end
 
-					-- Dungeons entry at the end (the zone menu lists the dungeon maps)
-					if LeaMapsLC.GetDungeonList then
-						dungeonsEntry = {name = L["Dungeons"], isDungeons = true, zoneByID = {}, zoneByName = {}, zones = {}, byInstance = {}}
-						for i, dungeon in ipairs(LeaMapsLC.GetDungeonList()) do
-							local zone = {name = dungeon.name, instanceID = dungeon.id}
-							dungeonsEntry.zones[#dungeonsEntry.zones + 1] = zone
-							dungeonsEntry.byInstance[dungeon.id] = zone
-						end
-						table.sort(dungeonsEntry.zones, SortByName)
-						continents[#continents + 1] = dungeonsEntry
-					end
+				end
 
+				-- Function to add or remove the Dungeons entry at the end of the continent list (it's there while show dungeon
+				-- maps is on, the zone menu lists the dungeon maps)
+				local dungeonsListed
+				local function UpdateDungeonsEntry()
+					local want = LeaMapsLC.GetDungeonList and true or false
+					if want == (dungeonsListed or false) then return end
+					dungeonsListed = want
+					contWidth = nil -- (the continent menu width is measured again with or without Dungeons)
+					if want then
+						if not dungeonsEntry then
+							dungeonsEntry = {name = L["Dungeons"], isDungeons = true, zoneByID = {}, zoneByName = {}, zones = {}, byInstance = {}}
+							for i, dungeon in ipairs(LeaMapsLC.GetDungeonList()) do
+								local zone = {name = dungeon.name, instanceID = dungeon.id}
+								dungeonsEntry.zones[#dungeonsEntry.zones + 1] = zone
+								dungeonsEntry.byInstance[dungeon.id] = zone
+							end
+							table.sort(dungeonsEntry.zones, SortByName)
+						end
+						continents[#continents + 1] = dungeonsEntry
+					elseif continents[#continents] == dungeonsEntry then
+						continents[#continents] = nil
+					end
 				end
 
 				-- Function to find the continent and zone for a map (walks up the map parents)
@@ -4749,13 +5535,14 @@
 					zoneMenu:SetEnabled(not inCombat)
 				end
 
-				-- Function to update the menus to match the map that is showing
+				-- Function to hide the menus (the map title shows instead)
 				local function HideMenus()
 					popup:Close()
 					holder:Hide()
 					titleText:SetAlpha(1)
 				end
 
+				-- Function to update the menus to match the map that is showing
 				local function UpdateMenus()
 					-- Menus turned off
 					if LeaMapsLC["ShowZoneMenu"] ~= "On" then
@@ -4767,6 +5554,7 @@
 						if not WorldMapFrame:IsShown() then return end
 						BuildLists()
 					end
+					UpdateDungeonsEntry()
 					local previewID = LeaMapsLC.GetDungeonPreview and LeaMapsLC.GetDungeonPreview()
 					if previewID and dungeonsEntry and dungeonsEntry.byInstance[previewID] then
 						-- A dungeon map is showing so show Dungeons and the dungeon
@@ -4851,14 +5639,25 @@
 		-- Show dungeon maps
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["ShowDungeonMaps"] == "On" then
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupDungeonMaps only runs once). Turning it off hides the dungeon map, ends any preview, stops the
+		-- zone change events and removes the functions that other features use (the Dungeons entry in the zone menu,
+		-- clicking dungeon icons and the dun and duncheck slash commands), so those act as if the option was never on.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, textures, hooks, events or timers), apart from the checkbox click hook at the end. Anything
+		-- new goes in SetupDungeonMaps, not at the top level of this section.
+		local SetDungeonMapsState -- Function to apply the option state (set when the option is first set up)
+
+		local function SetupDungeonMaps()
+
+			local exports = {} -- Functions used by other features (only set on LeaMapsLC while the option is on)
 
 			-- Map art: [instance map ID] = {{map ID, level name, game map texture}, ...}
 			-- Maps in the addon folder use {map ID, level name, nil, x, y, nil, height, file} where file is the end of the file name ("2" is Leatrix_Maps_Dungeon_Art2, no file is Leatrix_Maps_Dungeon_Art)
-			-- Maps from DungeonJournal by Exehn (used with permission) are in Leatrix_Maps_Dungeon_Art and Art2: the game maps with their boss skulls and some title banners covered,
+			-- Maps in Leatrix_Maps_Dungeon_Art and Art2 are the game maps with their boss skulls and some title banners covered,
 			-- (the other game maps are in Art2 to Art4 with their boss skulls covered too)
-			-- the full Forever Wailing Caverns and the maps of the dungeons that are new in Forever (by Santiago Reyes, Atlas de Azeroth: Forever)
-			-- Maps that are not in the game use {map ID, level name, nil, x, y, nil, height} in Leatrix_Maps_Dungeon_Art (4096x4096, maps are 1024 wide and 683 high unless a height is given)
+			-- the full Forever Wailing Caverns and the maps of the dungeons that are new in Forever
+			-- Maps that are not in the game use {map ID, level name, nil, x, y, nil, height} in Leatrix_Maps_Dungeon_Art (4096x4096, maps are 1024 wide and 683 high unless a height is given; Art5 is 2048x2048 with the maps in its top half)
 			-- Scholomance is not in the game in its classic layout and the game's Wailing Caverns map is missing the Forever layout, so their maps are in Leatrix_Maps_Dungeon_Art too
 			local dungeonArt = {
 				[389] = {{213, nil, nil, 2048, 0, nil, 683}}, -- Ragefire Chasm
@@ -4888,19 +5687,18 @@
 				[531] = {{319, L["The Hive Undergrounds"], nil, 0, 0, nil, 683, "4"}, {320, L["The Temple Gates"], nil, 1024, 0, nil, 683, "4"}, {321, L["Vault of C'Thun"], nil, 0, 684, nil, 683, "4"}}, -- Temple of Ahn'Qiraj
 				[533] = {{162, L["The Construct Quarter"], nil, 1024, 684, nil, 683, "4"}, {163, L["The Arachnid Quarter"], nil, 0, 1368, nil, 683, "4"}, {164, L["The Military Quarter"], nil, 1024, 1368, nil, 683, "4"}, {165, L["The Plague Quarter"], nil, 0, 2052, nil, 683, "4"}, {166, L["The Lower Necropolis"], nil, 1024, 2052, nil, 683, "4"}, {167, L["The Upper Necropolis"], nil, 0, 2736, nil, 683, "4"}}, -- Naxxramas
 				-- Dungeons that are new in Forever use {map key, level name, nil, x, y, nil, height} in Leatrix_Maps_Dungeon_Art.
-				-- Pins were from MapUtils by D4KiR (used with permission) and are now updated from DungeonJournal.
-				[2959] = {{"2959", L["City of Dalaran"] .. " (1)", nil, 0, 1368, nil, 683}, {"2959_2", L["City of Dalaran"] .. " (2)", nil, 1024, 1368, nil, 683}}, -- City of Dalaran
+				[2959] = {{"2959", L["City of Dalaran"], nil, 0, 1368, nil, 683}, {"2959_2", L["The Underbelly"], nil, 1024, 1368, nil, 683}}, -- City of Dalaran
 				[2998] = {{"2998", nil, nil, 0, 2060, nil, 683}}, -- Excavation Site: Wetlands
 				[2999] = {{"2999", nil, nil, 1024, 2060, nil, 683}}, -- The Ruins of Lordaeron
 				[3065] = {{"3065", nil, nil, 0, 2752, nil, 683}}, -- The Hall of Thanes
-				[2970] = {{"2970", nil, nil, 2048, 0, nil, 683, "4"}}, -- The Drowned City
+				[2970] = {{"2970", L["The Drowned City"], nil, 2048, 0, nil, 683, "4"}, {"2970_2", L["Atal'Byzal"], nil, 0, 0, nil, 683, "5"}}, -- The Drowned City
 				[3039] = {{"3039", nil, nil, 3072, 0, nil, 683, "4"}}, -- Krol'dok Stronghold
-				[2994] = {{"2994", nil, nil, 2048, 684, nil, 683, "4"}}, -- Alcaz Prison
-				[3001] = {{"3001", nil, nil, 1024, 2736, nil, 683, "4"}}, -- The Shaper's Terrace
+				[2994] = {{"2994", L["Main Unit"], nil, 2048, 684, nil, 683, "4"}, {"2994_2", L["Maximum Security Unit"], nil, 3072, 2736, nil, 683, "4"}}, -- Alcaz Prison
+				[3001] = {{"3001", L["Shaper's Terrace"], nil, 1024, 2736, nil, 683, "4"}, {"3001_2", L["Prismatic Talus"], nil, 1024, 0, nil, 683, "5"}}, -- The Shaper's Terrace
 				[2974] = {{"2974", L["Blackmaw Grove"], nil, 3072, 684, nil, 683, "4"}, {"2974_2", L["Festering Grotto"], nil, 2048, 1368, nil, 683, "4"}, {"2974_3", L["Depths of the Fallen Grove"], nil, 3072, 1368, nil, 683, "4"}, {"2974_4", L["Depths of the Elders"], nil, 2048, 2052, nil, 683, "4"}, {"2974_5", L["Depths of the Burrow"], nil, 3072, 2052, nil, 683, "4"}, {"2974_6", L["Depths of Forbidden Magic"], nil, 2048, 2736, nil, 683, "4"}}, -- Blackmaw Hold
 			}
 
-			-- Game maps in the addon folder for game locales that do not have them (none now, all dungeon maps are in Leatrix_Maps_Dungeon_Art to Art4)
+			-- Game maps in the addon folder for game locales that do not have them (none now, all dungeon maps are in Leatrix_Maps_Dungeon_Art to Art5)
 			-- [game map texture] = map number (Leatrix_Maps_Dungeon_01, 16x16 tiles of 256 pixels, 12 tiles per map in order)
 			local bundledArt = {}
 
@@ -5410,49 +6208,90 @@
 					{"boss", 0.510, 0.515, 261311, L["Plunder"], 16, 142840, 1},
 					{"boss", 0.509, 0.170, 261319, L["Durgen Dirgehammer"], 16, 142837, 1},
 				},
+				-- The Drowned City, Krol'dok Stronghold, Alcaz Prison and Shaper's Terrace (boss, level and entrance pins)
 				["2970"] = {
 					{"entrance", 0.846, 0.521},
+					{"level", 0.575, 0.599, "2970_2"},
+					{"level", 0.590, 0.837, "2970_2"},
+					{"boss", 0.697, 0.572, 258905, L["Zul'Alai"], 37, 144475, 1},
+					{"boss", 0.514, 0.689, 258924, L["Var'Taka"], 38, 144487, 1},
+					{"boss", 0.546, 0.344, 260042, L["Captain Dreadrise"], 38, 142144, 1},
+					{"boss", 0.349, 0.536, 270885, L["Deathless Marrow"], 39, 142245, 1},
+					{"boss", 0.196, 0.539, 260274, L["Min'loth the Serpent"], 40, 142322, 1},
+					{"boss", 0.545, 0.829, 264172, L["Umbra"], nil, 144022, 2},
+					{"boss", 0.495, 0.368, 260468, L["\"Pyromancer\" Braxton"], 38, 142457, 2},
+					{"boss", 0.446, 0.513, 264177, L["Gill"], nil, 144023, 2},
+				},
+				["2970_2"] = {
+					{"level", 0.679, 0.113, "2970", true},
+					{"level", 0.262, 0.792, "2970", true},
+					{"boss", 0.667, 0.550, 270887, L["Primeval Elemental"], 38, 129945, 1},
 				},
 				["3039"] = {
 					{"entrance", 0.205, 0.807},
+					{"boss", 0.331, 0.703, 258966, L["Slavecrusher Grox"], 42, 141217, 1},
+					{"boss", 0.392, 0.734, 258972, L["Twilight Commander Zarmok"], 43, 141219, 1},
+					{"boss", 0.621, 0.527, 259281, L["War Handler Ashka"], 43, 141443, 1},
+					{"boss", 0.381, 0.526, 258964, L["Nar'gurk"], 44, 141215, 1},
+					{"boss", 0.617, 0.432, 264773, L["Bossman Toof"], 42, 14424, 1},
+					{"boss", 0.688, 0.242, 258968, L["Overlord Mugg"], 45, 141218, 1},
 				},
 				["2994"] = {
 					{"entrance", 0.353, 0.160},
+					{"level", 0.330, 0.552, "2994_2"},
+					{"boss", 0.642, 0.338, 255391, L["Overseer Wrex"], 50, 7914, 1},
+					{"boss", 0.247, 0.173, 256236, L["The Questioner"], 51, 140092, 1},
+					{"boss", 0.355, 0.714, 255997, L["Tidemistress Ca'zass"], 50, 4973, 1},
 				},
-				-- Blackmaw Hold (boss and level pins placed from the forg.gg floor maps, boss details from DungeonJournal)
+				["2994_2"] = {
+					{"boss", 0.390, 0.715, 257016, L["Katerina the Cleaner"], 52, 2317, 1},
+					{"boss", 0.661, 0.714, 255702, L["Blazeroar"], 53, 6374, 1},
+				},
+				["3001"] = {
+					{"entrance", 0.238, 0.693},
+					{"boss", 0.083, 0.404, 253201, L["Titanosaur"], 61, 142989, 1},
+					{"boss", 0.138, 0.629, 261974, L["Cinder"], 61, 143035, 1},
+					{"boss", 0.510, 0.300, 272561, L["Vitrix"], 62, 147098, 1},
+					{"boss", 0.645, 0.387, 253218, L["Izha'Rel and Tor'Rel"], 61, 143040, 1},
+					{"boss", 0.846, 0.602, 262127, L["Direhorn Matriarch"], 61, 144515, 1},
+					{"boss", 0.628, 0.736, 261812, L["Thunderhoof"], 61, 144514, 1},
+					{"boss", 0.426, 0.702, 262081, L["Bolt"], 62, 143063, 1},
+					{"boss", 0.373, 0.624, 261813, L["Venomridge"], 61, 144511, 1},
+					{"boss", 0.107, 0.140, 262297, L["Snowtalon"], 62, 143122, 1},
+					{"boss", 0.734, 0.590, 261809, L["Nanaya"], 62, 143832, 1},
+				},
+				-- Blackmaw Hold (boss and level pins, placed from a player's marked in-game maps)
 				["2974"] = {
 					{"entrance", 0.181, 0.741},
-					{"level", 0.513, 0.319, "2974_2"},
-					{"level", 0.713, 0.319, "2974_2"},
-					{"level", 0.791, 0.511, "2974_3"},
-					{"boss", 0.384, 0.653, 247206, L["Impaan the Imprisoner"], 57, 130432, 1},
-					{"boss", 0.735, 0.570, 247198, L["Bonesnout the Unbroken"], 58, 130427, 1},
+					{"level", 0.710, 0.328, "2974_2"},
+					{"level", 0.787, 0.512, "2974_3"},
+					{"boss", 0.424, 0.700, 247206, L["Impaan the Imprisoner"], 57, 130432, 1},
+					{"boss", 0.711, 0.773, 247198, L["Bonesnout the Unbroken"], 58, 130427, 1},
+					{"boss", 0.589, 0.842, 269104, L["Moontouched Wanderer"], 55, 12235, 2},
 				},
 				["2974_2"] = {
-					{"level", 0.572, 0.783, "2974", true},
-					{"level", 0.806, 0.661, "2974", true},
-					{"boss", 0.290, 0.412, 247195, L["Withermaw"], 58, 140708, 1},
+					{"level", 0.578, 0.791, "2974", true},
+					{"level", 0.791, 0.614, "2974", true},
+					{"boss", 0.715, 0.269, 247195, L["Withermaw"], 58, 140708, 1},
 				},
 				["2974_3"] = {
-					{"level", 0.294, 0.966, "2974", true},
-					{"level", 0.363, 0.361, "2974_4"},
-					{"level", 0.290, 0.668, "2974_5"},
-					{"boss", 0.560, 0.310, 247231, L["Unbound Spirit"], 59, 131644, 1},
+					{"level", 0.320, 0.906, "2974", true},
+					{"level", 0.313, 0.298, "2974_4"},
+					{"boss", 0.585, 0.350, 247231, L["Unbound Spirit"], 59, 131644, 1},
 				},
 				["2974_4"] = {
-					{"level", 0.850, 0.281, "2974_3", true},
-					{"level", 0.453, 0.808, "2974_5"},
-					{"boss", 0.440, 0.325, 247209, L["Elder Shaman Bloodmane"], 59, 130440, 1},
+					{"level", 0.849, 0.301, "2974_3", true},
+					{"level", 0.654, 0.675, "2974_5"},
+					{"boss", 0.447, 0.363, 247209, L["Elder Shaman Bloodmane"], 59, 130440, 1},
 				},
 				["2974_5"] = {
-					{"level", 0.584, 0.664, "2974_3", true},
-					{"level", 0.441, 0.682, "2974_4", true},
-					{"level", 0.648, 0.280, "2974_6"},
-					{"boss", 0.573, 0.347, 247207, L["Blackmaw Behemoth"], 59, 130436, 1},
+					{"level", 0.363, 0.765, "2974_4", true},
+					{"level", 0.651, 0.329, "2974_6"},
+					{"boss", 0.558, 0.347, 247207, L["Blackmaw Behemoth"], 59, 130436, 1},
 				},
 				["2974_6"] = {
 					{"level", 0.740, 0.770, "2974_5", true},
-					{"boss", 0.519, 0.471, 247234, L["Varrox Bleakhoof"], 60, 130447, 1},
+					{"boss", 0.638, 0.586, 247234, L["Varrox Bleakhoof"], 60, 130447, 1},
 				},
 				[308] = {
 					{"boss", 0.316, 0.643, 11622, L["Rattlegore"], 61, 12073, 1},
@@ -5483,6 +6322,7 @@
 
 			-- Settings
 			local artPath = "Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art"
+			local artSizes = {["5"] = {2048, 2048}} -- Art files that are not 4096x4096 (width, height, Art5 also holds the options panel drawings in its bottom half)
 			local pinPath = "Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps.blp"
 			local bundlePath = "Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_"
 			local maxZoom, wheelStep = 4, 1.25
@@ -5532,7 +6372,7 @@
 			local chosenLevel = {} -- Level picked by the user while the map is open
 			local hiddenFor -- Instance hidden with right-click until the map is opened again
 			local view = {zoom = 1, x = 0, y = 0, baseW = 0, baseH = 0}
-			local pins, pinRows = {}, nil
+			local pins = {}
 			local Refresh, SelectLevel, HideOverlay
 			local HighlightSpots, SpotTooltip
 			local PinOnLeave
@@ -6140,7 +6980,9 @@
 						-- Maps in the addon folder (Scholomance and dungeons that are new in Forever)
 						local x, y, h = info[4], info[5], info[7] or 683
 						canvas.art:SetTexture(info[8] and artPath .. info[8] or artPath)
-						canvas.art:SetTexCoord((x + 0.5) / 4096, (x + 1024 - 0.5) / 4096, (y + 0.5) / 4096, (y + h - 0.5) / 4096)
+						local size = info[8] and artSizes[info[8]]
+						local artW, artH = size and size[1] or 4096, size and size[2] or 4096
+						canvas.art:SetTexCoord((x + 0.5) / artW, (x + 1024 - 0.5) / artW, (y + 0.5) / artH, (y + h - 0.5) / artH)
 					end
 					view.zoom, view.x, view.y = 1, 0, 0
 					UpdatePins(info[1])
@@ -6159,6 +7001,7 @@
 
 			-- Function to show or hide the overlay
 			Refresh = function()
+				if LeaMapsLC["ShowDungeonMaps"] ~= "On" then overlay:Hide() return end
 				local art, id
 				-- End the preview if the world map has been changed to another zone
 				if previewID and WorldMapFrame:GetMapID() ~= previewMapID then LeaMapsLC.StopPreview() end
@@ -6265,12 +7108,8 @@
 			end)
 			hooksecurefunc(WorldMapFrame, "OnMapChanged", Refresh)
 
+			-- (the events are registered while the option is on, see SetDungeonMapsState)
 			local dungeonEvents = CreateFrame("Frame")
-			dungeonEvents:RegisterEvent("PLAYER_ENTERING_WORLD")
-			dungeonEvents:RegisterEvent("ZONE_CHANGED_NEW_AREA")
-			dungeonEvents:RegisterEvent("ZONE_CHANGED")
-			dungeonEvents:RegisterEvent("ZONE_CHANGED_INDOORS")
-			dungeonEvents:RegisterEvent("PLAYER_REGEN_ENABLED") -- Frame sizes can be secret in combat so try again after combat
 			dungeonEvents:SetScript("OnEvent", function()
 				if WorldMapFrame:IsShown() then Refresh() end
 			end)
@@ -6326,7 +7165,7 @@
 						if InCombatLockdown() then return end
 						if key == "LEFT" or key == "RIGHT" then
 							self:SetPropagateKeyboardInput(false)
-							LeaMapsLC.PreviewDungeon(key == "LEFT" and "prev" or "next")
+							exports.PreviewDungeon(key == "LEFT" and "prev" or "next")
 						else
 							self:SetPropagateKeyboardInput(true)
 						end
@@ -6408,7 +7247,7 @@
 			-- Function to show the dungeon map for an instance
 			local function ShowDungeonMap(id)
 				for i = 1, #previewList do
-					if previewList[i][1] == id then LeaMapsLC.PreviewDungeon(tostring(i), true, true) return end
+					if previewList[i][1] == id then exports.PreviewDungeon(tostring(i), true, true) return end
 				end
 			end
 
@@ -6497,33 +7336,127 @@
 				end
 			end
 
+			-- Keep the functions that other features use (they are only on LeaMapsLC while the option is on)
+			for void, key in ipairs({"CheckDungeonMaps", "DungeonMapsByName", "OpenDungeonMaps", "GetDungeonList", "GetDungeonPreview", "ShowDungeonPreview", "EndDungeonPreview", "PreviewDungeon"}) do
+				exports[key] = LeaMapsLC[key]
+			end
+
+			-- Function to apply the option state
+			local zoneEvents = {"PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "PLAYER_REGEN_ENABLED"} -- (PLAYER_REGEN_ENABLED: frame sizes can be secret in combat so try again after combat)
+			SetDungeonMapsState = function()
+				local on = LeaMapsLC["ShowDungeonMaps"] == "On"
+				for key, value in pairs(exports) do
+					if on then LeaMapsLC[key] = value else LeaMapsLC[key] = nil end
+				end
+				for void, event in ipairs(zoneEvents) do
+					if on then dungeonEvents:RegisterEvent(event) else dungeonEvents:UnregisterEvent(event) end
+				end
+				if not on then
+					popup:Close()
+					if previewID then LeaMapsLC.StopPreview() end
+				end
+				Refresh() -- (hides the dungeon map while the option is off)
+				if LeaMapsLC.UpdateZoneMenus then LeaMapsLC.UpdateZoneMenus() end -- (adds or removes the Dungeons entry)
+				if LeaMapsLC.RefreshPointsOfInterest then LeaMapsLC.RefreshPointsOfInterest() end -- (dungeon icon clicks and tooltips)
+			end
+
 		end
+
+		-- Set up the option at login if it's on and when the option is clicked
+		local function UpdateDungeonMaps()
+			if LeaMapsLC["ShowDungeonMaps"] == "On" and not SetDungeonMapsState and InCombatLockdown() then LeaMapsLC:AfterCombat(UpdateDungeonMaps) return end -- (set up after combat)
+			if LeaMapsLC["ShowDungeonMaps"] == "On" and not SetDungeonMapsState then SetupDungeonMaps() end
+			if SetDungeonMapsState then SetDungeonMapsState() end
+		end
+		if LeaMapsLC["ShowDungeonMaps"] == "On" then UpdateDungeonMaps() end
+		LeaMapsCB["ShowDungeonMaps"]:HookScript("OnClick", UpdateDungeonMaps)
 
 		----------------------------------------------------------------------
 		-- Hide filter reset button
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["NoFilterResetBtn"] == "On" then
-			-- Create hidden frame
-			local hiddenFrame = CreateFrame("FRAME")
-			hiddenFrame:Hide()
-			-- Parent reset button to hidden frame
-			for i, v in pairs({WorldMapFrame:GetChildren()}) do
-				if v.ResetButton then
-					v.ResetButton:SetParent(hiddenFrame)
+		-- The option doesn't need a reload. The filter button's reset button (and its filter counter and counter banner if it
+		-- has them, WoW Forever's filter button doesn't) is made invisible and stops taking the mouse. Only their alpha and
+		-- mouse setting are changed (the game only shows and hides them, it never changes those), so the game's own code that
+		-- shows and hides them is left alone and nothing is hooked. Turning the option off puts back the alpha and mouse
+		-- settings from before the option first changed them.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing here may run at login
+		-- (the filter button must not be touched), apart from the checkbox click hook. Anything new goes in
+		-- SetFilterResetButton, which only runs when the option is on or has been on.
+		do
+			local filterSaved -- Alpha and mouse settings from before the option first changed them (region = {alpha, mouse})
+			local filterPending, filterWaiting
+
+			-- Function to set the filter reset button (if the map frame can't be changed now, it's done when it can be)
+			local function SetFilterResetButton()
+				if not LeaMapsLC:CanChangeMap() then
+					filterPending = true
+					if not filterWaiting then
+						filterWaiting = true
+						LeaMapsLC:AddMapLock(function(lock)
+							if not lock and filterPending then SetFilterResetButton() end
+						end)
+					end
+					return
 				end
-				if v.FilterCounter then
-					v.FilterCounter:HookScript("OnShow", function() v.FilterCounter:Hide() end)
-					v.FilterCounterBanner:HookScript("OnShow", function() v.FilterCounterBanner:Hide() end)
+				filterPending = nil
+				if LeaMapsLC["NoFilterResetBtn"] == "On" then
+					if not filterSaved then
+						-- Find the reset button, filter counter and counter banner on the filter button (the first time only)
+						-- (the filter button is the map's WorldMapTrackingOptionsButton, the map's other overlay frames are checked too)
+						filterSaved = {}
+						local buttons = {WorldMapFrame.WorldMapTrackingOptionsButton}
+						for void, v in ipairs(WorldMapFrame.overlayFrames or {}) do
+							if v ~= buttons[1] then buttons[#buttons + 1] = v end
+						end
+						for void, v in ipairs(buttons) do
+							-- (WoW Forever's filter button only has the reset button, the filter counter and its banner are checked
+							-- for in case they are added)
+							if not v:IsForbidden() and v.ResetButton then
+								for void, region in pairs({v.ResetButton, v.FilterCounter or false, v.FilterCounterBanner or false}) do
+									if region then
+										local isFrame = region:IsObjectType("Frame")
+										filterSaved[region] = {region:GetAlpha(), isFrame and region:IsMouseEnabled()}
+									end
+								end
+							end
+						end
+						if not next(filterSaved) then filterSaved = nil return end -- Not found (it's looked for again next time)
+					end
+					for region in pairs(filterSaved) do
+						region:SetAlpha(0)
+						if region:IsObjectType("Frame") then region:EnableMouse(false) end
+					end
+				elseif filterSaved then
+					for region, s in pairs(filterSaved) do
+						region:SetAlpha(s[1])
+						if region:IsObjectType("Frame") then region:EnableMouse(s[2]) end
+					end
 				end
 			end
+
+			-- Set the filter reset button at login if the option is on and when the option is clicked
+			if LeaMapsLC["NoFilterResetBtn"] == "On" then SetFilterResetButton() end
+			LeaMapsCB["NoFilterResetBtn"]:HookScript("OnClick", LeaMapsLC:OutOfCombat(SetFilterResetButton, "NoFilterResetBtn"))
 		end
 
 		----------------------------------------------------------------------
 		-- Scale the map
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["ScaleWorldMap"] == "On" then
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupMapScale only runs once). The game doesn't save the map scale and other addons may set it, so the
+		-- scale is only changed once the option has been on. Turning it off puts the map back to the scale it had before
+		-- the option first changed it.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, hooks, events, timers or changes to the map frame, the map scale must not be touched), apart
+		-- from the checkbox click hook at the end. Anything new goes in SetupMapScale, not at the top level of this section.
+		local SetMapScale, mapScaleBefore -- Function to set the map scale and the scale before it was first set
+
+		local function SetupMapScale()
+
+			-- Keep the map scale from before the option changes it (used when the option is turned off)
+			mapScaleBefore = WorldMapFrame:GetScale()
 
 			-- Create configuration panel
 			local scalePanel = LeaMapsLC:CreatePanel("Scale the map", "scalePanel")
@@ -6531,29 +7464,34 @@
 			-- Add controls
 			LeaMapsLC:MakeTx(scalePanel, "Scale", 16, -72)
 			LeaMapsLC:MakeSL(scalePanel, "MapScale", "Windowed", "Drag to set the scale for the windowed map.", 0.5, 2, 0.05, 36, -112, "%.1f")
-			LeaMapsLC:MakeSL(scalePanel, "MaxMapScale", "Maximised", "Drag to set the scale for the maximised map.", 0.5, 2, 0.05, 206, -112, "%.1f")
+			LeaMapsLC:MakeSL(scalePanel, "MaxMapScale", "Maximised", "Drag to set the scale for the maximised map.", 0.5, 2, 0.05, 36, -172, "%.1f")
 
-			-- Function to set map frame scale
-			local function SetMapScale()
+			-- Function to set map frame scale (returns false if the map frame can't be changed now)
+			SetMapScale = function()
 				LeaMapsCB["MapScale"].f:SetFormattedText("%.0f%%", LeaMapsLC["MapScale"] * 100)
 				LeaMapsCB["MaxMapScale"].f:SetFormattedText("%.0f%%", LeaMapsLC["MaxMapScale"] * 100)
 				-- Do not change scale if the map frame cannot be changed (scale controls are locked then)
-				if not LeaMapsLC:CanChangeMap() then return end
-				if not WorldMapFrame:IsMaximized() then
+				if not LeaMapsLC:CanChangeMap() then return false end
+				if LeaMapsLC["ScaleWorldMap"] ~= "On" then
+					-- Option is off, put back the scale from before the option changed it
+					WorldMapFrame:SetScale(mapScaleBefore)
+				elseif not WorldMapFrame:IsMaximized() then
 					WorldMapFrame:SetScale(LeaMapsLC["MapScale"])
 				else
 					WorldMapFrame:SetScale(LeaMapsLC["MaxMapScale"])
 				end
 				if LeaMapsLC.RefreshMapLines then LeaMapsLC.RefreshMapLines() end
+				return true
 			end
 
-			-- Set scale properties when controls are changed and on startup
+			-- Set scale properties when controls are changed
 			LeaMapsCB["MapScale"]:HookScript("OnValueChanged", SetMapScale)
 			LeaMapsCB["MaxMapScale"]:HookScript("OnValueChanged", SetMapScale)
-			SetMapScale()
 
-			-- Set scale when map size is toggled
-			hooksecurefunc(WorldMapFrame, "SynchronizeDisplayState", SetMapScale)
+			-- Set scale when map size is toggled (only while the option is on)
+			hooksecurefunc(WorldMapFrame, "SynchronizeDisplayState", function()
+				if LeaMapsLC["ScaleWorldMap"] == "On" then SetMapScale() end
+			end)
 
 			-- Lock scale controls while the map frame cannot be changed
 			LeaMapsLC:AddMapLock(function(lock)
@@ -6597,192 +7535,227 @@
 
 		end
 
+		-- Function to set up the option if needed and apply its state. If the map frame can't be changed now (another addon
+		-- made it protected and combat has started), it's done when it can be changed again.
+		local scalePending, scaleWaiting
+		local function UpdateMapScale()
+			if LeaMapsLC["ScaleWorldMap"] == "On" and not SetMapScale then SetupMapScale() end
+			scalePending = SetMapScale and not SetMapScale()
+			if scalePending and not scaleWaiting then
+				scaleWaiting = true
+				LeaMapsLC:AddMapLock(function(lock)
+					if not lock and scalePending then UpdateMapScale() end
+				end)
+			end
+		end
+
+		-- Set up the option at login if it's on and when the option is clicked
+		if LeaMapsLC["ScaleWorldMap"] == "On" then UpdateMapScale() end
+		LeaMapsCB["ScaleWorldMap"]:HookScript("OnClick", LeaMapsLC:OutOfCombat(UpdateMapScale, "ScaleWorldMap"))
+
 		----------------------------------------------------------------------
 		-- Enhance battlefield map
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["EnhanceBattleMap"] == "On" then
+		-- The option needs a reload. The preview and its slider values in the configuration panel are set up at login whether
+		-- the option is on or off (the panel's cogwheel is locked while it's off or a reload is needed, see SetDim). Nothing
+		-- after them runs unless the option is on at login. The battlefield map addon is never loaded by us: if the game hasn't
+		-- loaded it yet, the battlefield map is set up when the game loads it (when the battlefield map is first opened, before
+		-- it's shown, or straight after combat if it's loaded in combat).
+		do
+			-- Preview and slider values in the configuration panel (they're only frames and textures of our own and the game's map
+			-- data, nothing is read from or written to the battlefield map, so they work before the game has loaded the
+			-- battlefield map)
+			local function SetupBattlePreview()
 
-			-- Show teammates
-			BattlefieldMapOptions.showPlayers = true
+				-- The settings are in the Enhance battlefield map configuration panel (created with the panel)
+				local battleFrame = LeaMapsLC["BattlePanel"]
 
-			-- Create configuraton panel
-			local battleFrame = LeaMapsLC:CreatePanel("Enhance battlefield map", "battleFrame")
+				----------------------------------------------------------------------
+				-- Preview
+				----------------------------------------------------------------------
 
-			-- Add controls
-			LeaMapsLC:MakeTx(battleFrame, "Settings", 16, -72)
-			LeaMapsLC:MakeCB(battleFrame, "UnlockBattlefield", "Unlock battlefield map", 16, -92, false, "If checked, you can move the battlefield map by dragging any of its borders.")
+				-- The preview is made only of frames and textures of our own and nothing is read from or written to
+				-- the battlefield map. It shows your faction's capital city at a fixed size (Stormwind or Orgrimmar)
+				-- with the player arrow, a few group icons and the map opacity.
 
-			LeaMapsLC:MakeSL(battleFrame, "BattlePlayerArrowSize", "Player Arrow", "Drag to set the player arrow size.", 12, 48, 1, 36, -142, "%.0f")
-			LeaMapsLC:MakeSL(battleFrame, "BattleGroupIconSize", "Group Icons", "Drag to set the group icon size.", 8, 32, 1, 36, -202, "%.0f")
-			LeaMapsLC:MakeSL(battleFrame, "BattleMapOpacity", "Map Opacity", "Drag to set the battlefield map opacity.", 0.1, 1, 0.1, 36, -262, "%.0f")
+				-- Holder for the preview
+				local pvHolder = CreateFrame("Frame", nil, battleFrame)
+				pvHolder:SetAllPoints()
+				LeaMapsLC:MakeTx(pvHolder, "Preview", 362, -72)
 
-			----------------------------------------------------------------------
-			-- Preview
-			----------------------------------------------------------------------
+				local pvWidth, pvHeight = 180, 160
+				local pv = CreateFrame("Frame", nil, pvHolder)
+				pv:SetPoint("TOPLEFT", battleFrame, "TOPLEFT", 362, -92)
+				pv:SetSize(pvWidth, pvHeight)
+				pv:SetClipsChildren(true)
 
-			-- The preview is made only of frames and textures of our own. The battlefield map is only read
-			-- (map ID and zoom level) and nothing is written to it. The preview shows your current zone at the
-			-- battlefield map zoom level with the player arrow, a few group icons and the map opacity.
-
-			LeaMapsLC:MakeTx(battleFrame, "Preview", 244, -72)
-
-			local pvWidth, pvHeight = 210, 190
-			local pv = CreateFrame("Frame", nil, battleFrame)
-			pv:SetPoint("TOPLEFT", battleFrame, "TOPLEFT", 244, -92)
-			pv:SetSize(pvWidth, pvHeight)
-			pv:SetClipsChildren(true)
-
-			-- Checkered background so the map opacity can be seen
-			do
-				local square = 19
-				local cols, rows = ceil(pvWidth / square), ceil(pvHeight / square)
-				for row = 1, rows do
-					for col = 1, cols do
-						local t = pv:CreateTexture(nil, "BACKGROUND", nil, -8)
-						t:SetSize(square, square)
-						t:SetPoint("TOPLEFT", pv, "TOPLEFT", (col - 1) * square, -(row - 1) * square)
-						if (row + col) % 2 == 0 then t:SetColorTexture(0.22, 0.22, 0.22, 1) else t:SetColorTexture(0.14, 0.14, 0.14, 1) end
-					end
-				end
-			end
-
-			-- Map canvas (holds the map tiles, scaled to the battlefield map zoom level)
-			local pvCanvas = CreateFrame("Frame", nil, pv)
-			pvCanvas:SetPoint("TOPLEFT")
-			pvCanvas:SetSize(1, 1)
-			local pvTiles = {}
-
-			-- Icons (on their own frame above the map so they keep full opacity like the real map)
-			local pvIcons = CreateFrame("Frame", nil, pv)
-			pvIcons:SetAllPoints()
-			pvIcons:SetFrameLevel(pvCanvas:GetFrameLevel() + 2)
-
-			local pvArrow = pvIcons:CreateTexture(nil, "OVERLAY", nil, 2)
-			pvArrow:SetAtlas("UI-WorldMapArrow")
-
-			-- Group icons (offsets are from the player arrow, colors are class colors)
-			local pvGroup = {}
-			local pvGroupInfo = {
-				{-38,  22, 0.78, 0.61, 0.43},	-- Warrior
-				{ 34,  30, 0.25, 0.78, 0.92},	-- Mage
-				{ 26, -36, 0.96, 0.55, 0.73},	-- Paladin
-				{-30, -30, 1.00, 1.00, 1.00},	-- Priest
-			}
-			for i = 1, #pvGroupInfo do
-				local t = pvIcons:CreateTexture(nil, "OVERLAY", nil, 1)
-				t:SetTexture("Interface\\MINIMAP\\partyraidblipsv2")
-				t:SetTexCoord(0.015625, 0.3125, 0.03125, 0.59375)
-				t:SetVertexColor(pvGroupInfo[i][3], pvGroupInfo[i][4], pvGroupInfo[i][5], 1)
-				pvGroup[i] = t
-			end
-
-			-- Thin border around the preview
-			do
-				local b = CreateFrame("Frame", nil, battleFrame, "BackdropTemplate")
-				b:SetPoint("TOPLEFT", pv, "TOPLEFT", -1, 1)
-				b:SetPoint("BOTTOMRIGHT", pv, "BOTTOMRIGHT", 1, -1)
-				b:SetBackdrop({edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1})
-				b:SetBackdropBorderColor(0.4, 0.4, 0.4, 1)
-				b:SetFrameLevel(pvIcons:GetFrameLevel() + 1)
-			end
-
-			local pvArrowX, pvArrowY = pvWidth / 2, pvHeight / 2
-
-			-- Function to position the player arrow and group icons and set their sizes
-			local function UpdatePreviewIcons()
-				local arrowSize = LeaMapsLC["BattlePlayerArrowSize"]
-				pvArrow:SetSize(arrowSize, arrowSize)
-				pvArrow:ClearAllPoints()
-				pvArrow:SetPoint("CENTER", pv, "TOPLEFT", pvArrowX, -pvArrowY)
-				local iconSize = LeaMapsLC["BattleGroupIconSize"]
-				for i = 1, #pvGroup do
-					local t = pvGroup[i]
-					t:SetSize(iconSize, iconSize)
-					t:ClearAllPoints()
-					t:SetPoint("CENTER", pv, "TOPLEFT", pvArrowX + pvGroupInfo[i][1], -(pvArrowY - pvGroupInfo[i][2]))
-				end
-			end
-
-			-- Function to set the preview map opacity
-			local function UpdatePreviewOpacity()
-				pvCanvas:SetAlpha(LeaMapsLC["BattleMapOpacity"])
-			end
-
-			-- Function to draw your current zone in the preview (centered on you where possible)
-			local function UpdatePreviewMap()
-				for i = 1, #pvTiles do pvTiles[i]:Hide() end
-				pvArrowX, pvArrowY = pvWidth / 2, pvHeight / 2
-				local mapID = BattlefieldMapFrame:GetMapID() or C_Map.GetBestMapForUnit("player")
-				local layers = mapID and C_Map.GetMapArtLayers(mapID)
-				local layerInfo = layers and layers[1]
-				local textures = layerInfo and C_Map.GetMapArtLayerTextures(mapID, 1)
-				if not textures then UpdatePreviewIcons() return end
-
-				-- Use the battlefield map zoom level if it's showing this zone (read only), otherwise fit the zone into the preview
-				local layerW, layerH = layerInfo.layerWidth, layerInfo.layerHeight
-				local scale
-				if BattlefieldMapFrame:IsShown() and BattlefieldMapFrame:GetMapID() == mapID then
-					scale = BattlefieldMapFrame.ScrollContainer:GetCanvasScale()
-				end
-				if not scale or scale <= 0 or scale >= 1 then scale = min(pvWidth / layerW, pvHeight / layerH) end
-				pvCanvas:SetScale(scale)
-				pvCanvas:SetSize(layerW, layerH)
-
-				-- Draw map tiles
-				local tileW, tileH = layerInfo.tileWidth, layerInfo.tileHeight
-				local cols, rows = ceil(layerW / tileW), ceil(layerH / tileH)
-				local index = 0
-				for row = 1, rows do
-					for col = 1, cols do
-						local fileID = textures[(row - 1) * cols + col]
-						if fileID then
-							index = index + 1
-							local t = pvTiles[index]
-							if not t then
-								t = pvCanvas:CreateTexture(nil, "BACKGROUND")
-								pvTiles[index] = t
-							end
-							t:SetSize(tileW, tileH)
-							t:ClearAllPoints()
-							t:SetPoint("TOPLEFT", pvCanvas, "TOPLEFT", (col - 1) * tileW, -(row - 1) * tileH)
-							t:SetTexture(fileID, nil, nil, "TRILINEAR")
-							t:Show()
+				-- Checkered background so the map opacity can be seen
+				do
+					local square = 19
+					local cols, rows = ceil(pvWidth / square), ceil(pvHeight / square)
+					for row = 1, rows do
+						for col = 1, cols do
+							local t = pv:CreateTexture(nil, "BACKGROUND", nil, -8)
+							t:SetSize(square, square)
+							t:SetPoint("TOPLEFT", pv, "TOPLEFT", (col - 1) * square, -(row - 1) * square)
+							if (row + col) % 2 == 0 then t:SetColorTexture(0.22, 0.22, 0.22, 1) else t:SetColorTexture(0.14, 0.14, 0.14, 1) end
 						end
 					end
 				end
 
-				-- Center the map on you (clamped so the map fills the preview where possible)
-				local px, py = 0.5, 0.5
-				local position = C_Map.GetPlayerMapPosition(mapID, "player")
-				if position then
-					local x, y = position:GetXY()
-					if x and y then px, py = x, y end
+				-- Map canvas (holds the map tiles, scaled so the city fills the preview)
+				local pvCanvas = CreateFrame("Frame", nil, pv)
+				pvCanvas:SetPoint("TOPLEFT")
+				pvCanvas:SetSize(1, 1)
+				local pvTiles = {}
+
+				-- Icons (on their own frame above the map so they keep full opacity like the real map)
+				local pvIcons = CreateFrame("Frame", nil, pv)
+				pvIcons:SetAllPoints()
+				pvIcons:SetFrameLevel(pvCanvas:GetFrameLevel() + 2)
+
+				local pvArrow = pvIcons:CreateTexture(nil, "OVERLAY", nil, 2)
+				pvArrow:SetAtlas("UI-WorldMapArrow")
+
+				-- Group icons (offsets are from the player arrow, colors are class colors)
+				local pvGroup = {}
+				local pvGroupInfo = {
+					{-38,  22, 0.78, 0.61, 0.43},	-- Warrior
+					{ 34,  30, 0.25, 0.78, 0.92},	-- Mage
+					{ 26, -36, 0.96, 0.55, 0.73},	-- Paladin
+					{-30, -30, 1.00, 1.00, 1.00},	-- Priest
+				}
+				for i = 1, #pvGroupInfo do
+					local t = pvIcons:CreateTexture(nil, "OVERLAY", nil, 1)
+					t:SetTexture("Interface\\MINIMAP\\partyraidblipsv2")
+					t:SetTexCoord(0.015625, 0.3125, 0.03125, 0.59375)
+					t:SetVertexColor(pvGroupInfo[i][3], pvGroupInfo[i][4], pvGroupInfo[i][5], 1)
+					pvGroup[i] = t
 				end
-				local viewW, viewH = pvWidth / scale, pvHeight / scale -- Preview size in map units
-				local ox, oy
-				if layerW > viewW then ox = Clamp(viewW / 2 - px * layerW, viewW - layerW, 0) else ox = (viewW - layerW) / 2 end
-				if layerH > viewH then oy = Clamp(viewH / 2 - py * layerH, viewH - layerH, 0) else oy = (viewH - layerH) / 2 end
-				pvCanvas:ClearAllPoints()
-				pvCanvas:SetPoint("TOPLEFT", pv, "TOPLEFT", ox, -oy)
 
-				-- Player arrow position in the preview
-				pvArrowX, pvArrowY = (ox + px * layerW) * scale, (oy + py * layerH) * scale
-				UpdatePreviewIcons()
+				-- Thin border around the preview
+				do
+					local b = CreateFrame("Frame", nil, pvHolder, "BackdropTemplate")
+					b:SetPoint("TOPLEFT", pv, "TOPLEFT", -1, 1)
+					b:SetPoint("BOTTOMRIGHT", pv, "BOTTOMRIGHT", 1, -1)
+					b:SetBackdrop({edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1})
+					b:SetBackdropBorderColor(0.4, 0.4, 0.4, 1)
+					b:SetFrameLevel(pvIcons:GetFrameLevel() + 1)
+				end
+
+				local pvArrowX, pvArrowY = pvWidth / 2, pvHeight / 2
+
+				-- Function to position the player arrow and group icons and set their sizes
+				local function UpdatePreviewIcons()
+					local arrowSize = LeaMapsLC["BattlePlayerArrowSize"]
+					pvArrow:SetSize(arrowSize, arrowSize)
+					pvArrow:ClearAllPoints()
+					pvArrow:SetPoint("CENTER", pv, "TOPLEFT", pvArrowX, -pvArrowY)
+					local iconSize = LeaMapsLC["BattleGroupIconSize"]
+					for i = 1, #pvGroup do
+						local t = pvGroup[i]
+						t:SetSize(iconSize, iconSize)
+						t:ClearAllPoints()
+						t:SetPoint("CENTER", pv, "TOPLEFT", pvArrowX + pvGroupInfo[i][1], -(pvArrowY - pvGroupInfo[i][2]))
+					end
+				end
+
+				-- Function to set the preview map opacity
+				local function UpdatePreviewOpacity()
+					pvCanvas:SetAlpha(LeaMapsLC["BattleMapOpacity"])
+				end
+
+				-- Function to draw your faction's capital city in the preview (a fixed size filling the preview, with the arrow in the middle)
+				local function UpdatePreviewMap()
+					for i = 1, #pvTiles do pvTiles[i]:Hide() end
+					pvArrowX, pvArrowY = pvWidth / 2, pvHeight / 2
+					local mapID = UnitFactionGroup("player") == "Horde" and 1454 or 1453 -- Orgrimmar or Stormwind City
+					local layers = C_Map.GetMapArtLayers(mapID)
+					local layerInfo = layers and layers[1]
+					local textures = layerInfo and C_Map.GetMapArtLayerTextures(mapID, 1)
+					if not textures then UpdatePreviewIcons() return end
+
+					-- Scale the city so it fills the preview
+					local layerW, layerH = layerInfo.layerWidth, layerInfo.layerHeight
+					local scale = math.max(pvWidth / layerW, pvHeight / layerH)
+					pvCanvas:SetScale(scale)
+					pvCanvas:SetSize(layerW, layerH)
+
+					-- Draw map tiles
+					local tileW, tileH = layerInfo.tileWidth, layerInfo.tileHeight
+					local cols, rows = ceil(layerW / tileW), ceil(layerH / tileH)
+					local index = 0
+					for row = 1, rows do
+						for col = 1, cols do
+							local fileID = textures[(row - 1) * cols + col]
+							if fileID then
+								index = index + 1
+								local t = pvTiles[index]
+								if not t then
+									t = pvCanvas:CreateTexture(nil, "BACKGROUND")
+									pvTiles[index] = t
+								end
+								t:SetSize(tileW, tileH)
+								t:ClearAllPoints()
+								t:SetPoint("TOPLEFT", pvCanvas, "TOPLEFT", (col - 1) * tileW, -(row - 1) * tileH)
+								t:SetTexture(fileID, nil, nil, "TRILINEAR")
+								t:Show()
+							end
+						end
+					end
+
+					-- Center the city in the preview
+					local viewW, viewH = pvWidth / scale, pvHeight / scale -- Preview size in map units
+					pvCanvas:ClearAllPoints()
+					pvCanvas:SetPoint("TOPLEFT", pv, "TOPLEFT", (viewW - layerW) / 2, -(viewH - layerH) / 2)
+					UpdatePreviewIcons()
+				end
+
+				-- Draw the preview map the first time it's shown (it doesn't change after that)
+				local pvDrawn
+				pv:SetScript("OnShow", function()
+					if not pvDrawn then
+						UpdatePreviewMap()
+						pvDrawn = true
+					end
+					UpdatePreviewOpacity()
+				end)
+
+				-- Slider values, and the preview follows the sliders
+				local function OpacityChanged()
+					LeaMapsCB["BattleMapOpacity"].f:SetFormattedText("%.0f%%", LeaMapsLC["BattleMapOpacity"] * 100)
+					UpdatePreviewOpacity()
+				end
+				local function ArrowChanged()
+					LeaMapsCB["BattlePlayerArrowSize"].f:SetFormattedText("%.0f%%", LeaMapsLC["BattlePlayerArrowSize"] / 12 * 100)
+					UpdatePreviewIcons()
+				end
+				local function IconsChanged()
+					LeaMapsCB["BattleGroupIconSize"].f:SetFormattedText("%.0f%%", LeaMapsLC["BattleGroupIconSize"] / 8 * 100)
+					UpdatePreviewIcons()
+				end
+				LeaMapsCB["BattleMapOpacity"]:HookScript("OnValueChanged", OpacityChanged)
+				LeaMapsCB["BattlePlayerArrowSize"]:HookScript("OnValueChanged", ArrowChanged)
+				LeaMapsCB["BattleGroupIconSize"]:HookScript("OnValueChanged", IconsChanged)
+				OpacityChanged()
+				ArrowChanged()
+				IconsChanged()
+
 			end
+			SetupBattlePreview()
+		end
 
-			-- Keep the preview map up to date while the panel is showing (only then)
-			local pvTicker
-			pv:SetScript("OnShow", function()
-				UpdatePreviewMap()
-				UpdatePreviewOpacity()
-				if not pvTicker then pvTicker = C_Timer.NewTicker(0.5, UpdatePreviewMap) end
-			end)
-			pv:SetScript("OnHide", function()
-				if pvTicker then pvTicker:Cancel(); pvTicker = nil end
-			end)
+		if LeaMapsLC["EnhanceBattleMap"] == "On" then
 
-			-- Hide battlefield tab button
+		local function SetupBattleMap()
+
+			-- Show teammates (only set if it's off, Blizzard's code reads this setting)
+			if not BattlefieldMapOptions.showPlayers then BattlefieldMapOptions.showPlayers = true end
+
+			-- Hide battlefield tab button (it's shown when the battlefield map addon loads, even if the map isn't, and the hook
+			-- hides it from then on)
+			BattlefieldMapTab:Hide()
 			hooksecurefunc(BattlefieldMapTab, "Show", function() BattlefieldMapTab:Hide() end)
 
 			-- Fix tab frame strata so it matches the battlefield map frame
@@ -6794,9 +7767,13 @@
 			BattlefieldMapFrame:SetDontSavePosition(true)
 			BattlefieldMapFrame:SetClampedToScreen(true)
 
-			-- Set battleifeld map position at startup
-			BattlefieldMapFrame:ClearAllPoints()
-			BattlefieldMapFrame:SetPoint(LeaMapsLC["BattleMapA"], UIParent, LeaMapsLC["BattleMapR"], LeaMapsLC["BattleMapX"], LeaMapsLC["BattleMapY"])
+			-- Function to put the battlefield map at its saved position (used when the option is set up and by the Reset button in
+			-- the Enhance battlefield map panel)
+			LeaMapsLC.SetBattleMapPosition = function()
+				BattlefieldMapFrame:ClearAllPoints()
+				BattlefieldMapFrame:SetPoint(LeaMapsLC["BattleMapA"], UIParent, LeaMapsLC["BattleMapR"], LeaMapsLC["BattleMapX"], LeaMapsLC["BattleMapY"])
+			end
+			LeaMapsLC.SetBattleMapPosition() -- (set when the option is set up)
 
 			-- Unlock battlefield map frame
 			local eFrame = CreateFrame("Frame", nil, BattlefieldMapFrame.ScrollContainer)
@@ -6807,12 +7784,23 @@
 			eFrame:SetAlpha(0)
 			eFrame:EnableMouse(true)
 			eFrame:RegisterForDrag("LeftButton")
+
+			-- Function to check if the battlefield map can't be moved now (in combat if another addon has made it protected)
+			local function BattleMapBlocked()
+				return InCombatLockdown() and BattlefieldMapFrame:IsProtected()
+			end
+
+			-- Move the battlefield map by dragging its border (not while it can't be moved)
+			local battleMoving
 			eFrame:SetScript("OnMouseDown", function()
-				if LeaMapsLC["UnlockBattlefield"] == "On" then
+				if LeaMapsLC["UnlockBattlefield"] == "On" and not BattleMapBlocked() then
+					battleMoving = true
 					BattlefieldMapFrame:StartMoving()
 				end
 			end)
 			eFrame:SetScript("OnMouseUp", function()
+				if not battleMoving then return end
+				battleMoving = nil
 				-- Save frame positions
 				BattlefieldMapFrame:StopMovingOrSizing()
 				LeaMapsLC["BattleMapA"], void, LeaMapsLC["BattleMapR"], LeaMapsLC["BattleMapX"], LeaMapsLC["BattleMapY"] = BattlefieldMapFrame:GetPoint()
@@ -6820,6 +7808,7 @@
 				BattlefieldMapFrame:ClearAllPoints()
 				BattlefieldMapFrame:SetPoint(LeaMapsLC["BattleMapA"], UIParent, LeaMapsLC["BattleMapR"], LeaMapsLC["BattleMapX"], LeaMapsLC["BattleMapY"])
 			end)
+			eFrame:SetScript("OnHide", function(frame) frame:GetScript("OnMouseUp")(frame) end) -- (stop moving if the map is closed or unlocked while it's being moved)
 
 			-- Enable unlock border only when unlock is enabled
 			local function SetUnlockBorder()
@@ -6830,126 +7819,83 @@
 				end
 			end
 
-			-- Set unlock border when option is clicked and on startup
+			-- Set unlock border when option is clicked and when the option is set up
 			LeaMapsCB["UnlockBattlefield"]:HookScript("OnClick", SetUnlockBorder)
 			SetUnlockBorder()
-
-			-- Toggle battlefield map frame with configuration panel
-			battleFrame:HookScript("OnShow", function()
-				if BattlefieldMapFrame:IsShown() then LeaMapsLC.BFMapWasShown = true else LeaMapsLC.BFMapWasShown = false end
-				BattlefieldMapFrame:Show()
-			end)
-			battleFrame:HookScript("OnHide", function()
-				if not LeaMapsLC.BFMapWasShown then BattlefieldMapFrame:Hide() end
-			end)
 
 			----------------------------------------------------------------------
 			-- Map opacity
 			----------------------------------------------------------------------
 
 			local function DoMapOpacity()
-				LeaMapsCB["BattleMapOpacity"].f:SetFormattedText("%.0f%%", LeaMapsLC["BattleMapOpacity"] * 100)
 				BattlefieldMapOptions.opacity = 1 - LeaMapsLC["BattleMapOpacity"]
 				BattlefieldMapFrame:RefreshAlpha()
-				UpdatePreviewOpacity()
 			end
 
-			-- Set opacity when slider is changed and on startup
+			-- Set opacity when slider is changed and when the option is set up
 			LeaMapsCB["BattleMapOpacity"]:HookScript("OnValueChanged", DoMapOpacity)
 			DoMapOpacity()
 
 			----------------------------------------------------------------------
-			-- Player arrow
+			-- Player arrow and group icon sizes
 			----------------------------------------------------------------------
 
-			-- Function to set player arrow size
-			local function SetPlayerArrow()
-				LeaMapsCB["BattlePlayerArrowSize"].f:SetText(LeaMapsLC["BattlePlayerArrowSize"] .. " (" .. string.format("%.0f%%", LeaMapsLC["BattlePlayerArrowSize"] / 12 * 100) .. ")")
-				BattlefieldMapFrame.groupMembersDataProvider:SetUnitPinSize("player", LeaMapsLC["BattlePlayerArrowSize"])
-				BattlefieldMapFrame.groupMembersDataProvider.pin:SynchronizePinSizes()
-				UpdatePreviewIcons()
+			-- The sizes are set on the group pin straight after the map sets its own (a post-hook on the pin's
+			-- SynchronizePinSizes, which runs when the map is shown, resized or zoomed), so nothing is written into the map's
+			-- own size table and the map's code never reads a value from us. Sizes are set for every unit, including ones the
+			-- map is hiding, so they're right if the map shows them again.
+			local bfProvider = BattlefieldMapFrame.groupMembersDataProvider
+			local bfPin = bfProvider and bfProvider.pin
+			local function ApplyBattleSizes()
+				if not bfPin then return end
+				local scale = bfPin:GetMap():GetCanvasScale()
+				if not scale or scale <= 0 or (issecretvalue and issecretvalue(scale)) then return end
+				bfPin:SetPinSize("player", LeaMapsLC["BattlePlayerArrowSize"] / scale)
+				bfPin:SetPinSize("party", LeaMapsLC["BattleGroupIconSize"] / scale)
+				bfPin:SetPinSize("raid", LeaMapsLC["BattleGroupIconSize"] / scale)
 			end
+			if bfPin then hooksecurefunc(bfPin, "SynchronizePinSizes", ApplyBattleSizes) end
 
-			-- Set player arrow when option is changed and on startup
-			LeaMapsCB["BattlePlayerArrowSize"]:HookScript("OnValueChanged", SetPlayerArrow)
-			SetPlayerArrow()
+			-- Set the sizes when the sliders are changed and when the option is set up
+			LeaMapsCB["BattlePlayerArrowSize"]:HookScript("OnValueChanged", ApplyBattleSizes)
+			LeaMapsCB["BattleGroupIconSize"]:HookScript("OnValueChanged", ApplyBattleSizes)
+			ApplyBattleSizes()
 
-			----------------------------------------------------------------------
-			-- Group icons
-			----------------------------------------------------------------------
+		end
 
-			-- Function to set group icons
-			local function FixGroupPin()
-
-				-- Icons should be under the player arrow
-				BattlefieldMapFrame.groupMembersDataProvider.pin.SetAppearanceField("party", "sublevel", 0)
-				BattlefieldMapFrame.groupMembersDataProvider.pin.SetAppearanceField("raid", "sublevel", 0)
-
-				-- Icon size
-				BattlefieldMapFrame.groupMembersDataProvider:SetUnitPinSize("party", LeaMapsLC["BattleGroupIconSize"])
-				BattlefieldMapFrame.groupMembersDataProvider:SetUnitPinSize("raid", LeaMapsLC["BattleGroupIconSize"])
-				BattlefieldMapFrame.groupMembersDataProvider.pin:SynchronizePinSizes()
-
-			end
-
-			-- Function to refresh size slider and update battlefield map
-			local function SetIconSize()
-				LeaMapsCB["BattleGroupIconSize"].f:SetText(LeaMapsLC["BattleGroupIconSize"] .. " (" .. string.format("%.0f%%", LeaMapsLC["BattleGroupIconSize"] / 8 * 100) .. ")")
-				FixGroupPin()
-				UpdatePreviewIcons()
-			end
-
-			-- Set group icons when option is changed and on startup
-			LeaMapsCB["BattleGroupIconSize"]:HookScript("OnValueChanged", SetIconSize)
-			SetIconSize()
-
-			----------------------------------------------------------------------
-			-- Rest of configuration panel
-			----------------------------------------------------------------------
-
-			-- Back to Main Menu button click
-			battleFrame.b:HookScript("OnClick", function()
-				battleFrame:Hide()
-				LeaMapsLC["PageF"]:Show()
-			end)
-
-			-- Reset button click
-			battleFrame.r:HookScript("OnClick", function()
-				LeaMapsLC["UnlockBattlefield"] = "On"
-				LeaMapsLC["BattleGroupIconSize"] = 8
-				LeaMapsLC["BattlePlayerArrowSize"] = 12
-				LeaMapsLC["BattleMapOpacity"] = 1
-				LeaMapsLC["BattleMapA"], LeaMapsLC["BattleMapR"], LeaMapsLC["BattleMapX"], LeaMapsLC["BattleMapY"] = "BOTTOMRIGHT", "BOTTOMRIGHT", -47, 83
-				BattlefieldMapFrame:ClearAllPoints()
-				BattlefieldMapFrame:SetPoint(LeaMapsLC["BattleMapA"], UIParent, LeaMapsLC["BattleMapR"], LeaMapsLC["BattleMapX"], LeaMapsLC["BattleMapY"])
-				SetIconSize()
-				SetPlayerArrow()
-				DoMapOpacity()
-				SetUnlockBorder()
-				battleFrame:Hide(); battleFrame:Show()
-			end)
-
-			-- Show configuration panel when configuration button is clicked
-			LeaMapsCB["EnhanceBattleMapBtn"]:HookScript("OnClick", function()
-				if IsShiftKeyDown() and IsControlKeyDown() then
-					-- Preset profile
-					LeaMapsLC["UnlockBattlefield"] = "On"
-					LeaMapsLC["BattleGroupIconSize"] = 8
-					LeaMapsLC["BattlePlayerArrowSize"] = 12
-					LeaMapsLC["BattleMapOpacity"] = 1
-					LeaMapsLC["BattleMapA"], LeaMapsLC["BattleMapR"], LeaMapsLC["BattleMapX"], LeaMapsLC["BattleMapY"] = "BOTTOMRIGHT", "BOTTOMRIGHT", -47, 83
-					BattlefieldMapFrame:ClearAllPoints()
-					BattlefieldMapFrame:SetPoint(LeaMapsLC["BattleMapA"], UIParent, LeaMapsLC["BattleMapR"], LeaMapsLC["BattleMapX"], LeaMapsLC["BattleMapY"])
-					SetIconSize()
-					SetPlayerArrow()
-					DoMapOpacity()
-					SetUnlockBorder()
-					if battleFrame:IsShown() then battleFrame:Hide(); battleFrame:Show(); end
-				else
-					battleFrame:Show()
-					LeaMapsLC["PageF"]:Hide()
+		-- Set up the option (after combat if the battlefield map is loaded in combat)
+		local battleSetUp, battleCombatFrame
+		local function StartBattleMap()
+			if battleSetUp or not BattlefieldMapFrame or not BattlefieldMapTab or not BattlefieldMapOptions then return end
+			if InCombatLockdown() then
+				if not battleCombatFrame then
+					battleCombatFrame = CreateFrame("Frame")
+					battleCombatFrame:SetScript("OnEvent", function(self)
+						self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+						StartBattleMap()
+					end)
 				end
+				battleCombatFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+				return
+			end
+			battleSetUp = true
+			SetupBattleMap()
+		end
+
+		if C_AddOns.IsAddOnLoaded("Blizzard_BattlefieldMap") then
+			StartBattleMap()
+		else
+			-- Wait for the game to load the battlefield map addon
+			local battleLoadFrame = CreateFrame("Frame")
+			battleLoadFrame:RegisterEvent("ADDON_LOADED")
+			battleLoadFrame:SetScript("OnEvent", function(self, event, name)
+				if name ~= "Blizzard_BattlefieldMap" then return end
+				self:UnregisterEvent("ADDON_LOADED")
+				-- The battlefield map sets its saved settings to its defaults when they don't exist yet (in its own
+				-- ADDON_LOADED), so wait until the next frame if they don't exist yet
+				if BattlefieldMapOptions then StartBattleMap() else C_Timer.After(0, StartBattleMap) end
 			end)
+		end
 
 		end
 
@@ -6957,45 +7903,97 @@
 		-- Hide town and city icons
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["HideTownCity"] == "On" then
-			hooksecurefunc(BaseMapPoiPinMixin, "OnAcquired", function(self)
-				local wmapID = WorldMapFrame.mapID
-				if wmapID then
-					local minfo = C_Map.GetMapInfo(wmapID)
-					if minfo then
-						local mType = minfo.mapType
-						if mType then
-							if mType == 1 or mType == 2 then
-								-- Map type is world or continent
-								if self.Texture and self.Texture:GetTexture() == 136441 then
-									local a, b, c, d, e, f, g, h = self.Texture:GetTexCoord()
-									if a == 0.35546875 and b == 0.001953125 and c == 0.35546875 and d == 0.03515625 and e == 0.421875 and f == 0.001953125 and g == 0.421875 and h == 0.03515625 then
-										-- Hide home icons
-										self:Hide()
-									elseif a == 0.28515625 and b == 0.107421875 and c == 0.28515625 and d == 0.140625 and e == 0.3515625 and f == 0.107421875 and g == 0.3515625 and h == 0.140625 then
-										-- Hide faction icons
-										self:Hide()
-										-- Hide city icons
-									elseif a == 0.42578125 and b == 0.107421875 and c == 0.42578125 and d == 0.140625 and e == 0.4921875 and f == 0.107421875 and g == 0.4921875 and h == 0.140625 then
-										self:Hide()
-									end
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupTownCity only runs once). While the option is off, the hook does nothing, and turning it off shows
+		-- the icons that it hid.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, hooks, events or timers), apart from the checkbox click hook at the end. Anything new goes in
+		-- SetupTownCity, not at the top level of this section.
+		local townCityHidden -- Pins hidden by the option, keyed by pin (set when the option is first set up)
+
+		-- Function to check whether a pin is a town or city icon on a world or continent map
+		local function IsTownCityPin(pin)
+			local wmapID = WorldMapFrame.mapID
+			if not wmapID then return end
+			local minfo = C_Map.GetMapInfo(wmapID)
+			if not minfo then return end
+			local mType = minfo.mapType
+			if mType == 1 or mType == 2 then
+				-- Map type is world or continent
+				if pin.Texture and pin.Texture:GetTexture() == 136441 then
+					local a, b, c, d, e, f, g, h = pin.Texture:GetTexCoord()
+					if a == 0.35546875 and b == 0.001953125 and c == 0.35546875 and d == 0.03515625 and e == 0.421875 and f == 0.001953125 and g == 0.421875 and h == 0.03515625 then
+						-- Home icons
+						return true
+					elseif a == 0.28515625 and b == 0.107421875 and c == 0.28515625 and d == 0.140625 and e == 0.3515625 and f == 0.107421875 and g == 0.3515625 and h == 0.140625 then
+						-- Faction icons
+						return true
+					elseif a == 0.42578125 and b == 0.107421875 and c == 0.42578125 and d == 0.140625 and e == 0.4921875 and f == 0.107421875 and g == 0.4921875 and h == 0.140625 then
+						-- City icons
+						return true
+					end
+				end
+			end
+		end
+
+		-- Function to hide a pin if it's a town or city icon (only while the option is on, protected pins are never changed)
+		local function CheckTownCityPin(pin)
+			if LeaMapsLC["HideTownCity"] == "On" and not pin:IsProtected() and IsTownCityPin(pin) then
+				pin:Hide()
+				townCityHidden[pin] = true
+			else
+				townCityHidden[pin] = nil
+			end
+		end
+
+		local function SetupTownCity()
+			townCityHidden = setmetatable({}, {__mode = "k"})
+			hooksecurefunc(BaseMapPoiPinMixin, "OnAcquired", CheckTownCityPin)
+		end
+
+		-- Function to apply the option to the icons that are showing now (on: hide town and city icons, off: show the
+		-- icons that the option hid)
+		local function SetTownCityState()
+			for void, map in ipairs({WorldMapFrame, BattlefieldMapFrame}) do
+				if map.pinPools then
+					for void, pool in pairs(map.pinPools) do
+						for pin in pool:EnumerateActive() do
+							if pin.GetPoiInfo then
+								if LeaMapsLC["HideTownCity"] == "On" then
+									if pin:IsShown() then CheckTownCityPin(pin) end
+								elseif townCityHidden[pin] then
+									townCityHidden[pin] = nil
+									if not pin:IsProtected() then pin:Show() end
 								end
 							end
 						end
 					end
 				end
-			end)
+			end
 		end
+
+		-- Set up the option at login if it's on and when the option is clicked
+		local function UpdateTownCity()
+			if LeaMapsLC["HideTownCity"] == "On" and not townCityHidden and InCombatLockdown() then LeaMapsLC:AfterCombat(UpdateTownCity) return end -- (set up after combat)
+			if LeaMapsLC["HideTownCity"] == "On" and not townCityHidden then SetupTownCity() end
+			if townCityHidden then SetTownCityState() end
+		end
+		if LeaMapsLC["HideTownCity"] == "On" then UpdateTownCity() end
+		LeaMapsCB["HideTownCity"]:HookScript("OnClick", UpdateTownCity)
 
 		----------------------------------------------------------------------
 		-- Show coordinates
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["ShowCoords"] == "On" then
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupCoords only runs once). Turning it off hides the coordinates bar, puts the game's coordinates
+		-- back where they were (parent, position, frame level and font) and turns the game's coordinates off.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, hooks, events, timers, CVar changes or changes to the game's coordinates), apart from the
+		-- checkbox click hook at the end. Anything new goes in SetupCoords, not at the top level of this section.
+		local SetCoordsState -- Function to apply the option state (set when the option is first set up)
 
-			-- Enable built-in coordinates
-			SetCVar("worldMapShowPlayerCoords", "1")
-			SetCVar("worldMapShowCursorCoords", "1")
+		local function SetupCoords()
 
 			local function FindCoordsPanel()
 				for void, frame in ipairs(WorldMapFrame.overlayFrames) do
@@ -7006,25 +8004,18 @@
 			end
 
 			local coords = FindCoordsPanel()
+			if not coords then return end
 			local canvas = WorldMapFrame:GetCanvasContainer()
+			local coordFrames = {coords.PlayerCoords, coords.CursorCoords, coords.CrosshairCoords}
 
-			coords.PlayerCoords:SetParent(canvas)
-			coords.PlayerCoords:ClearAllPoints()
-			coords.PlayerCoords:SetPoint("BOTTOMLEFT", canvas, "BOTTOMLEFT", 40, 2)
-			coords.PlayerCoords.Label:SetFont(coords.PlayerCoords.Label:GetFont(), 14, "OUTLINE")
-			coords.PlayerCoords:SetFrameLevel(10)
-
-			coords.CursorCoords:SetParent(canvas)
-			coords.CursorCoords:ClearAllPoints()
-			coords.CursorCoords:SetPoint("BOTTOMRIGHT", canvas, "BOTTOMRIGHT", -80, 2)
-			coords.CursorCoords.Label:SetFont(coords.CursorCoords.Label:GetFont(), 14, "OUTLINE")
-			coords.CursorCoords:SetFrameLevel(10)
-
-			coords.CrosshairCoords:SetParent(canvas)
-			coords.CrosshairCoords:ClearAllPoints()
-			coords.CrosshairCoords:SetPoint("BOTTOM", canvas, "BOTTOM", -32, 2)
-			coords.CrosshairCoords.Label:SetFont(coords.CrosshairCoords.Label:GetFont(), 14, "OUTLINE")
-			coords.CrosshairCoords:SetFrameLevel(10)
+			-- Keep the game's coordinates settings (parent, position, frame level and font) so they can be put back when the
+			-- option is turned off
+			local saved = {}
+			for void, frame in ipairs(coordFrames) do
+				local points = {}
+				for i = 1, frame:GetNumPoints() do points[i] = {frame:GetPoint(i)} end
+				saved[frame] = {parent = frame:GetParent(), points = points, level = frame:GetFrameLevel(), font = {frame.Label:GetFont()}}
+			end
 
 			-- Create background frame
 			local cFrame = CreateFrame("FRAME", nil, WorldMapFrame.ScrollContainer)
@@ -7041,6 +8032,34 @@
 			cFrame.t:SetTexture("Interface\\ChatFrame\\ChatFrameBackground")
 			cFrame.t:SetVertexColor(0, 0, 0, 0.5)
 
+			-- Function to place the game's coordinates on the map (Blizzard's map frame) and set their font
+			local function PlaceOnCanvas()
+				local function Place(frame, point, x)
+					frame:SetParent(canvas)
+					frame:ClearAllPoints()
+					frame:SetPoint(point, canvas, point, x, 2)
+					frame.Label:SetFont(saved[frame].font[1], 14, "OUTLINE")
+					frame:SetFrameLevel(10)
+				end
+				Place(coords.PlayerCoords, "BOTTOMLEFT", 40)
+				Place(coords.CursorCoords, "BOTTOMRIGHT", -80)
+				Place(coords.CrosshairCoords, "BOTTOM", -32)
+			end
+
+			-- Function to put the game's coordinates back where they were
+			local function RestoreCoords()
+				for void, frame in ipairs(coordFrames) do
+					local s = saved[frame]
+					frame:SetParent(s.parent)
+					frame:ClearAllPoints()
+					for i = 1, #s.points do frame:SetPoint(unpack(s.points[i])) end
+					frame:SetFrameLevel(s.level)
+					frame.Label:SetFont(unpack(s.font))
+				end
+			end
+
+			local FitBar -- Blizzard's map frame only (defined below)
+
 			-- Simple map frame: the coordinates sit in a footer under the map (so the bar does not cover anything on the
 			-- map), the same width as the title bar and colored by the map theme (the footer is placed in SetPixelEdges)
 			if ApplyMapTheme then
@@ -7051,9 +8070,6 @@
 				cFrame:SetFrameLevel(mapTheme.titleBar:GetFrameLevel())
 				cFrame.t:SetTexture("Interface\\Buttons\\WHITE8X8")
 				cFrame.t:SetVertexColor(1, 1, 1, 1)
-				mapTheme.footerFrame = cFrame
-				mapTheme.footer = cFrame.back
-				mapTheme.footerTexture = cFrame.t
 
 				-- Function to move the coordinates into the footer (same places along the map as before, in the footer which
 				-- is under the map, or inside the bottom of the map when the map is maximised)
@@ -7070,14 +8086,11 @@
 					MoveCoords(coords.CursorCoords, "TOPRIGHT", "BOTTOMRIGHT", -80, y)
 					MoveCoords(coords.CrosshairCoords, "TOP", "BOTTOM", -32, y)
 				end
-				mapTheme.PlaceCoords(false)
-
-				ApplyMapTheme()
-				LeaMapsLC.RefreshMapLines()
 			else
 				-- Blizzard's map frame: the bar stops short of the quest log toggle button in the bottom right corner of the
 				-- map, so the button isn't covered and can be clicked (the button is only looked at, never changed)
-				local function FitBar()
+				FitBar = function()
+					if LeaMapsLC["ShowCoords"] ~= "On" then return end
 					local toggle = WorldMapFrame.SidePanelToggle
 					if not toggle then
 						for void, frame in ipairs(WorldMapFrame.overlayFrames or {}) do
@@ -7093,19 +8106,9 @@
 					cFrame:SetPoint("BOTTOMLEFT", 0, 0)
 					cFrame:SetPoint("BOTTOMRIGHT", -gap, 0)
 				end
-				FitBar()
 				WorldMapFrame:HookScript("OnShow", FitBar)
 				WorldMapFrame.ScrollContainer:HookScript("OnSizeChanged", FitBar)
 			end
-
-			-- Disable coordinates if option is turned off
-			cFrame:RegisterEvent("PLAYER_LOGOUT")
-			cFrame:SetScript("OnEvent", function()
-				if LeaMapsLC["ShowCoords"] == "Off" then
-					SetCVar("worldMapShowPlayerCoords", "0")
-					SetCVar("worldMapShowCursorCoords", "0")
-				end
-			end)
 
 			-- Create configuration panel
 			local cPanel = LeaMapsLC:CreatePanel("Show coordinates", "cPanel")
@@ -7123,7 +8126,7 @@
 				end
 			end
 
-			-- Set coordinates settings when options are clicked and on startup
+			-- Set coordinates settings when options are clicked and when the option is set up
 			LeaMapsCB["CoordsBackground"]:HookScript("OnClick", SetCoordFunc)
 			SetCoordFunc()
 
@@ -7140,7 +8143,7 @@
 				cPanel:Hide(); cPanel:Show()
 			end)
 
-			-- Show scale panel when configuration button is clicked
+			-- Show configuration panel when configuration button is clicked
 			LeaMapsCB["ShowCoordsBtn"]:HookScript("OnClick", function()
 				if IsShiftKeyDown() and IsControlKeyDown() then
 					-- Preset profile
@@ -7153,39 +8156,105 @@
 				end
 			end)
 
+			-- Function to apply the option state (returns false if the map frame can't be changed now)
+			SetCoordsState = function()
+				if not LeaMapsLC:CanChangeMap() then return false end
+				if LeaMapsLC["ShowCoords"] == "On" then
+					-- Turn on the game's coordinates and show them in the bar
+					SetCVar("worldMapShowPlayerCoords", "1")
+					SetCVar("worldMapShowCursorCoords", "1")
+					PlaceOnCanvas()
+					if ApplyMapTheme then
+						-- The footer is part of the simple map frame layout and is colored by the map theme (set before the bar is
+						-- shown, the footer's show script uses it)
+						mapTheme.footerFrame = cFrame
+						mapTheme.footer = cFrame.back
+						mapTheme.footerTexture = cFrame.t
+						cFrame:Show()
+						mapTheme.PlaceCoords(false)
+						ApplyMapTheme()
+						LeaMapsLC.RefreshMapLines()
+					else
+						cFrame:Show()
+						FitBar()
+					end
+				else
+					-- Hide the bar, put the game's coordinates back and turn them off
+					cFrame:Hide()
+					if ApplyMapTheme then
+						mapTheme.footerFrame, mapTheme.footer, mapTheme.footerTexture = nil, nil, nil
+						LeaMapsLC.RefreshMapLines()
+					end
+					RestoreCoords()
+					SetCVar("worldMapShowPlayerCoords", "0")
+					SetCVar("worldMapShowCursorCoords", "0")
+				end
+				return true
+			end
+
 		end
+
+		-- Function to set up the option if needed and apply its state. If the map frame can't be changed now (another addon
+		-- made it protected and combat has started), it's done when it can be changed again.
+		local coordsPending, coordsWaiting
+		local function UpdateCoords()
+			if LeaMapsLC["ShowCoords"] == "On" and not SetCoordsState and LeaMapsLC:CanChangeMap() then SetupCoords() end
+			if SetCoordsState then
+				coordsPending = not SetCoordsState()
+			else
+				coordsPending = LeaMapsLC["ShowCoords"] == "On" and not LeaMapsLC:CanChangeMap() -- Couldn't be set up yet
+			end
+			if coordsPending and not coordsWaiting then
+				coordsWaiting = true
+				LeaMapsLC:AddMapLock(function(lock)
+					if not lock and coordsPending then UpdateCoords() end
+				end)
+			end
+		end
+
+		-- Set up the option at login if it's on and when the option is clicked
+		if LeaMapsLC["ShowCoords"] == "On" then UpdateCoords() end
+		LeaMapsCB["ShowCoords"]:HookScript("OnClick", UpdateCoords)
 
 		----------------------------------------------------------------------
 		-- Unlock map frame
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["UnlockMap"] == "On" then
+		-- The option doesn't need a reload. With the option on, the map can be dragged. With it off, the map stays where it
+		-- was put but can't be dragged (Reset map layout at the bottom left of the panel puts it back in its default position). Nothing
+		-- below is set up at login unless the option is on or the map has been moved. The map position code is set up when
+		-- it's first needed and the code for dragging is set up when the option is first turned on (each only once).
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, hooks, events, timers or changes to the map frame), apart from the checkbox click hook at the
+		-- end and the map position code when the map has been moved (needed to put it where it was left). Anything new
+		-- goes in SetupMapPosition or SetupMapDrag, not at the top level of this section.
 
-			-- Create configuration panel
-			local scaleFrame = LeaMapsLC:CreatePanel("Unlock map frame", "scaleFrame")
+		local SetMapPositionFunc, ClampMapPosition, AnchorMapTopLeft, IsValidMapPoint, MapHasRect -- Map position (set up below)
+		local SetUnlockState -- Function to apply the option state (set when dragging is first set up)
 
-			-- Add controls
-			LeaMapsLC:MakeTx(scaleFrame, "Settings", 16, -72)
-			LeaMapsLC:MakeCB(scaleFrame, "EnableMovement", "Allow frame movement", 16, -92, false, "If checked, you will be able to move the frame by dragging the border.")
+		-- Function to check if the map has been moved (its saved position is not the one Reset map layout sets)
+		local function IsMapMoved()
+			return LeaMapsLC["MapPosA"] ~= "TOPLEFT" or LeaMapsLC["MapPosR"] ~= "TOPLEFT" or LeaMapsLC["MapPosX"] ~= 16 or LeaMapsLC["MapPosY"] ~= -94
+				or LeaMapsLC["MaxMapPosA"] ~= "CENTER" or LeaMapsLC["MaxMapPosR"] ~= "CENTER" or LeaMapsLC["MaxMapPosX"] ~= 0 or LeaMapsLC["MaxMapPosY"] ~= 0
+		end
 
-			----------------------------------------------------------------------
-			-- Allow map frame movement
-			----------------------------------------------------------------------
+		----------------------------------------------------------------------
+		-- Map position
+		----------------------------------------------------------------------
 
-			local SetMapPositionFunc, ClampMapPosition -- Defined below
-			local mapMoving
-			local mapGrab = 20 -- How far outside the visible map border the map can be dragged (same on every side)
-			local topGrips = {} -- Drag areas above the title bar (simple map frame only, turned off with frame movement)
+		local function SetupMapPosition()
+
+			LeaMapsLC.MapPositionSetUp = true -- Used by Reset map layout
 
 			-- Function to check if the map frame has a position on screen (it can be missing or secret)
-			local function MapHasRect()
+			MapHasRect = function()
 				local left = WorldMapFrame:GetLeft()
 				if issecretvalue and issecretvalue(left) then return false end
 				return left ~= nil
 			end
 
 			-- Function to check if map frame position values can be saved (they can be missing or secret)
-			local function IsValidMapPoint(a, r, x, y)
+			IsValidMapPoint = function(a, r, x, y)
 				if issecretvalue and (issecretvalue(a) or issecretvalue(r) or issecretvalue(x) or issecretvalue(y)) then return false end
 				return type(a) == "string" and type(r) == "string" and type(x) == "number" and type(y) == "number"
 			end
@@ -7193,7 +8262,7 @@
 			-- Function to anchor the windowed map frame by its top left corner (like the default UI). The game saves a dragged
 			-- frame from its nearest point (such as the bottom or center) and the map frame gets wider when the quest panel
 			-- is shown, so any other anchor makes the map move when the quest panel is toggled.
-			local function AnchorMapTopLeft()
+			AnchorMapTopLeft = function()
 				if not LeaMapsLC:CanChangeMap() or WorldMapFrame:IsMaximized() then return end
 				local left, top, scale = WorldMapFrame:GetLeft(), WorldMapFrame:GetTop(), WorldMapFrame:GetEffectiveScale()
 				local screenTop, uiScale = UIParent:GetTop(), UIParent:GetEffectiveScale()
@@ -7206,6 +8275,67 @@
 				WorldMapFrame:SetPoint("TOPLEFT", UIParent, "TOPLEFT", x, y)
 				LeaMapsLC["MapPosA"], LeaMapsLC["MapPosR"], LeaMapsLC["MapPosX"], LeaMapsLC["MapPosY"] = "TOPLEFT", "TOPLEFT", x, y
 			end
+
+			-- Function to move the map frame back if too much of it is off the screen. The map can go off any side of the
+			-- screen until about 100 screen pixels of it are left on the screen (if the map is moved off the top,
+			-- the title bar can be off the screen, Reset map layout at the bottom left of the panel brings it back).
+			local mapKeepPixels = 100
+			ClampMapPosition = function()
+				if not LeaMapsLC:CanChangeMap() then return end
+				local left, right, top, bottom = WorldMapFrame:GetLeft(), WorldMapFrame:GetRight(), WorldMapFrame:GetTop(), WorldMapFrame:GetBottom()
+				local scale, uiScale = WorldMapFrame:GetEffectiveScale(), UIParent:GetEffectiveScale()
+				local screenW, screenH = UIParent:GetSize()
+				for void, v in ipairs({left, right, top, bottom, scale, uiScale, screenW, screenH}) do
+					if issecretvalue and issecretvalue(v) then return end -- Can be secret in combat
+				end
+				if not left or not top or not scale or scale <= 0 then return end
+				-- Screen size in map frame units
+				screenW, screenH = screenW * uiScale / scale, screenH * uiScale / scale
+				-- Amount to keep on the screen in map frame units (768 units at scale 1 is the screen height)
+				local physHeight = GetPhysicalScreenSize and select(2, GetPhysicalScreenSize())
+				local keep = 300
+				if physHeight and physHeight > 0 then keep = mapKeepPixels * 768 / physHeight / scale end
+				local width, height = right - left, top - bottom
+				local offX, offY = math.max(0, width - keep), math.max(0, height - keep) -- How far it can go off each side
+				local dx, dy = 0, 0
+				if left < -offX then dx = -offX - left elseif right > screenW + offX then dx = screenW + offX - right end
+				if top > screenH + offY then dy = screenH + offY - top elseif bottom < -offY then dy = -offY - bottom end
+				if dx == 0 and dy == 0 then return end
+				if WorldMapFrame:GetNumPoints() ~= 1 then return end
+				local a, rel, r, x, y = WorldMapFrame:GetPoint()
+				if not IsValidMapPoint(a, r, x, y) then return end
+				WorldMapFrame:SetPoint(a, rel, r, x + dx, y + dy)
+			end
+
+			-- Function to set map position (not while the map frame cannot be changed)
+			SetMapPositionFunc = function()
+				if (LeaMapsLC["UnlockMap"] ~= "On" and not IsMapMoved()) or not LeaMapsLC:CanChangeMap() then return end
+				WorldMapFrame:ClearAllPoints()
+				if not WorldMapFrame:IsMaximized() then
+					WorldMapFrame:SetPoint(LeaMapsLC["MapPosA"], UIParent, LeaMapsLC["MapPosR"], LeaMapsLC["MapPosX"], LeaMapsLC["MapPosY"])
+				else
+					WorldMapFrame:SetPoint(LeaMapsLC["MaxMapPosA"], UIParent, LeaMapsLC["MaxMapPosR"], LeaMapsLC["MaxMapPosX"], LeaMapsLC["MaxMapPosY"])
+				end
+				ClampMapPosition()
+				-- Positions saved before the map was anchored by its top left corner are changed over
+				if LeaMapsLC["MapPosA"] ~= "TOPLEFT" or LeaMapsLC["MapPosR"] ~= "TOPLEFT" then AnchorMapTopLeft() end
+			end
+
+			-- Set map position when map size is toggled, map size is changed and when it's set up
+			hooksecurefunc(WorldMapFrame, "SynchronizeDisplayState", SetMapPositionFunc)
+			hooksecurefunc(WorldMapFrame, "OnFrameSizeChanged", SetMapPositionFunc) -- Needed when maximising the map
+
+		end
+
+		----------------------------------------------------------------------
+		-- Allow map frame movement
+		----------------------------------------------------------------------
+
+		local function SetupMapDrag()
+
+			local mapMoving
+			local mapGrab = 20 -- How far outside the visible map border the map can be dragged (same on every side)
+			local topGrips = {} -- Drag areas above the title bar (simple map frame only, turned off with the option)
 
 			-- The map frame is moved by the addon (not with the game's StartMoving). The game's StartMoving can make the
 			-- map frame jump a long way when dragging starts, so the map frame keeps its own anchor and is moved by the
@@ -7238,7 +8368,7 @@
 
 			-- Function to start moving the map frame (not while the map frame cannot be changed)
 			local function StartMapMove()
-				if mapMoving or LeaMapsLC["EnableMovement"] ~= "On" or not LeaMapsLC:CanChangeMap() then return end
+				if mapMoving or LeaMapsLC["UnlockMap"] ~= "On" or not LeaMapsLC:CanChangeMap() then return end
 				-- Another addon's frames anchored to the map frame can leave it with no position so put the map frame
 				-- back at its saved position
 				if not MapHasRect() or WorldMapFrame:GetNumPoints() ~= 1 then
@@ -7279,11 +8409,12 @@
 				end
 			end
 
-			-- Enable movement
-			WorldMapFrame:SetMovable(true)
+			-- Enable movement (the map frame's movable and clamp settings are kept so they can be put back when the option is
+			-- turned off, SetUnlockState sets them)
+			local wasMovable, wasClamped = WorldMapFrame:IsMovable(), WorldMapFrame:IsClampedToScreen()
 			WorldMapFrame:RegisterForDrag("LeftButton")
-			WorldMapFrame:SetScript("OnDragStart", StartMapMove)
-			WorldMapFrame:SetScript("OnDragStop", StopMapMove)
+			WorldMapFrame:HookScript("OnDragStart", StartMapMove)
+			WorldMapFrame:HookScript("OnDragStop", StopMapMove)
 
 			-- Stop moving the map frame when combat starts (combat lockdown starts after this event and another addon
 			-- may make the map frame protected during it)
@@ -7293,10 +8424,9 @@
 
 			-- Allow map to be moved by the title bar (needed for simple map frame)
 			if LeaMapsCB["MapTitleFrame"] then
-				LeaMapsCB["MapTitleFrame"]:EnableMouse(true)
-				LeaMapsCB["MapTitleFrame"]:RegisterForDrag("LeftButton")
-				LeaMapsCB["MapTitleFrame"]:SetScript("OnDragStart", WorldMapFrame:GetScript("OnDragStart"))
-				LeaMapsCB["MapTitleFrame"]:SetScript("OnDragStop", WorldMapFrame:GetScript("OnDragStop"))
+				LeaMapsCB["MapTitleFrame"]:RegisterForDrag("LeftButton") -- (it takes the mouse while the option is on, see SetUnlockState)
+				LeaMapsCB["MapTitleFrame"]:SetScript("OnDragStart", StartMapMove)
+				LeaMapsCB["MapTitleFrame"]:SetScript("OnDragStop", StopMapMove)
 				-- Allow map to be moved by the space above the title bar (the quest log covers the map frame there so it
 				-- would not get the click). It goes up to the same height as the clickable area of the map frame (mapGrab
 				-- above the border, see SetMapHitRect) so the top is as easy to grab as the other sides. The main part
@@ -7319,68 +8449,18 @@
 				MakeTopGrip("TOPRIGHT", -70, "TOPRIGHT", mapGrab, 4) -- Above the title bar buttons and the top right corner
 			end
 
-			-- The game's clamp to screen is not used. Its single clamp area cannot let the map go far off the top and far
-			-- off the bottom at the same time (when it is set up to, the map jumps when it is clicked and gets stuck), so the
-			-- map can be dragged freely and is moved back on the screen when it is dropped (see ClampMapPosition).
-			WorldMapFrame:SetClampedToScreen(false)
-
-			-- Function to move the map frame back if too much of it is off the screen. The map can go off any side of the
-			-- screen until about 100 screen pixels of it are left on the screen (if the map is moved off the top,
-			-- the title bar can be off the screen, Reset in the configuration panel brings it back).
-			local mapKeepPixels = 100
-			ClampMapPosition = function()
-				if not LeaMapsLC:CanChangeMap() then return end
-				local left, right, top, bottom = WorldMapFrame:GetLeft(), WorldMapFrame:GetRight(), WorldMapFrame:GetTop(), WorldMapFrame:GetBottom()
-				local scale, uiScale = WorldMapFrame:GetEffectiveScale(), UIParent:GetEffectiveScale()
-				local screenW, screenH = UIParent:GetSize()
-				for void, v in ipairs({left, right, top, bottom, scale, uiScale, screenW, screenH}) do
-					if issecretvalue and issecretvalue(v) then return end -- Can be secret in combat
-				end
-				if not left or not top or not scale or scale <= 0 then return end
-				-- Screen size in map frame units
-				screenW, screenH = screenW * uiScale / scale, screenH * uiScale / scale
-				-- Amount to keep on the screen in map frame units (768 units at scale 1 is the screen height)
-				local physHeight = GetPhysicalScreenSize and select(2, GetPhysicalScreenSize())
-				local keep = 300
-				if physHeight and physHeight > 0 then keep = mapKeepPixels * 768 / physHeight / scale end
-				local width, height = right - left, top - bottom
-				local offX, offY = math.max(0, width - keep), math.max(0, height - keep) -- How far it can go off each side
-				local dx, dy = 0, 0
-				if left < -offX then dx = -offX - left elseif right > screenW + offX then dx = screenW + offX - right end
-				if top > screenH + offY then dy = screenH + offY - top elseif bottom < -offY then dy = -offY - bottom end
-				if dx == 0 and dy == 0 then return end
-				if WorldMapFrame:GetNumPoints() ~= 1 then return end
-				local a, rel, r, x, y = WorldMapFrame:GetPoint()
-				if not IsValidMapPoint(a, r, x, y) then return end
-				WorldMapFrame:SetPoint(a, rel, r, x + dx, y + dy)
-			end
-
-			-- Function to set map position (not while the map frame cannot be changed)
-			SetMapPositionFunc = function()
-				if not LeaMapsLC:CanChangeMap() then return end
-				WorldMapFrame:ClearAllPoints()
-				if not WorldMapFrame:IsMaximized() then
-					WorldMapFrame:SetPoint(LeaMapsLC["MapPosA"], UIParent, LeaMapsLC["MapPosR"], LeaMapsLC["MapPosX"], LeaMapsLC["MapPosY"])
-				else
-					WorldMapFrame:SetPoint(LeaMapsLC["MaxMapPosA"], UIParent, LeaMapsLC["MaxMapPosR"], LeaMapsLC["MaxMapPosX"], LeaMapsLC["MaxMapPosY"])
-				end
-				ClampMapPosition()
-				-- Positions saved before the map was anchored by its top left corner are changed over
-				if LeaMapsLC["MapPosA"] ~= "TOPLEFT" or LeaMapsLC["MapPosR"] ~= "TOPLEFT" then AnchorMapTopLeft() end
-			end
-
-			-- Set map position when map size is toggled, map size is changed and on startup
-			hooksecurefunc(WorldMapFrame, "SynchronizeDisplayState", SetMapPositionFunc)
-			hooksecurefunc(WorldMapFrame, "OnFrameSizeChanged", SetMapPositionFunc) -- Needed when maximising the map
-			SetMapPositionFunc()
+			-- The game's clamp to screen is not used while the option is on. Its single clamp area cannot let the map go far
+			-- off the top and far off the bottom at the same time (when it is set up to, the map jumps when it is clicked and
+			-- gets stuck), so the map can be dragged freely and is moved back on the screen when it is dropped (see
+			-- ClampMapPosition). It's turned off in SetUnlockState.
 
 			-- Function to set map movement clickable area (not while the map frame cannot be changed)
 			local function SetMapHitRect()
 				if not LeaMapsLC:CanChangeMap() then return end
-				-- With frame movement on, the clickable area goes mapGrab past the visible border on every side. With it
-				-- off, there is no clickable space outside the visible border and the drag areas above the title bar are
-				-- turned off. With the default map frame the border is the map frame.
-				local moving = LeaMapsLC["EnableMovement"] == "On"
+				-- With the option on, the clickable area goes mapGrab past the visible border on every side. With it off,
+				-- there is no clickable space outside the visible border (the same as without the option) and the drag areas
+				-- above the title bar are turned off. With the default map frame the border is the map frame.
+				local moving = LeaMapsLC["UnlockMap"] == "On"
 				local grab = moving and mapGrab or 0
 				local left, right, top, bottom
 				if mapTheme.GetBorderInsets then left, right, top, bottom = mapTheme.GetBorderInsets(grab) end
@@ -7406,58 +8486,129 @@
 				end
 			end
 
-			-- Set map movement clickable area on startup, when setting is changed and when the map layout changes
-			RefreshMapHitRect()
+			-- Set map movement clickable area when the map layout changes
 			LeaMapsLC.SetMapHitRect = RefreshMapHitRect -- Used by the simple map frame when the border or footer moves
-			LeaMapsCB["EnableMovement"]:HookScript("OnClick", RefreshMapHitRect)
 
-			-- Lock map movement controls while the map frame cannot be changed
-			LeaMapsLC:AddMapLock(function(lock)
-				LeaMapsLC:LockItem(LeaMapsCB["EnableMovement"], lock)
-				LeaMapsLC:LockItem(scaleFrame.r, lock)
-			end)
+			-- Function to apply the option state (returns false if the map frame can't be changed now)
+			SetUnlockState = function()
+				if not LeaMapsLC:CanChangeMap() then return false end
+				local on = LeaMapsLC["UnlockMap"] == "On"
+				if not on then StopMapMove() end
+				WorldMapFrame:SetMovable(on or wasMovable)
+				WorldMapFrame:SetClampedToScreen(not on and wasClamped)
+				if LeaMapsCB["MapTitleFrame"] then LeaMapsCB["MapTitleFrame"]:EnableMouse(on) end
+				RefreshMapHitRect() -- (the map position is set by UpdateUnlockMap straight after this)
+				return true
+			end
 
-			----------------------------------------------------------------------
-			-- Panel button handlers
-			----------------------------------------------------------------------
+		end
 
-			-- Back to Main Menu button click
-			scaleFrame.b:HookScript("OnClick", function()
-				scaleFrame:Hide()
-				LeaMapsLC["PageF"]:Show()
-			end)
+		----------------------------------------------------------------------
+		-- Apply the option
+		----------------------------------------------------------------------
 
-			-- Reset button click
-			scaleFrame.r:HookScript("OnClick", function()
-				if not LeaMapsLC:CanChangeMap() then return end
-				-- Reset map position
-				LeaMapsLC["EnableMovement"] = "On"
-				LeaMapsLC["MapPosA"], LeaMapsLC["MapPosR"], LeaMapsLC["MapPosX"], LeaMapsLC["MapPosY"] = "TOPLEFT", "TOPLEFT", 16, -94
-				LeaMapsLC["MaxMapPosA"], LeaMapsLC["MaxMapPosR"], LeaMapsLC["MaxMapPosX"], LeaMapsLC["MaxMapPosY"] = "CENTER", "CENTER", 0, 0
-				WorldMapFrame:ClearAllPoints()
-				if WorldMapFrame:IsMaximized() then
-					WorldMapFrame:SetPoint(LeaMapsLC["MaxMapPosA"], UIParent, LeaMapsLC["MaxMapPosR"], LeaMapsLC["MaxMapPosX"], LeaMapsLC["MaxMapPosY"])
-				else
-					WorldMapFrame:SetPoint(LeaMapsLC["MapPosA"], UIParent, LeaMapsLC["MapPosR"], LeaMapsLC["MapPosX"], LeaMapsLC["MapPosY"])
+		-- Function to set up what's needed and apply the option state. If the map frame can't be changed now (another
+		-- addon made it protected and combat has started), it's done when it can be changed again.
+		local unlockPending, unlockWaiting
+		local function UpdateUnlockMap()
+			if not LeaMapsLC:CanChangeMap() then
+				unlockPending = true
+				if not unlockWaiting then
+					unlockWaiting = true
+					LeaMapsLC:AddMapLock(function(lock)
+						if not lock and unlockPending then UpdateUnlockMap() end
+					end)
 				end
-				-- Refresh panel
-				scaleFrame:Hide(); scaleFrame:Show()
-			end)
+				return
+			end
+			unlockPending = nil
+			local on = LeaMapsLC["UnlockMap"] == "On"
+			if not SetMapPositionFunc and (on or IsMapMoved()) then SetupMapPosition() end
+			if not SetUnlockState and on then SetupMapDrag() end
+			if SetUnlockState then SetUnlockState() end
+			if SetMapPositionFunc then SetMapPositionFunc() end
+		end
 
-			-- Assign file level scope to reset button (needed for Remove map border)
-			LeaMapsCB["UnlockMapPanelResetButton"] = scaleFrame.r
+		-- Set up at login if the option is on or the map has been moved, and when the option is clicked
+		if LeaMapsLC["UnlockMap"] == "On" or IsMapMoved() then UpdateUnlockMap() end
+		LeaMapsCB["UnlockMap"]:HookScript("OnClick", LeaMapsLC:OutOfCombat(UpdateUnlockMap, "UnlockMap"))
 
-			-- Show scale panel when configuration button is clicked
-			LeaMapsCB["UnlockMapBtn"]:HookScript("OnClick", function()
-				if IsShiftKeyDown() and IsControlKeyDown() then
-					-- Preset profile
-					LeaMapsLC["EnableMovement"] = "On"
-					if scaleFrame:IsShown() then scaleFrame:Hide(); scaleFrame:Show(); end
+		----------------------------------------------------------------------
+		-- Auto change zones
+		----------------------------------------------------------------------
+
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupAutoChangeZones only runs once). While the option is off, the hook does nothing and the zone
+		-- events are unregistered.
+		-- The map is never changed by our own code. It's changed with C_Map.OpenWorldMap, which asks the game to open the
+		-- map at a map ID: the game sends its WORLD_MAP_OPEN event and the map's own code changes the map (the map is
+		-- already open, so it's only changed to the new zone, see QuestLogOwnerMixin:HandleUserActionOpenSelf). Nothing
+		-- is done while the map is closed (the game shows the player zone when the map is opened) or if a value is secret.
+		-- C_Map.OpenWorldMap can't be used in combat, so in combat the map is changed when combat ends (if the map is
+		-- still showing the zone you were in before).
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, hooks, events or timers), apart from the checkbox click hook at the end. Anything new goes in
+		-- SetupAutoChangeZones, not at the top level of this section.
+		do
+
+			local zoneEvent, constPlayerZone
+
+			-- Function to get the player zone (nothing if it's missing or secret)
+			local function GetPlayerZone()
+				local zone = C_Map.GetBestMapForUnit("player")
+				if issecretvalue and issecretvalue(zone) then return end
+				return zone
+			end
+
+			-- Function to set up the option (the first time it's turned on)
+			local function SetupAutoChangeZones()
+
+				-- Store the player zone when the map changes
+				hooksecurefunc(WorldMapFrame, "OnMapChanged", function()
+					if LeaMapsLC["AutoChangeZones"] ~= "On" then return end
+					constPlayerZone = GetPlayerZone()
+				end)
+
+				-- If the map was showing the player zone before the zone change, show the new player zone after it (only while
+				-- the map is open)
+				zoneEvent = CreateFrame("FRAME")
+				zoneEvent:SetScript("OnEvent", function()
+					if InCombatLockdown() then return end -- (the player zone from before combat is kept so the map is changed when combat ends)
+					local newPlayerZone = GetPlayerZone()
+					if WorldMapFrame:IsShown() then
+						local newMapID = WorldMapFrame:GetMapID()
+						if issecretvalue and issecretvalue(newMapID) then newMapID = nil end
+						if newMapID and newMapID > 0 and newPlayerZone and newPlayerZone > 0 and constPlayerZone and constPlayerZone > 0 and newMapID == constPlayerZone and newPlayerZone ~= newMapID then
+							if C_Map.MapHasArt(newPlayerZone) then -- (some maps, such as some small indoor areas, have no art to show)
+								C_Map.OpenWorldMap(newPlayerZone)
+							end
+						end
+					end
+					constPlayerZone = newPlayerZone
+				end)
+
+			end
+
+			-- Function to set the option (the zone events only run while the option is on)
+			local function SetAutoChangeZonesState()
+				if LeaMapsLC["AutoChangeZones"] == "On" then
+					constPlayerZone = GetPlayerZone()
+					zoneEvent:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+					zoneEvent:RegisterEvent("ZONE_CHANGED")
+					zoneEvent:RegisterEvent("ZONE_CHANGED_INDOORS")
+					zoneEvent:RegisterEvent("PLAYER_REGEN_ENABLED")
 				else
-					scaleFrame:Show()
-					LeaMapsLC["PageF"]:Hide()
+					zoneEvent:UnregisterAllEvents()
 				end
-			end)
+			end
+
+			-- Set up the option at login if it's on and when the option is clicked
+			local function UpdateAutoChangeZones()
+				if LeaMapsLC["AutoChangeZones"] == "On" and not zoneEvent then SetupAutoChangeZones() end
+				if zoneEvent then SetAutoChangeZonesState() end
+			end
+			if LeaMapsLC["AutoChangeZones"] == "On" then UpdateAutoChangeZones() end
+			LeaMapsCB["AutoChangeZones"]:HookScript("OnClick", UpdateAutoChangeZones)
 
 		end
 
@@ -7474,15 +8625,26 @@
 			end
 		end
 
-		-- Set map fade when option is clicked and on startup
+		-- Set map fade when option is clicked and at login if the option is on (if it's off at login, the game's own map
+		-- fade setting is left alone)
 		LeaMapsCB["NoMapFade"]:HookScript("OnClick", SetMapFade)
-		SetMapFade()
+		if LeaMapsLC["NoMapFade"] == "On" then SetMapFade() end
 
 		----------------------------------------------------------------------
 		-- Set keybindings (no reload required)
 		----------------------------------------------------------------------
 
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupKeybindings only runs once). Turning it off removes the keys. The combat events are only
+		-- registered while the option is on or while the keys are waiting for combat to end.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, buttons, hooks, events or timers), apart from the checkbox click hook at the end. Anything
+		-- new goes in SetupKeybindings, not at the top level of this section.
 		do
+
+		local ApplyKeys -- Function to set or remove the keys (set when the option is first set up)
+
+		local function SetupKeybindings()
 
 			-- Create configuration panel
 			local KeyPanel = LeaMapsLC:CreatePanel("Set keybindings", "KeyPanel")
@@ -7495,7 +8657,7 @@
 				btn:SetScript("OnClick", func)
 			end
 
-			MakeKeyButton("LeaMapsGlobalKeyToggle", function() SlashCmdList["Leatrix_Maps"]("") end)
+			MakeKeyButton("LeaMapsGlobalKeyToggle", function() LeaMapsLC:TogglePanel() end)
 
 			-- Keys (var is the saved setting, button is the button the key clicks)
 			local actions = {
@@ -7513,22 +8675,34 @@
 			local listening -- Index of the row waiting for a key
 			local applyPending = false
 
-			-- Apply the keys
-			local function ApplyKeys()
+			-- Function to register the combat events only while they're needed (while the option is on, and while the keys
+			-- are waiting for combat to end)
+			local function SetKeyEvents()
+				if LeaMapsLC["SetKeybindings"] == "On" or applyPending then
+					KeyPanel:RegisterEvent("PLAYER_REGEN_DISABLED")
+					KeyPanel:RegisterEvent("PLAYER_REGEN_ENABLED")
+				else
+					KeyPanel:UnregisterAllEvents()
+				end
+			end
+
+			-- Apply the keys (in combat, they're set when combat ends)
+			ApplyKeys = function()
 				if InCombatLockdown() then
 					applyPending = true
-					return
-				end
-				applyPending = false
-				ClearOverrideBindings(KeyPanel)
-				if LeaMapsLC["SetKeybindings"] == "On" then
-					for i = 1, #actions do
-						local key = LeaMapsLC[actions[i].var]
-						if key ~= "" then
-							SetOverrideBindingClick(KeyPanel, false, key, actions[i].button, "LeftButton")
+				else
+					applyPending = false
+					ClearOverrideBindings(KeyPanel)
+					if LeaMapsLC["SetKeybindings"] == "On" then
+						for i = 1, #actions do
+							local key = LeaMapsLC[actions[i].var]
+							if key ~= "" then
+								SetOverrideBindingClick(KeyPanel, false, key, actions[i].button, "LeftButton")
+							end
 						end
 					end
 				end
+				SetKeyEvents()
 			end
 
 			-- Show the keys
@@ -7565,7 +8739,8 @@
 
 				local btn = LeaMapsLC:CreateButton("KeyBind" .. i .. "Btn", KeyPanel, "None", "TOPLEFT", x + 136, y + 4, 20, action.tip)
 				btn:SetWidth(120)
-				btn.tiptext = L[action.tip] .. "|n|n" .. L["Click, then press a key (you can include Shift, Ctrl or Alt).  Press Escape to cancel or right-click to remove the key."]
+				btn.tiptitle = L[action.label]
+				btn.tipnotes = {L["Click, then press a key (you can include Shift, Ctrl or Alt).  Press Escape to cancel or right-click to remove the key."]}
 				btn:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 				action.btn = btn
 
@@ -7623,13 +8798,8 @@
 				end)
 			end
 
-			-- Turning the option on or off sets or removes the keys
-			LeaMapsCB["SetKeybindings"]:HookScript("OnClick", ApplyKeys)
-
 			KeyPanel:HookScript("OnShow", Refresh)
 			KeyPanel:HookScript("OnHide", StopListening)
-			KeyPanel:RegisterEvent("PLAYER_REGEN_DISABLED")
-			KeyPanel:RegisterEvent("PLAYER_REGEN_ENABLED")
 			KeyPanel:SetScript("OnEvent", function(self, event)
 				if event == "PLAYER_REGEN_DISABLED" then
 					-- Entering combat, stop listening so key presses reach the game
@@ -7639,9 +8809,6 @@
 					if applyPending then ApplyKeys() end
 				end
 			end)
-
-			-- Set the keys once startup has finished
-			C_Timer.After(0, ApplyKeys)
 
 			-- Back to Main Menu button click
 			KeyPanel.b:HookScript("OnClick", function()
@@ -7679,11 +8846,35 @@
 
 		end
 
+		-- Set up the option if needed and set or remove the keys
+		local function UpdateKeybindings()
+			if LeaMapsLC["SetKeybindings"] == "On" and not ApplyKeys then SetupKeybindings() end
+			if ApplyKeys then ApplyKeys() end
+		end
+
+		-- Set up the option at login if it's on (this runs while the game is still loading, when key bindings can be set
+		-- even after a reload in combat, the combat lockdown only starts once loading has finished) and when the option is
+		-- clicked
+		if LeaMapsLC["SetKeybindings"] == "On" then UpdateKeybindings() end
+		LeaMapsCB["SetKeybindings"]:HookScript("OnClick", UpdateKeybindings)
+
+		end
+
 		----------------------------------------------------------------------
 		-- Show zone levels
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["ShowZoneLevels"] == "On" then
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupZoneLevels only runs once). While the option is off, the label hook does nothing so the map's own
+		-- zone name label is shown as normal.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, hooks, events or timers), apart from the checkbox click hook at the end. Anything new goes
+		-- in SetupZoneLevels, not at the top level of this section.
+		local zoneLevelsSetUp, ResetZoneLabel
+
+		local function SetupZoneLevels()
+
+			zoneLevelsSetUp = true
 
 			-- Level range table
 			local mapTable = {
@@ -7700,17 +8891,17 @@
 					--[[Eastern Plaguelands]]	[1423] = {minLevel = 53, 	maxLevel = 60,		minFish = "330",},
 					--[[Elwynn Forest]]			[1429] = {minLevel = 1, 	maxLevel = 10,		minFish = "1",},
 					--[[Hillsbrad Foothills]]	[1424] = {minLevel = 20, 	maxLevel = 30,		minFish = "55",},
-					--[[Ironforge]]				[1455] = {minFish = 1,},
+					--[[Ironforge]]				[1455] = {minFish = "1",},
 					--[[Loch Modan]]			[1432] = {minLevel = 10,	maxLevel = 20,		minFish = "1",},
 					--[[Redridge Mountains]]	[1433] = {minLevel = 15, 	maxLevel = 25,		minFish = "55",},
 					--[[Searing Gorge]]			[1427] = {minLevel = 43, 	maxLevel = 50},
 					--[[Silverpine Forest]]		[1421] = {minLevel = 10, 	maxLevel = 20,		minFish = "1",},
-					--[[Stormwind City]]		[1453] = {minFish = 1,},
+					--[[Stormwind City]]		[1453] = {minFish = "1",},
 					--[[Stranglethorn Vale]]	[1434] = {minLevel = 30, 	maxLevel = 45,		minFish = "130 (205)",},
 					--[[Swamp of Sorrows]]		[1435] = {minLevel = 35, 	maxLevel = 45,		minFish = "130",},
 					--[[The Hinterlands]]		[1425] = {minLevel = 40, 	maxLevel = 50,		minFish = "205",},
 					--[[Tirisfal Glades]]		[1420] = {minLevel = 1, 	maxLevel = 10,		minFish = "1",},
-					--[[Undercity]]				[1458] = {minFish = 1,},
+					--[[Undercity]]				[1458] = {minFish = "1",},
 					--[[Westfall]]				[1436] = {minLevel = 10, 	maxLevel = 20,		minFish = "1",},
 					--[[Western Plaguelands]]	[1422] = {minLevel = 51, 	maxLevel = 58,		minFish = "205",},
 					--[[Wetlands]]				[1437] = {minLevel = 20, 	maxLevel = 30,		minFish = "55",},
@@ -7719,22 +8910,22 @@
 					--[[Ashenvale]]				[1440] = {minLevel = 18, 	maxLevel = 30,		minFish = "55",},
 					--[[Azshara]]				[1447] = {minLevel = 45, 	maxLevel = 55,		minFish = "205 (330)",},
 					--[[Darkshore]]				[1439] = {minLevel = 10,	maxLevel = 20,		minFish = "1",},
-					--[[Darnassus]]				[1457] = {minFish = 1,},
+					--[[Darnassus]]				[1457] = {minFish = "1",},
 					--[[Desolace]]				[1443] = {minLevel = 30, 	maxLevel = 40,		minFish = "130",},
 					--[[Durotar]]				[1411] = {minLevel = 1, 	maxLevel = 10,		minFish = "1",},
 					--[[Dustwallow Marsh]]		[1445] = {minLevel = 35, 	maxLevel = 45,		minFish = "130",},
 					--[[Felwood]]				[1448] = {minLevel = 48, 	maxLevel = 55,		minFish = "205",},
 					--[[Feralas]]				[1444] = {minLevel = 40, 	maxLevel = 50,		minFish = "205 (330)",},
-					--[[Moonglade]]				[1450] = {minFish = 205,},
+					--[[Moonglade]]				[1450] = {minFish = "205",},
 					--[[Mulgore]]				[1412] = {minLevel = 1, 	maxLevel = 10,		minFish = "1",},
-					--[[Orgrimmar]]				[1454] = {minFish = 1,},
+					--[[Orgrimmar]]				[1454] = {minFish = "1",},
 					--[[Silithus]]				[1451] = {minLevel = 55, 	maxLevel = 60,		minFish = "330",},
 					--[[Stonetalon Mountains]]	[1442] = {minLevel = 15, 	maxLevel = 27,		minFish = "55",},
 					--[[Tanaris]]				[1446] = {minLevel = 40, 	maxLevel = 50,		minFish = "205",},
 					--[[Teldrassil]]			[1438] = {minLevel = 1, 	maxLevel = 10,		minFish = "1",},
 					--[[The Barrens]]			[1413] = {minLevel = 10, 	maxLevel = 25,		minFish = "1",},
 					--[[Thousand Needles]]		[1441] = {minLevel = 25, 	maxLevel = 35,		minFish = "130",},
-					--[[Thunder Bluff]]			[1456] = {minFish = 1,},
+					--[[Thunder Bluff]]			[1456] = {minFish = "1",},
 					--[[Un'Goro Crater]]		[1449] = {minLevel = 48, 	maxLevel = 55,		minFish = "205",},
 					--[[Winterspring]]			[1452] = {minLevel = 55, 	maxLevel = 60,		minFish = "330",},
 
@@ -7768,71 +8959,75 @@
 				lastMouseY = mouseY
 			end
 
-			-- Replace AreaLabelFrameMixin.OnUpdate
+			-- Add level ranges and fishing levels to the zone name under the cursor. This runs after the map's own
+			-- label update (it's hooked, not replaced) and only changes the label when the zone has levels to show.
+			local labelMapID, labelLevel, labelFish, labelName, labelDesc -- Last label built (reused while unchanged)
+			ResetZoneLabel = function() labelMapID = nil end -- Used when the option is clicked (the label is built again)
+
 			local function AreaLabelOnUpdate(self)
-				self:ClearLabel(MAP_AREA_LABEL_TYPE.AREA_NAME)
+				if LeaMapsLC["ShowZoneLevels"] ~= "On" then return end
 				local map = self.dataProvider:GetMap()
 				UpdateLastCursorInput(map)
 				local gamepadCursorActive = lastCursorInput == "GAMEPAD"
-				if map:IsCanvasMouseFocus() or gamepadCursorActive then
-					local name, description
-					local mapID = map:GetMapID()
-					local normalizedCursorX, normalizedCursorY
-					if gamepadCursorActive then
-						normalizedCursorX, normalizedCursorY = map.ScrollContainer:GetNormalizedGamepadCursorPosition()
-					else
-						normalizedCursorX, normalizedCursorY = map:GetNormalizedCursorPosition()
-					end
-					local positionMapInfo = C_Map.GetMapInfoAtPosition(mapID, normalizedCursorX, normalizedCursorY)
-					if positionMapInfo and positionMapInfo.mapID ~= mapID then
-						-- print(positionMapInfo.mapID)
-						name = positionMapInfo.name
-						-- Get level range from table
-						local playerMinLevel, playerMaxLevel, minFish
-						if mapTable[positionMapInfo.mapID] then
-							playerMinLevel = mapTable[positionMapInfo.mapID]["minLevel"]
-							playerMaxLevel = mapTable[positionMapInfo.mapID]["maxLevel"]
-							minFish = mapTable[positionMapInfo.mapID]["minFish"]
-						end
-						-- Show level range if map zone exists in table
-						if name and playerMinLevel and playerMaxLevel and playerMinLevel > 0 and playerMaxLevel > 0 then
-							local playerLevel = UnitLevel("player")
-							local color
-							if playerLevel < playerMinLevel then
-								color = GetQuestDifficultyColor(playerMinLevel)
-							elseif playerLevel > playerMaxLevel then
-								-- Subtract 2 from the maxLevel so zones entirely below the player's level won't be yellow
-								color = GetQuestDifficultyColor(playerMaxLevel - 2)
-							else
-								color = QuestDifficultyColors["difficult"]
-							end
-							color = ConvertRGBtoColorString(color)
-							if playerMinLevel ~= playerMaxLevel then
-								name = name..color.." ("..playerMinLevel.."-"..playerMaxLevel..")"..FONT_COLOR_CODE_CLOSE
-							else
-								name = name..color.." ("..playerMaxLevel..")"..FONT_COLOR_CODE_CLOSE
-							end
-						end
-						if minFish and LeaMapsLC["ShowFishingLevels"] == "On" then
-							description = L["Fishing"] .. ": " .. minFish
-						end
-					else
-						name = MapUtil.FindBestAreaNameAtMouse(mapID, normalizedCursorX, normalizedCursorY)
-					end
-					if name then
-						self:SetLabel(MAP_AREA_LABEL_TYPE.AREA_NAME, name, description)
-					end
+				if not map:IsCanvasMouseFocus() and not gamepadCursorActive then return end
+				local mapID = map:GetMapID()
+				if not mapID then return end
+				local normalizedCursorX, normalizedCursorY
+				if gamepadCursorActive then
+					normalizedCursorX, normalizedCursorY = map.ScrollContainer:GetNormalizedGamepadCursorPosition()
+				else
+					normalizedCursorX, normalizedCursorY = map:GetNormalizedCursorPosition()
 				end
-				self:EvaluateLabels()
+				local positionMapInfo = C_Map.GetMapInfoAtPosition(mapID, normalizedCursorX, normalizedCursorY)
+				if not positionMapInfo or positionMapInfo.mapID == mapID or not positionMapInfo.name then return end
+				local zone = mapTable[positionMapInfo.mapID]
+				if not zone then return end
+
+				-- Build the label (only when the zone, player level or fishing setting changed)
+				local playerLevel = UnitLevel("player")
+				local showFish = LeaMapsLC["ShowFishingLevels"] == "On"
+				if positionMapInfo.mapID ~= labelMapID or playerLevel ~= labelLevel or showFish ~= labelFish then
+					labelMapID, labelLevel, labelFish = positionMapInfo.mapID, playerLevel, showFish
+					local name, description = positionMapInfo.name, nil
+					local playerMinLevel, playerMaxLevel, minFish = zone["minLevel"], zone["maxLevel"], zone["minFish"]
+					-- Show level range if map zone has one
+					if playerMinLevel and playerMaxLevel and playerMinLevel > 0 and playerMaxLevel > 0 then
+						local color
+						if playerLevel < playerMinLevel then
+							color = GetQuestDifficultyColor(playerMinLevel)
+						elseif playerLevel > playerMaxLevel then
+							-- Subtract 2 from the maxLevel so zones entirely below the player's level won't be yellow
+							color = GetQuestDifficultyColor(playerMaxLevel - 2)
+						else
+							color = QuestDifficultyColors["difficult"]
+						end
+						color = ConvertRGBtoColorString(color)
+						if playerMinLevel ~= playerMaxLevel then
+							name = name..color.." ("..playerMinLevel.."-"..playerMaxLevel..")"..FONT_COLOR_CODE_CLOSE
+						else
+							name = name..color.." ("..playerMaxLevel..")"..FONT_COLOR_CODE_CLOSE
+						end
+					end
+					if minFish and showFish then
+						description = L["Fishing"] .. ": " .. minFish
+					end
+					if name == positionMapInfo.name and not description then name = nil end -- Nothing to add
+					labelName, labelDesc = name, description
+				end
+
+				if labelName and not self:IsProtected() then -- (protected frames are never changed)
+					self:SetLabel(MAP_AREA_LABEL_TYPE.AREA_NAME, labelName, labelDesc)
+					self:EvaluateLabels()
+				end
 			end
 
 			for provider in next, WorldMapFrame.dataProviders do
 				if provider.Label then
-					provider.Label:SetScript("OnUpdate", AreaLabelOnUpdate)
+					provider.Label:HookScript("OnUpdate", AreaLabelOnUpdate)
 				end
 			end
 
-			-- Create configuraton panel
+			-- Create configuration panel
 			local levelFrame = LeaMapsLC:CreatePanel("Show zone levels", "levelFrame")
 
 			-- Add controls
@@ -7865,13 +9060,33 @@
 
 		end
 
+		-- Set up the option at login if it's on and when the option is clicked
+		local function UpdateZoneLevels()
+			if LeaMapsLC["ShowZoneLevels"] == "On" and not zoneLevelsSetUp and InCombatLockdown() then LeaMapsLC:AfterCombat(UpdateZoneLevels) return end -- (set up after combat)
+			if LeaMapsLC["ShowZoneLevels"] == "On" and not zoneLevelsSetUp then SetupZoneLevels() end
+			if ResetZoneLabel then ResetZoneLabel() end
+		end
+		if LeaMapsLC["ShowZoneLevels"] == "On" then UpdateZoneLevels() end
+		LeaMapsCB["ShowZoneLevels"]:HookScript("OnClick", UpdateZoneLevels)
+
 		----------------------------------------------------------------------
 		-- Show points of interest
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["ShowPointsOfInterest"] == "On" then
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupPointsOfInterest only runs once). While the option is off, no icons are shown, the hooks do
+		-- nothing (there are no icons to update) and the exploration event is not registered.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, textures, hooks, events or timers), apart from the checkbox click hook at the end. Anything
+		-- new goes in SetupPointsOfInterest, not at the top level of this section.
+		-- (in a do block as the main function is near the limit for local variables)
+		do
 
-			local poiScale = 0.7	-- POI scale
+		local SetPointsOfInterestState -- Function to apply the option state (set when the option is first set up)
+
+		local function SetupPointsOfInterest()
+
+			local poiScale = 0.7	-- POI scale (multiplied by the icon size setting)
 			local hitScale = 0.8	-- Fraction of the icon that counts as a hit (icons have transparent padding)
 
 			local PinData = Leatrix_Maps["Icons"]
@@ -7879,7 +9094,7 @@
 			local LeaMapsPOIPool = {}
 			local hoveredPin = nil
 
-			-- Private tooltip so we never write to the shared GameTooltip (avoids taint)
+			-- Private tooltip so we never write to the shared GameTooltip (avoids taint) (its global name is read by Leatrix Plus info cards)
 			local tip = CreateFrame("GameTooltip", "LeaMapsPOITooltip", UIParent, "GameTooltipTemplate")
 			tip:SetFrameStrata("TOOLTIP")
 
@@ -7908,7 +9123,7 @@
 			-- Pins are display-only: no mouse input, so they can never block the map or each other
 			local function CreatePOIFrame()
 				local pin = CreateFrame("Frame", nil, WorldMapFrame:GetCanvas())
-				pin.isLeaMapsPin = true
+				pin.isLeaMapsPin = true -- (read by Leatrix Plus info cards)
 				pin:SetFrameStrata("HIGH")
 				pin:SetFrameLevel(100)
 				pin.Texture = pin:CreateTexture(nil, "ARTWORK")
@@ -7930,7 +9145,7 @@
 			end
 
 			local function UpdatePOIScale()
-				local scale = poiScale / WorldMapFrame:GetCanvasScale()
+				local scale = poiScale * LeaMapsLC["PoiIconSize"] / 100 / WorldMapFrame:GetCanvasScale()
 				for i = 1, #LeaMapsPOI do
 					local pin = LeaMapsPOI[i]
 					pin:SetScale(scale)
@@ -8131,8 +9346,9 @@
 				end
 			end
 
-			-- Parented to the map, so it only runs while the map is open
+			-- Parented to the map, so it only runs while the map is open, and only shown while the map has icons (see RefreshAllData)
 			local hoverDriver = CreateFrame("Frame", nil, WorldMapFrame)
+			hoverDriver:Hide()
 			hoverDriver:SetScript("OnUpdate", function()
 				-- Points of interest are hidden while a dungeon map is showing (or its list for a dungeon icon is open)
 				-- (and while the handheld theme's gem board or power screen covers the map)
@@ -8153,7 +9369,7 @@
 
 				-- Pin under the mouse pointer
 				local mousePin
-				if WorldMapFrame.ScrollContainer:IsMouseOver() then
+				if LeaMapsLC:IsPointerOnMap() then
 					local mx, my = WorldMapFrame:GetNormalizedCursorPosition()
 					if mx and my then mousePin = FindPinAt(mx, my) end
 				end
@@ -8277,7 +9493,7 @@
 				-- Instance map IDs for dungeon icons (also read by Leatrix Plus info cards)
 				pin.DungeonMaps = IsDungeonPin(pinInfo) and LeaMapsLC.DungeonMapsByName and LeaMapsLC.DungeonMapsByName[pinInfo[4]] or nil
 				pin.Highlight:Hide()
-				pin:SetScale(poiScale / WorldMapFrame:GetCanvasScale())
+				pin:SetScale(poiScale * LeaMapsLC["PoiIconSize"] / 100 / WorldMapFrame:GetCanvasScale())
 				SetupIcon(pin, icon, pinInfo[12])
 				PositionPOI(pin)
 				pin:Show()
@@ -8285,25 +9501,236 @@
 				self[#self + 1] = pin
 			end
 
+			----------------------------------------------------------------------
+			-- Include undiscovered areas (when unchecked, only discovered points of interest are shown)
+			----------------------------------------------------------------------
+
+			-- A point of interest counts as discovered once the discovery area it stands in has been explored (the area is
+			-- found from the terrain squares in Leatrix_Maps_Discovery.lua, and it's explored when one of the map overlays it
+			-- uncovers has been uncovered, from C_MapExplorationInfo).  Because it uses the game's own exploration, places
+			-- you explored before the option was unchecked count too.  Only the discovery areas of the map being shown are
+			-- used, so an icon is always tied to part of that map: one that isn't in one of its areas (such as a zone crossing
+			-- arrow on the border) uses the nearest area of that map within about 800 yards, and failing that, the nearest of
+			-- the map's overlays.  A map with no overlays at all (such as a city) shows all of its icons.  Each icon's area is
+			-- worked out once (it never moves), and each map's explored overlays are only read again after your exploration
+			-- has changed.
+
+			local IsPOIDiscovered, poiExploreEvents
+			do
+				local GridData, ExploreData = Leatrix_Maps["MinimapAreaGrid"], Leatrix_Maps["MinimapExplore"]
+				local floor, abs, max = math.floor, math.abs, math.max
+				local sq = (1600 / 3) / 16	-- Yards per terrain square (33.33)
+				local searchRadius = 24		-- Squares searched around an icon that isn't in one of the map's discovery areas (about 800 yards)
+				local vec = CreateVector2D(0, 0)
+				local mapAreas = {}			-- By map ID: {[area ID] = {overlay key, ...}} (built when the map is first needed)
+				local poiKeys = {}			-- By icon: the overlay keys that discover it, or false if it's always shown
+				local tileCache = {}		-- By instance and tile: {palette, squares}
+				local exploredSets = {}		-- By map ID: set of explored overlay keys
+				local exploredSetGen = {}	-- By map ID: exploreGen the set was read at
+				local exploreGen = 1
+
+				-- Function to list the overlays each discovery area of a map uncovers (done once per map)
+				local function GetMapAreas(mapID)
+					local areas = mapAreas[mapID]
+					if areas then return areas end
+					areas = {}
+					mapAreas[mapID] = areas
+					for key, areaList in pairs(ExploreData[mapID] or {}) do
+						if key ~= "0:0:0:0" then
+							for area in string.gmatch(areaList, "%d+") do
+								area = tonumber(area)
+								local t = areas[area]
+								if not t then t = {}; areas[area] = t end
+								t[#t + 1] = key
+							end
+						end
+					end
+					return areas
+				end
+
+				-- Function to get a tile's squares (a palette of area IDs and a 256 character string of palette numbers)
+				local function GetTile(inst, key)
+					local byInst = tileCache[inst]
+					if not byInst then byInst = {}; tileCache[inst] = byInst end
+					local tile = byInst[key]
+					if tile ~= nil then return tile or nil end
+					local grid = GridData[inst] and GridData[inst][key]
+					if not grid then byInst[key] = false; return end
+					local palette, index, chars = {}, {}, {}
+					for area, count in string.gmatch(grid, "(%d+)%*(%d+)") do
+						area = tonumber(area)
+						if not index[area] then palette[#palette + 1] = area; index[area] = #palette end
+						chars[#chars + 1] = string.rep(string.char(index[area]), tonumber(count))
+					end
+					tile = {palette = palette, squares = table.concat(chars)}
+					byInst[key] = tile
+					return tile
+				end
+
+				-- Function to get the area of a square if it's one of the map's discovery areas (gx and gy count squares from
+				-- the north west corner of the instance)
+				local function DiscAreaAt(inst, gx, gy, areas)
+					if gx < 0 or gy < 0 or gx > 1023 or gy > 1023 then return end
+					local tile = GetTile(inst, floor(gy / 16) * 64 + floor(gx / 16))
+					if not tile then return end
+					local b = string.byte(tile.squares, (gy % 16) * 16 + (gx % 16) + 1)
+					local area = b and tile.palette[b]
+					if area and areas[area] then return area end
+				end
+
+				-- Function to find the nearest of the map's discovery areas to an icon from the terrain squares (nil if none)
+				local function FindGridArea(mapID, pinInfo, areas)
+					if not GridData then return end
+					vec:SetXY(pinInfo[2] / 100, pinInfo[3] / 100)
+					local inst, pos = C_Map.GetWorldPosFromMapPos(mapID, vec)
+					if not inst or not pos or (issecretvalue and issecretvalue(inst)) or not GridData[inst] then return end
+					local gx = floor((32 * 16 * sq - pos.y) / sq)	-- (world Y points west)
+					local gy = floor((32 * 16 * sq - pos.x) / sq)	-- (world X points north)
+					local area = DiscAreaAt(inst, gx, gy, areas)
+					if area then return area end
+					-- Not in one of the map's discovery areas: use the nearest one, ring by ring
+					for r = 1, searchRadius do
+						local best, bestDist
+						for dy = -r, r do
+							for dx = -r, r do
+								if max(abs(dx), abs(dy)) == r then
+									local a = DiscAreaAt(inst, gx + dx, gy + dy, areas)
+									if a then
+										local d = dx * dx + dy * dy
+										if not bestDist or d < bestDist then best, bestDist = a, d end
+									end
+								end
+							end
+						end
+						if best then return best end
+					end
+				end
+
+				-- Function to find the map overlay nearest to an icon (the one it's inside, or the closest edge; if it's inside
+				-- more than one, the one whose middle is nearest), nil if the map has none
+				local function FindNearestOverlay(mapID, pinInfo)
+					local layers = C_Map.GetMapArtLayers(mapID)
+					local layer = layers and layers[1]
+					if not layer or not layer.layerWidth or not layer.layerHeight then return end
+					local px, py = pinInfo[2] / 100 * layer.layerWidth, pinInfo[3] / 100 * layer.layerHeight
+					local bestKey, bestEdge, bestMid
+					for key in pairs(ExploreData[mapID] or {}) do
+						if key ~= "0:0:0:0" then
+							local w, h, x, y = string.match(key, "(%d+):(%d+):(%d+):(%d+)")
+							w, h, x, y = tonumber(w), tonumber(h), tonumber(x), tonumber(y)
+							if w and w > 0 and h > 0 then
+								local dx = max(x - px, 0, px - (x + w))
+								local dy = max(y - py, 0, py - (y + h))
+								local edge = dx * dx + dy * dy
+								local mx, my = px - (x + w / 2), py - (y + h / 2)
+								local mid = mx * mx + my * my
+								if not bestEdge or edge < bestEdge or (edge == bestEdge and mid < bestMid) then
+									bestKey, bestEdge, bestMid = key, edge, mid
+								end
+							end
+						end
+					end
+					return bestKey
+				end
+
+				-- Function to work out which overlays discover an icon (false if it's always shown)
+				local function FindPOIKeys(mapID, pinInfo)
+					local areas = GetMapAreas(mapID)
+					if not next(areas) then return false end -- The map has no overlays (such as a city)
+					local area = FindGridArea(mapID, pinInfo, areas)
+					if area then return areas[area] end
+					local key = FindNearestOverlay(mapID, pinInfo)
+					if key then return {key} end
+					return false
+				end
+
+				-- Function to get the explored overlays of a map (read again only after your exploration has changed)
+				local function GetExploredSet(mapID)
+					local set = exploredSets[mapID]
+					if set and exploredSetGen[mapID] == exploreGen then return set end
+					if not set then set = {}; exploredSets[mapID] = set end
+					exploredSetGen[mapID] = exploreGen
+					local textures = C_MapExplorationInfo.GetExploredMapTextures(mapID)
+					if textures then
+						for i = 1, #textures do
+							local t = textures[i]
+							set[t.textureWidth .. ":" .. t.textureHeight .. ":" .. t.offsetX .. ":" .. t.offsetY] = true -- (exploring can't be undone, so keys are only added)
+						end
+					end
+					return set
+				end
+
+				-- Function to check if an icon on a map has been discovered
+				function IsPOIDiscovered(mapID, pinInfo)
+					if not ExploreData or not C_MapExplorationInfo then return true end
+					local keys = poiKeys[pinInfo]
+					if keys == nil then
+						keys = FindPOIKeys(mapID, pinInfo)
+						poiKeys[pinInfo] = keys
+					end
+					if not keys then return true end
+					local set = GetExploredSet(mapID)
+					for i = 1, #keys do
+						if set[keys[i]] then return true end
+					end
+					return false
+				end
+
+				-- Exploration changes (registered only while Include undiscovered areas is unchecked)
+				-- (if the map is closed, the icons are refreshed when it's next opened, as opening it on the same map doesn't
+				-- refresh them)
+				local refreshPending
+				poiExploreEvents = CreateFrame("Frame")
+				poiExploreEvents:SetScript("OnEvent", function()
+					exploreGen = exploreGen + 1
+					if WorldMapFrame:IsShown() then LeaMapsPOI:RefreshAllData() else refreshPending = true end
+				end)
+				WorldMapFrame:HookScript("OnShow", function()
+					if refreshPending then
+						refreshPending = false
+						LeaMapsPOI:RefreshAllData()
+					end
+				end)
+			end
+
+			-- Function to register exploration changes only while they are needed
+			local function SetPOIExploreEvents()
+				if LeaMapsLC["ShowPointsOfInterest"] == "On" and LeaMapsLC["ShowUndiscoveredPoi"] == "Off" then
+					poiExploreEvents:RegisterEvent("MAP_EXPLORATION_UPDATED")
+				else
+					poiExploreEvents:UnregisterEvent("MAP_EXPLORATION_UPDATED")
+				end
+			end
+			SetPOIExploreEvents()
+
+			-- Icon kinds for your faction and the opposing faction (worked out once, as your faction doesn't change)
+			local own, other = "A", "H"
+			if playerFaction == "Horde" then own, other = "H", "A" end
+			local flightOwn, flightOther = "Flight" .. own, "Flight" .. other
+			local travelOwn, travelOther = "Travel" .. own, "Travel" .. other
+			local portalOwn, portalOther = "Portal" .. own, "Portal" .. other
+
 			local function ShouldShow(kind)
-				local dungeons = LeaMapsLC["ShowDungeonIcons"] == "On"
 				local flight = LeaMapsLC["ShowFlightPoints"] == "On"
 				local bztram = LeaMapsLC["ShowBoatZeppTram"] == "On"
 				local portal = LeaMapsLC["ShowPortals"] == "On"
 				local opposing = LeaMapsLC["ShowOpposingPoi"] == "On"
-				local own, other = "A", "H"
-				if playerFaction == "Horde" then own, other = "H", "A" end
 
-				if kind == "Dungeon" or kind == "Raid" or kind == "Dunraid" then return dungeons end
+				if kind == "Dungeon" or kind == "Raid" or kind == "Dunraid" then return LeaMapsLC["ShowDungeonIcons"] == "On" end
 				if kind == "Spirit" then return LeaMapsLC["ShowSpiritHealers"] == "On" end
 				if kind == "Arrow" then return LeaMapsLC["ShowZoneCrossings"] == "On" end
-				if kind == "FlightN" or kind == "Flight" .. own then return flight end
-				if kind == "Flight" .. other then return flight and opposing end
-				if kind == "TravelN" or kind == "Travel" .. own then return bztram end
-				if kind == "Travel" .. other then return bztram and opposing end
-				if kind == "PortalN" or kind == "Portal" .. own then return portal end
-				if kind == "Portal" .. other then return portal and opposing end
+				if kind == "FlightN" or kind == flightOwn then return flight end
+				if kind == flightOther then return flight and opposing end
+				if kind == "TravelN" or kind == travelOwn then return bztram end
+				if kind == travelOther then return bztram and opposing end
+				if kind == "PortalN" or kind == portalOwn then return portal end
+				if kind == portalOther then return portal and opposing end
 				return false
+			end
+
+			-- Function to check if an icon should be shown (used by the map and the configuration panel preview)
+			local function ShowPin(mapID, pinInfo, discoveredOnly)
+				return ShouldShow(pinInfo[1]) and (not discoveredOnly or IsPOIDiscovered(mapID, pinInfo))
 			end
 
 			function LeaMapsPOI:RefreshAllData()
@@ -8318,19 +9745,28 @@
 					LeaMapsPOIPool[#LeaMapsPOIPool + 1] = pin
 					self[i] = nil
 				end
+				hoverDriver:Hide()
+
+				-- No icons while the option is off
+				if LeaMapsLC["ShowPointsOfInterest"] ~= "On" then return end
 
 				-- Points of interest are hidden while a dungeon map is showing
 				if LeaMapsLC.IsDungeonMapShown and LeaMapsLC.IsDungeonMapShown() then return end
 
-				local mapPins = WorldMapFrame.mapID and PinData[WorldMapFrame.mapID]
+				local mapID = WorldMapFrame.mapID
+				local mapPins = mapID and PinData[mapID]
 				if not mapPins then return end
 
+				local discoveredOnly = LeaMapsLC["ShowUndiscoveredPoi"] == "Off"
 				for i = 1, #mapPins do
 					local pinInfo = mapPins[i]
-					if pinInfo and ShouldShow(pinInfo[1]) then
+					if pinInfo and ShowPin(mapID, pinInfo, discoveredOnly) then
 						self:Add(pinInfo)
 					end
 				end
+
+				-- Hover checks only run while there are icons
+				if #self > 0 then hoverDriver:Show() end
 			end
 
 			hooksecurefunc(WorldMapFrame, "OnMapChanged", function()
@@ -8350,29 +9786,202 @@
 			-- Configuration panel
 			----------------------------------------------------------------------
 
-			-- Create configuraton panel
+			-- Create configuration panel
 			local poiFrame = LeaMapsLC:CreatePanel("Show points of interest", "poiFrame")
 
 			-- Add controls
 			LeaMapsLC:MakeTx(poiFrame, "Settings", 16, -72)
 			LeaMapsLC:MakeCB(poiFrame, "ShowDungeonIcons", "Show dungeons and raids", 16, -92, false, "If checked, dungeons and raids will be shown.")
 			LeaMapsLC:MakeCB(poiFrame, "ShowFlightPoints", "Show flight points", 16, -112, false, "If checked, flight points will be shown.")
-			LeaMapsLC:MakeCB(poiFrame, "ShowBoatZeppTram", "Show boats, zeppelins and trams", 16, -132, false, "If checked, boat harbors, zepplin towers and tram stations will be shown.")
+			LeaMapsLC:MakeCB(poiFrame, "ShowBoatZeppTram", "Show boats, zeppelins and trams", 16, -132, false, "If checked, boat harbors, zeppelin towers and tram stations will be shown.")
 			LeaMapsLC:MakeCB(poiFrame, "ShowPortals", "Show portals", 16, -152, false, "If checked, portals will be shown.")
 			LeaMapsLC:MakeCB(poiFrame, "ShowSpiritHealers", "Show spirit healers", 16, -172, false, "If checked, spirit healers will be shown.")
 			LeaMapsLC:MakeCB(poiFrame, "ShowZoneCrossings", "Show zone crossings", 16, -192, false, "If checked, zone crossings will be shown.|n|nThese are arrows that indicate the zone exit pathways.")
 
-			local PoiFooter = LeaMapsLC:MakeTx(poiFrame, "For the settings above, you can show opposing faction points of interest too where applicable.", 16, -232)
-			PoiFooter:SetWidth(380); PoiFooter:SetJustifyH("LEFT"); PoiFooter:SetWordWrap(true)
-			LeaMapsLC:MakeCB(poiFrame, "ShowOpposingPoi", "Show opposing faction points of interest", 16, -292, false, "If checked, points of interest belonging to the opposing faction will be shown.|n|nThis applies to flight points, boats, zeppelins and trams, and portals.")
-			LeaMapsCB["ShowOpposingPoi"]:ClearAllPoints()
-			LeaMapsCB["ShowOpposingPoi"]:SetPoint("TOPLEFT", PoiFooter, "BOTTOMLEFT", 0, -6)
+			LeaMapsLC:MakeTx(poiFrame, "Filters", 16, -222)
+			LeaMapsLC:MakeCB(poiFrame, "ShowOpposingPoi", "Include opposing faction", 16, -242, false, "If checked, points of interest belonging to the opposing faction will be shown.|n|nThis applies to flight points, boats, zeppelins and trams, and portals.")
+			LeaMapsLC:MakeCB(poiFrame, "ShowUndiscoveredPoi", "Include undiscovered areas", 16, -262, false, "If checked, points of interest will be shown in areas of the map that you have not explored yet.|n|nUncheck this to only show points of interest once you have explored the area of the map they are in, so you can find them yourself first.")
+
+			LeaMapsLC:MakeSL(poiFrame, "PoiIconSize", "Icon Size", "Drag to set the size of the points of interest.", 50, 200, 10, 376, -256, "%.0f")
+
+			-- The map icon for each type is shown between its checkbox and its label (the label is moved along to make room)
+			for void, info in ipairs({
+				{"ShowDungeonIcons", "Dungeon"},
+				{"ShowFlightPoints", "TaxiNode_Neutral"},
+				{"ShowBoatZeppTram", nil, {0.25, 0.375, 0.375, 0.5}},
+				{"ShowPortals", playerFaction == "Horde" and "MagePortalHorde" or "MagePortalAlliance"},
+				{"ShowSpiritHealers", "Vehicle-TempleofKotmogu-GreenBall"},
+				{"ShowZoneCrossings", "Garr_LevelUpgradeArrow"},
+			}) do
+				local cb = LeaMapsCB[info[1]]
+				local icon = cb:CreateTexture(nil, "ARTWORK")
+				icon:SetSize(16, 16)
+				icon:SetPoint("LEFT", cb, "LEFT", 26, 0)
+				if info[2] then
+					icon:SetAtlas(info[2])
+				else
+					icon:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps.blp")
+					icon:SetTexCoord(unpack(info[3]))
+				end
+				cb.f:ClearAllPoints()
+				cb.f:SetPoint("LEFT", 44, 0)
+				cb:SetHitRectInsets(0, -cb.f:GetStringWidth() - 20 + 4, 0, 0)
+			end
+
+			----------------------------------------------------------------------
+			-- Preview (Stranglethorn Vale with its points of interest, drawn with the settings as they are set, frames and
+			-- textures of our own only, like the other previews)
+			----------------------------------------------------------------------
+
+			-- (in its own function as the main function is near the limit for local variables)
+			local UpdatePoiPreview = (function()
+
+				local pvMapID = 1434 -- Stranglethorn Vale (flight points for both factions, a raid, a boat, a zeppelin, spirit healers and zone crossings)
+				local pvWidth, pvHeight = 196, 136 -- (shorter than the other previews to leave room for the slider)
+				local pvIconScale = poiScale * 0.5 -- Icons are drawn at half their map size so they fit the small preview
+
+				LeaMapsLC:MakeTx(poiFrame, "Preview", 356, -72)
+				local pv = CreateFrame("Frame", nil, poiFrame)
+				pv:SetPoint("TOPLEFT", poiFrame, "TOPLEFT", 356, -92)
+				pv:SetSize(pvWidth, pvHeight)
+				pv:SetClipsChildren(true)
+				local pvBack = pv:CreateTexture(nil, "BACKGROUND", nil, -8)
+				pvBack:SetAllPoints()
+				pvBack:SetColorTexture(0, 0, 0, 1)
+
+				-- Map tiles and revealed overlays (drawn the first time the panel is shown)
+				local pvCanvas = CreateFrame("Frame", nil, pv)
+				pvCanvas:SetAllPoints()
+
+				-- Icons (above the map)
+				local pvIcons = CreateFrame("Frame", nil, pv)
+				pvIcons:SetAllPoints()
+				pvIcons:SetFrameLevel(pvCanvas:GetFrameLevel() + 2)
+				local pvPool = {}
+
+				-- Thin border round the preview
+				local pvBorder = CreateFrame("Frame", nil, poiFrame, "BackdropTemplate")
+				pvBorder:SetPoint("TOPLEFT", pv, "TOPLEFT", -1, 1)
+				pvBorder:SetPoint("BOTTOMRIGHT", pv, "BOTTOMRIGHT", 1, -1)
+				pvBorder:SetBackdrop({edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1})
+				pvBorder:SetBackdropBorderColor(0.4, 0.4, 0.4, 1)
+				pvBorder:SetFrameLevel(pvIcons:GetFrameLevel() + 1)
+
+				-- Where the map is drawn in the preview (cover fit, set when the map is drawn)
+				local mapLeft, mapTop, mapW, mapH = 0, 0, pvWidth, pvHeight
+
+				-- Function to place the icons (the same types, textures and sizes as the map, the same filters too)
+				local function UpdatePreview()
+					if not poiFrame:IsShown() then return end
+					local discoveredOnly = LeaMapsLC["ShowUndiscoveredPoi"] == "Off"
+					local scale = pvIconScale * LeaMapsLC["PoiIconSize"] / 100
+					local used = 0
+					for i, pinInfo in ipairs(PinData[pvMapID] or {}) do
+						if POIIcons[pinInfo[1]] and ShowPin(pvMapID, pinInfo, discoveredOnly) then
+							used = used + 1
+							local t = pvPool[used]
+							if not t then
+								t = pvIcons:CreateTexture(nil, "OVERLAY")
+								pvPool[used] = t
+							end
+							local icon = POIIcons[pinInfo[1]]
+							t:SetTexture(nil)
+							t:SetTexCoord(0, 1, 0, 1)
+							if icon.atlas then
+								t:SetAtlas(icon.atlas)
+							else
+								t:SetTexture(icon.texture)
+								if icon.left then t:SetTexCoord(icon.left, icon.right, icon.top, icon.bottom) end
+							end
+							t:SetRotation(pinInfo[12] or 0)
+							t:SetSize((icon.width or icon.size) * scale, (icon.height or icon.size) * scale)
+							t:ClearAllPoints()
+							t:SetPoint("CENTER", pv, "TOPLEFT", mapLeft + pinInfo[2] / 100 * mapW, mapTop - pinInfo[3] / 100 * mapH)
+							t:Show()
+						end
+					end
+					for i = used + 1, #pvPool do pvPool[i]:Hide() end
+				end
+
+				-- Draw the map the first time the panel is shown, then place the icons each time
+				local pvDrawn
+				poiFrame:HookScript("OnShow", function()
+					if not pvDrawn then
+						local layers = C_Map.GetMapArtLayers(pvMapID)
+						local layerInfo = layers and layers[1]
+						local textures = layerInfo and C_Map.GetMapArtLayerTextures(pvMapID, 1)
+						if textures then
+							pvDrawn = true
+							local layerW, layerH = layerInfo.layerWidth, layerInfo.layerHeight
+							local tileW, tileH = layerInfo.tileWidth, layerInfo.tileHeight
+							local fit = math.max(pvWidth / layerW, pvHeight / layerH)
+							mapLeft, mapTop = (pvWidth - layerW * fit) / 2, -(pvHeight - layerH * fit) / 2
+							mapW, mapH = layerW * fit, layerH * fit
+							local cols = ceil(layerW / tileW)
+							for i, fileID in ipairs(textures) do
+								local col, row = (i - 1) % cols, floor((i - 1) / cols)
+								local t = pvCanvas:CreateTexture(nil, "BACKGROUND", nil, 1)
+								t:SetTexture(fileID, nil, nil, "TRILINEAR")
+								t:SetSize(tileW * fit, tileH * fit)
+								t:SetPoint("TOPLEFT", pvCanvas, "TOPLEFT", mapLeft + col * tileW * fit, mapTop - row * tileH * fit)
+							end
+							-- Reveal the whole map (every overlay from the Show unexplored areas data, drawn on the base map)
+							local artID = C_Map.GetMapArtID(pvMapID)
+							local zone = artID and Leatrix_Maps["Reveal"] and Leatrix_Maps["Reveal"][artID]
+							for key, files in pairs(zone or {}) do
+								local width, height, offsetX, offsetY = strsplit(":", key)
+								width, height, offsetX, offsetY = tonumber(width), tonumber(height), tonumber(offsetX), tonumber(offsetY)
+								if width and width > 0 and height > 0 then
+									local fileDataIDs = {strsplit(",", files)}
+									local numWide, numTall = ceil(width / tileW), ceil(height / tileH)
+									for j = 1, numTall do
+										local pixelH, fileH = tileH, tileH
+										if j == numTall then
+											pixelH = mod(height, tileH); if pixelH == 0 then pixelH = tileH end
+											fileH = 16; while fileH < pixelH do fileH = fileH * 2 end
+										end
+										for k = 1, numWide do
+											local pixelW, fileW = tileW, tileW
+											if k == numWide then
+												pixelW = mod(width, tileW); if pixelW == 0 then pixelW = tileW end
+												fileW = 16; while fileW < pixelW do fileW = fileW * 2 end
+											end
+											local fileID = tonumber(fileDataIDs[(j - 1) * numWide + k])
+											if fileID then
+												local t = pvCanvas:CreateTexture(nil, "ARTWORK", nil, -1)
+												t:SetTexture(fileID, nil, nil, "TRILINEAR")
+												t:SetTexCoord(0, pixelW / fileW, 0, pixelH / fileH)
+												t:SetSize(pixelW * fit, pixelH * fit)
+												t:SetPoint("TOPLEFT", pvCanvas, "TOPLEFT", mapLeft + (offsetX + tileW * (k - 1)) * fit, mapTop - (offsetY + tileH * (j - 1)) * fit)
+											end
+										end
+									end
+								end
+							end
+						end
+					end
+					UpdatePreview()
+				end)
+
+				return UpdatePreview
+			end)()
 
 			-- Function to refresh points of interest
 			local function SetPointsOfInterest()
 				LeaMapsPOI:RefreshAllData()
 				UpdatePOIScale()
+				UpdatePoiPreview()
 			end
+
+			-- Set the icon size label and refresh the icons when the slider is changed (and the label when the option is set up)
+			local function SetPoiIconSize()
+				LeaMapsCB["PoiIconSize"].f:SetFormattedText("%.0f%%", LeaMapsLC["PoiIconSize"])
+			end
+			LeaMapsCB["PoiIconSize"]:HookScript("OnValueChanged", function()
+				SetPoiIconSize()
+				SetPointsOfInterest()
+			end)
+			SetPoiIconSize()
 
 			-- Set points of interest when options are clicked
 			LeaMapsCB["ShowDungeonIcons"]:HookScript("OnClick", SetPointsOfInterest)
@@ -8382,6 +9991,10 @@
 			LeaMapsCB["ShowSpiritHealers"]:HookScript("OnClick", SetPointsOfInterest)
 			LeaMapsCB["ShowZoneCrossings"]:HookScript("OnClick", SetPointsOfInterest)
 			LeaMapsCB["ShowOpposingPoi"]:HookScript("OnClick", SetPointsOfInterest)
+			LeaMapsCB["ShowUndiscoveredPoi"]:HookScript("OnClick", function()
+				SetPOIExploreEvents()
+				SetPointsOfInterest()
+			end)
 
 			-- Back to Main Menu button click
 			poiFrame.b:HookScript("OnClick", function()
@@ -8398,6 +10011,9 @@
 				LeaMapsLC["ShowSpiritHealers"] = "On"
 				LeaMapsLC["ShowZoneCrossings"] = "On"
 				LeaMapsLC["ShowOpposingPoi"] = "Off"
+				LeaMapsLC["ShowUndiscoveredPoi"] = "On"
+				LeaMapsLC["PoiIconSize"] = 100
+				SetPOIExploreEvents()
 				SetPointsOfInterest()
 				poiFrame:Hide(); poiFrame:Show()
 			end)
@@ -8413,6 +10029,9 @@
 					LeaMapsLC["ShowSpiritHealers"] = "On"
 					LeaMapsLC["ShowZoneCrossings"] = "On"
 					LeaMapsLC["ShowOpposingPoi"] = "Off"
+					LeaMapsLC["ShowUndiscoveredPoi"] = "On"
+					LeaMapsLC["PoiIconSize"] = 100
+					SetPOIExploreEvents()
 					SetPointsOfInterest()
 					if poiFrame:IsShown() then poiFrame:Hide(); poiFrame:Show(); end
 				else
@@ -8421,13 +10040,42 @@
 				end
 			end)
 
+			-- Function to apply the option state (shows or removes the icons and registers the exploration event if needed)
+			SetPointsOfInterestState = function()
+				SetPOIExploreEvents()
+				SetPointsOfInterest()
+			end
+
+		end
+
+		-- Set up the option at login if it's on and when the option is clicked
+		local function UpdatePointsOfInterest()
+			if LeaMapsLC["ShowPointsOfInterest"] == "On" and not SetPointsOfInterestState and InCombatLockdown() then LeaMapsLC:AfterCombat(UpdatePointsOfInterest) return end -- (set up after combat)
+			if LeaMapsLC["ShowPointsOfInterest"] == "On" and not SetPointsOfInterestState then
+				SetupPointsOfInterest()
+				if WorldMapFrame:IsShown() then SetPointsOfInterestState() end -- (turned on with the map open)
+			elseif SetPointsOfInterestState then
+				SetPointsOfInterestState()
+			end
+		end
+		if LeaMapsLC["ShowPointsOfInterest"] == "On" then UpdatePointsOfInterest() end
+		LeaMapsCB["ShowPointsOfInterest"]:HookScript("OnClick", UpdatePointsOfInterest)
+
 		end
 
 		----------------------------------------------------------------------
 		-- Show unexplored areas
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["RevealMap"] == "On" then
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupRevealMap only runs once). While the option is off, the pin hooks do nothing and the overlays
+		-- are hidden.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, hooks, events, timers or textures), apart from the checkbox click hook at the end. Anything
+		-- new goes in SetupRevealMap, not at the top level of this section.
+		local SetRevealState -- Function to show or hide the overlays now (set when the option is first set up)
+
+		local function SetupRevealMap()
 
 			-- Overlays are textures of our own created on the map exploration pins (world map and battlefield map).
 			-- Blizzard's texture pools, texture load groups and pin fields are never changed, so the map's own code
@@ -8489,6 +10137,7 @@
 
 				-- Remove existing overlays
 				ReleaseOverlays(pin)
+				if LeaMapsLC["RevealMap"] ~= "On" then return end -- (option is off, the overlays stay hidden)
 
 				local map = pin:GetMap(); if not map then return end
 				local mapID = map:GetMapID(); if not mapID then return end
@@ -8572,7 +10221,9 @@
 			end
 
 			-- Function to hook a map exploration pin (post-hooks only)
+			local hookedPins = {} -- Pins that are hooked (used to show or hide the overlays when the option is clicked)
 			local function SetupRevealPin(pin)
+				hookedPins[pin] = true
 				hooksecurefunc(pin, "RemoveAllData", ReleaseOverlays)
 				hooksecurefunc(pin, "RefreshOverlays", RefreshOverlays)
 				-- Draw now if the map is already showing (such as the battlefield map)
@@ -8584,10 +10235,23 @@
 			for pin in WorldMapFrame:EnumeratePinsByTemplate("MapExplorationPinTemplate") do
 				SetupRevealPin(pin)
 			end
-			if BattlefieldMapFrame then
+			local function SetupBattlefieldPins()
 				for pin in BattlefieldMapFrame:EnumeratePinsByTemplate("MapExplorationPinTemplate") do
 					SetupRevealPin(pin)
 				end
+			end
+			if BattlefieldMapFrame then
+				SetupBattlefieldPins()
+			else
+				-- The battlefield map isn't loaded yet so hook its pins when the game loads it
+				local bfLoadEvents = CreateFrame("Frame")
+				bfLoadEvents:RegisterEvent("ADDON_LOADED")
+				bfLoadEvents:SetScript("OnEvent", function(self, event, name)
+					if name == "Blizzard_BattlefieldMap" then
+						self:UnregisterEvent("ADDON_LOADED")
+						SetupBattlefieldPins()
+					end
+				end)
 			end
 
 			-- Create tint frame
@@ -8596,7 +10260,7 @@
 			-- Add controls
 			LeaMapsLC:MakeTx(tintFrame, "Settings", 16, -72)
 			LeaMapsLC:MakeCB(tintFrame, "RevTint", "Tint unexplored areas", 16, -92, false, "If checked, unexplored areas will be tinted.")
-			LeaMapsLC:MakeTx(tintFrame, "Color", 16, -132)
+			if LeaMapsCB["RevTint"].f:GetStringWidth() > 300 then LeaMapsCB["RevTint"].f:SetWidth(300) end -- (Keep the label clear of the color square)
 
 			-- Tint color (see LeaMapsLC:CreateColorPicker)
 			local function ApplyTintColor()
@@ -8604,9 +10268,10 @@
 					ApplyTint(state)
 				end
 			end
+			LeaMapsLC:MakeTx(tintFrame, "Color", 16, -132)
 			local tintPicker = LeaMapsLC:CreateColorPicker(tintFrame, 16, -152, {
 				{key = "RevTint", label = "Tint color", def = {0.6, 0.6, 1, 1}},
-			}, ApplyTintColor)
+			}, ApplyTintColor, -92)
 
 			-- Function to set tint color (the color can only be changed while Tint unexplored areas is checked)
 			local function SetTintCol()
@@ -8614,7 +10279,7 @@
 				tintPicker:SetEnabled(LeaMapsLC["RevTint"] == "On")
 			end
 
-			-- Set tint properties when the option is changed and on startup
+			-- Set tint properties when the option is changed and when the option is set up
 			LeaMapsCB["RevTint"]:HookScript("OnClick", SetTintCol)
 			SetTintCol()
 
@@ -8646,18 +10311,50 @@
 				end
 			end)
 
+			-- Function to show or hide the overlays now on maps that are showing (RefreshOverlays hides them while the
+			-- option is off)
+			SetRevealState = function()
+				for pin in pairs(hookedPins) do
+					local map = pin:GetMap()
+					if map and map:IsShown() then RefreshOverlays(pin) else ReleaseOverlays(pin) end
+				end
+			end
+
 		end
+
+		-- Set up the option at login if it's on and when the option is clicked
+		local function UpdateRevealMap()
+			if LeaMapsLC["RevealMap"] == "On" and not SetRevealState and InCombatLockdown() then LeaMapsLC:AfterCombat(UpdateRevealMap) return end -- (set up after combat)
+			if LeaMapsLC["RevealMap"] == "On" and not SetRevealState then
+				SetupRevealMap() -- (this draws the overlays on maps that are showing)
+			elseif SetRevealState then
+				SetRevealState()
+			end
+		end
+		if LeaMapsLC["RevealMap"] == "On" then UpdateRevealMap() end
+		LeaMapsCB["RevealMap"]:HookScript("OnClick", UpdateRevealMap)
 
 		----------------------------------------------------------------------
 		-- Show discovery button
 		----------------------------------------------------------------------
 
-		if LeaMapsLC["ShowDiscoveryAreas"] == "On" and Leatrix_Maps["MinimapAreaGrid"] and Leatrix_Maps["MinimapExplore"] then (function() -- Runs in its own function so its locals don't count towards this function's limit of 200
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupDiscovery only runs once). Turning it off hides the discovery button and the discovery areas, and
+		-- stops the exploration event. While the option is off, the hooks do nothing.
+		-- Keep it this way when changing this code: if the option is unchecked at login, nothing in this section may run
+		-- at login (no frames, textures, fonts, hooks, events or timers), apart from the checkbox click hook at the end.
+		-- Anything new goes in SetupDiscovery, not at the top level of this section.
+		-- (in a do block, and SetupDiscovery is its own function, so their locals don't count towards this function's limit of 200)
+		do
+
+		local SetDiscoveryState -- Function to apply the option state (set when the option is first set up)
+
+		local function SetupDiscovery()
 
 			-- A button on the world map shows or hides the discovery areas: every area of the zone shown that uncovers part of
 			-- the map when it's discovered and that you haven't explored yet, outlined on its real ground (from the terrain
 			-- files, in Leatrix_Maps_Discovery.lua) and numbered.  Explored areas are shown too if Show explored areas is
-			-- checked in the configuration panel.  The option needs a reload: while it's off, none of this runs.
+			-- checked in the configuration panel.
 			-- Blizzard's frames, pins and tables are only read, never changed.
 
 			local tileSize = 1600 / 3 -- Yards per minimap tile (533.33)
@@ -8697,7 +10394,7 @@
 				tipBg:SetVertexColor(c[1], c[2], c[3], c[7])
 				local scale = tip:GetEffectiveScale()
 				local px = 1
-				if scale and not IsSecret(scale) and PixelUtil and PixelUtil.GetNearestPixelSize then px = PixelUtil.GetNearestPixelSize(1, scale, 1) end
+				if not IsSecret(scale) and scale and PixelUtil and PixelUtil.GetNearestPixelSize then px = PixelUtil.GetNearestPixelSize(1, scale, 1) end
 				local top, bottom, left, right = tipLines[1], tipLines[2], tipLines[3], tipLines[4]
 				top:ClearAllPoints(); top:SetPoint("TOPLEFT"); top:SetPoint("TOPRIGHT"); top:SetHeight(px)
 				bottom:ClearAllPoints(); bottom:SetPoint("BOTTOMLEFT"); bottom:SetPoint("BOTTOMRIGHT"); bottom:SetHeight(px)
@@ -8764,7 +10461,8 @@
 					exploreState[inst] = st
 					for mapID, overlays in pairs(ExploreData or {}) do
 						if zoneInst[mapID] == nil then
-							local mapInst = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(0.5, 0.5))
+							vec:SetXY(0.5, 0.5)
+							local mapInst = C_Map.GetWorldPosFromMapPos(mapID, vec)
 							zoneInst[mapID] = mapInst or false
 						end
 						if zoneInst[mapID] == inst then
@@ -8989,7 +10687,7 @@
 				if not mapID or not ExploreData or not GridData then return end
 				vec:SetXY(0.5, 0.5)
 				local inst = C_Map.GetWorldPosFromMapPos(mapID, vec)
-				if not inst or IsSecret(inst) or not GridData[inst] then return end
+				if IsSecret(inst) or not inst or not GridData[inst] then return end
 				local st = GetExploreState(inst, mapID)
 				local total, left, seen = 0, 0, {}
 				local names = wantNames and {}
@@ -9271,7 +10969,7 @@
 			function UpdateNormalThickness()
 				if numNormLines == 0 then return end
 				local scale = container:GetCanvasScale()
-				if not scale or IsSecret(scale) or scale <= 0 then return end
+				if IsSecret(scale) or not scale or scale <= 0 then return end
 				if abs(scale - normScale) / normScale < 0.1 then return end -- Only when it has changed noticeably
 				normScale = scale
 				normThick = 1.5 / scale
@@ -9343,8 +11041,10 @@
 				local layerInfo = layers and layers[1]
 				if not layerInfo or not layerInfo.layerWidth or not layerInfo.layerHeight then return end
 				local lw, lh = layerInfo.layerWidth, layerInfo.layerHeight
-				local inst, p00 = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(0, 0))
-				local inst11, p11 = C_Map.GetWorldPosFromMapPos(mapID, CreateVector2D(1, 1))
+				vec:SetXY(0, 0)
+				local inst, p00 = C_Map.GetWorldPosFromMapPos(mapID, vec)
+				vec:SetXY(1, 1)
+				local inst11, p11 = C_Map.GetWorldPosFromMapPos(mapID, vec)
 				if not inst or inst ~= inst11 or not p00 or not p11 or not GridData[inst] then return end
 				local north, west, south, east = p00.x, p00.y, p11.x, p11.y
 				if north <= south or west <= east then return end
@@ -9357,7 +11057,7 @@
 				if r1 < 0 then r1 = 0 end; if r2 > 63 then r2 = 63 end
 				if (c2 - c1 + 1) * (r2 - r1 + 1) > 400 then return end
 				local scale = container:GetCanvasScale()
-				if scale and not IsSecret(scale) and scale > 0 then normScale = scale end
+				if not IsSecret(scale) and scale and scale > 0 then normScale = scale end
 				normThick = 1.5 / normScale
 				local unit = tileSize / 16 * ppx -- One square in canvas units (the canvas keeps the map's proportions)
 				normFrame:Show()
@@ -9405,7 +11105,7 @@
 			local hlColor = {1, 1, 1, 0.25}
 			local hlPools = {} -- By frame: {textures, number used}
 			function DrawHoverHighlight(zone, onlyFrame)
-				for i = 1, 1 do
+				do
 					local frame = normFrame
 					if not onlyFrame or onlyFrame == frame then
 						local pool = hlPools[frame]
@@ -9473,7 +11173,7 @@
 
 			-- Function to get the instance and world position under the pointer on a zone map, nil if none
 			local function GetPointerWorld()
-				if not normFrame:IsShown() or not container:IsMouseOver() then return end
+				if not normFrame:IsShown() or not LeaMapsLC:IsPointerOnMap() then return end
 				local x, y = container:GetNormalizedCursorPosition()
 				if IsSecret(x, y) or not x or not y or x < 0 or x > 1 or y < 0 or y > 1 then return end
 				local mapID = WorldMapFrame:GetMapID()
@@ -9492,7 +11192,7 @@
 				hoverLabel:ClearAllPoints()
 				local bar = LeaMapsLC.coordsBar
 				local barBottom, mapBottom = bar and bar:IsShown() and bar:GetBottom(), WorldMapFrame.ScrollContainer:GetBottom()
-				if barBottom and mapBottom and not IsSecret(barBottom, mapBottom) and barBottom >= mapBottom - 2 then
+				if not IsSecret(barBottom, mapBottom) and barBottom and mapBottom and barBottom >= mapBottom - 2 then
 					hoverLabel:SetPoint("BOTTOM", bar, "TOP", 0, 4)
 				else
 					hoverLabel:SetPoint("BOTTOM", WorldMapFrame.ScrollContainer, "BOTTOM", 0, 8)
@@ -9578,7 +11278,7 @@
 				btn:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight", "ADD")
 				if btn.SetMotionScriptsWhileDisabled then btn:SetMotionScriptsWhileDisabled(true) end -- Tooltip still shows when locked out
 				local function Layout(self, w)
-					if not w or IsSecret(w) or w <= 0 then return end
+					if IsSecret(w) or not w or w <= 0 then return end
 					if self.inTitle then
 						-- Title bar look: a simple white symbol, like the maximise and close buttons
 						if self.glyph then self.glyph:SetSize(w * 0.8, w * 0.8) end
@@ -9677,6 +11377,7 @@
 				if not available then btn.on:Hide() end
 			end
 
+			local screenCovered -- The Handheld theme's power screen covers the map (the button is hidden while it does)
 			local discBtn = CreateFrame("Button", nil, container)
 			discBtn:SetSize(32, 32)
 			StyleRoundButton(discBtn, "Interface\\Icons\\Ability_Hunter_Pathfinding") -- Compass (exploring)
@@ -9693,7 +11394,7 @@
 				local maxButton = WorldMapFrame.BorderFrame and WorldMapFrame.BorderFrame.MaximizeMinimizeFrame
 				if maxButton and maxButton:IsVisible() then
 					local size = maxButton:GetHeight()
-					if not size or IsSecret(size) or size < 12 or size > 32 then size = 22 end
+					if IsSecret(size) or not size or size < 12 or size > 32 then size = 22 end
 					discBtn:SetSize(size, size) -- (the same size as the maximise button)
 					SetTitleLook(discBtn, true)
 					-- With the simple map frame and the quest log open, the quest log's search box and settings button are in
@@ -9703,7 +11404,7 @@
 					if LeaMapsLC["SimpleMapFrame"] == "On" and QuestMapFrame and QuestMapFrame:IsShown() then
 						local right, mLeft = container:GetRight(), maxButton:GetLeft()
 						local cScale, mScale, bScale = container:GetEffectiveScale(), maxButton:GetEffectiveScale(), discBtn:GetEffectiveScale()
-						if right and mLeft and cScale and mScale and bScale and not IsSecret(right, mLeft, cScale) and not IsSecret(mScale, bScale) and bScale > 0 then
+						if not IsSecret(right, mLeft, cScale) and not IsSecret(mScale, bScale) and right and mLeft and cScale and mScale and bScale and bScale > 0 then
 							local d = (right * cScale - mLeft * mScale) / bScale - 4
 							if d < -14 then dx = d end
 						end
@@ -9711,7 +11412,7 @@
 					discBtn:SetPoint("RIGHT", maxButton, "LEFT", dx, 0)
 					discBtn:SetFrameStrata(maxButton:GetFrameStrata())
 					local level = maxButton:GetFrameLevel()
-					discBtn.titleLevel = (level and not IsSecret(level) and level or 10) + 1
+					discBtn.titleLevel = (not IsSecret(level) and level or 10) + 1
 					return
 				end
 				discBtn:SetFrameStrata(container:GetFrameStrata())
@@ -9734,6 +11435,8 @@
 			-- show anything (maps that aren't zone or city maps, while a dungeon map is shown, a zone with no discovery areas or
 			-- one you've fully explored), but it can still be clicked so the areas can be hidden from any map.
 			function UpdateDiscBtn()
+				if LeaMapsLC["ShowDiscoveryAreas"] ~= "On" then discBtn:Hide() return end -- (option is off, no button)
+				if screenCovered then if not discBtn.fadeOut:IsPlaying() then discBtn:Hide() end return end -- (power screen)
 				local on = LeaMapsLC["DiscoveryAreasOn"] == "On"
 				local mapID = on and WorldMapFrame:GetMapID()
 				local info = mapID and C_Map.GetMapInfo(mapID)
@@ -9770,6 +11473,41 @@
 				if on then discBtn:SetEnabled(true) end -- (while it's selected it can always be clicked to hide the areas)
 				ApplyTitleLook(discBtn)
 				discBtn:Show()
+			end
+
+			-- Fade out with the Handheld theme's screen when the power is turned off, and fade in with the map when the
+			-- screen shows it again (animation groups, no OnUpdate). The fades are the same length and ease as the screen's.
+			-- The fade out keeps its final alpha (0) and hides the button; UpdateDiscBtn sets the alpha again (through
+			-- SetButtonAvailable) before the button is shown.
+			discBtn.fadeOut = discBtn:CreateAnimationGroup()
+			discBtn.fadeOut:SetToFinalAlpha(true)
+			local discFadeOut = discBtn.fadeOut:CreateAnimation("Alpha")
+			discFadeOut:SetToAlpha(0)
+			discFadeOut:SetDuration(0.35)
+			discFadeOut:SetSmoothing("OUT")
+			discBtn.fadeOut:SetScript("OnFinished", function() discBtn:Hide() end)
+			discBtn.fadeIn = discBtn:CreateAnimationGroup()
+			local discFadeIn = discBtn.fadeIn:CreateAnimation("Alpha")
+			discFadeIn:SetFromAlpha(0)
+			discFadeIn:SetDuration(0.5)
+			LeaMapsLC.OnScreenCover = function(covered)
+				if covered then
+					screenCovered = true
+					discBtn.fadeIn:Stop()
+					if tip:GetOwner() == discBtn then tip:Hide() end
+					if discBtn:IsShown() then
+						discFadeOut:SetFromAlpha(discBtn:GetAlpha()) -- (0.5 while it's not available)
+						discBtn.fadeOut:Play()
+					end
+				elseif screenCovered then -- (once, when the boot fades into the map or the screen is hidden)
+					screenCovered = nil
+					discBtn.fadeOut:Stop()
+					if WorldMapFrame:IsShown() then UpdateDiscBtn() else discBtn:Hide() end
+					if discBtn:IsShown() then
+						discFadeIn:SetToAlpha(discBtn:GetAlpha())
+						discBtn.fadeIn:Play()
+					end
+				end
 			end
 
 			discBtn:SetScript("OnClick", function(self)
@@ -9885,8 +11623,9 @@
 			----------------------------------------------------------------------
 
 			local discPanel = LeaMapsLC:CreatePanel("Show discovery button", "discPanel")
-			LeaMapsLC:MakeTx(discPanel, "Settings", 16, -72)
-			LeaMapsLC:MakeCB(discPanel, "DiscoveryShowExplored", "Show explored areas", 16, -92, false, "If checked, discovery areas you have already explored will be shown too, with a green tint and their numbers in grey.|n|nIf unchecked, only areas you still need to discover will be shown.")
+			LeaMapsLC:MakeTx(discPanel, "Colors", 16, -72)
+			LeaMapsLC:MakeTx(discPanel, "Settings", 16, -210)
+			LeaMapsLC:MakeCB(discPanel, "DiscoveryShowExplored", "Show explored areas", 16, -230, false, "If checked, discovery areas you have already explored will be shown too, with a green tint and their numbers in grey.|n|nIf unchecked, only areas you still need to discover will be shown.")
 
 			-- Function to apply the settings (only while the areas are shown, as nothing is drawn otherwise)
 			local function SetDiscoveryFunc()
@@ -9896,16 +11635,16 @@
 				end
 			end
 			LeaMapsCB["DiscoveryShowExplored"]:HookScript("OnClick", SetDiscoveryFunc)
+			if LeaMapsCB["DiscoveryShowExplored"].f:GetStringWidth() > 300 then LeaMapsCB["DiscoveryShowExplored"].f:SetWidth(300) end -- (Keep the label clear of the color square)
 
 			-- Colors (see LeaMapsLC:CreateColorPicker)
-			LeaMapsLC:MakeTx(discPanel, "Colors", 16, -132)
 			local function ApplyDiscColors()
 				local u, x = discColors.unexploredFill, discColors.exploredFill
 				u[1], u[2], u[3], u[4] = LeaMapsLC["DiscUnexR"], LeaMapsLC["DiscUnexG"], LeaMapsLC["DiscUnexB"], LeaMapsLC["DiscUnexA"]
 				x[1], x[2], x[3], x[4] = LeaMapsLC["DiscExpR"], LeaMapsLC["DiscExpG"], LeaMapsLC["DiscExpB"], LeaMapsLC["DiscExpA"]
 				RecolorDiscovery()
 			end
-			local discPicker = LeaMapsLC:CreateColorPicker(discPanel, 16, -152, {
+			local discPicker = LeaMapsLC:CreateColorPicker(discPanel, 16, -92, {
 				{key = "DiscUnex", label = "Areas to discover", def = {1, 0.75, 0.1, 0.25}},
 				{key = "DiscExp", label = "Explored areas", def = {0.2, 1, 0.2, 0.22}},
 			}, ApplyDiscColors)
@@ -9939,9 +11678,35 @@
 				end
 			end)
 
+			-- Function to apply the option state (off: the areas are hidden and the button is removed)
+			SetDiscoveryState = function()
+				if LeaMapsLC["ShowDiscoveryAreas"] ~= "On" and LeaMapsLC["DiscoveryAreasOn"] == "On" then
+					LeaMapsLC["DiscoveryAreasOn"] = "Off"
+					discEvents:UnregisterEvent("MAP_EXPLORATION_UPDATED")
+					RefreshNormalDiscovery() -- (hides the areas)
+				end
+				if tip:GetOwner() == discBtn then tip:Hide() end
+				if WorldMapFrame:IsShown() then UpdateDiscBtn() else discBtn:Hide() end
+			end
+
 			if WorldMapFrame:IsShown() then UpdateDiscBtn() end
 
-		end)() end
+		end
+
+		-- Set up the option at login if it's on and when the option is clicked
+		local function UpdateDiscovery()
+			if not Leatrix_Maps["MinimapAreaGrid"] or not Leatrix_Maps["MinimapExplore"] then return end
+			if LeaMapsLC["ShowDiscoveryAreas"] == "On" and not SetDiscoveryState and InCombatLockdown() then LeaMapsLC:AfterCombat(UpdateDiscovery) return end -- (set up after combat)
+			if LeaMapsLC["ShowDiscoveryAreas"] == "On" and not SetDiscoveryState then
+				SetupDiscovery() -- (this shows the button if the map is open)
+			elseif SetDiscoveryState then
+				SetDiscoveryState()
+			end
+		end
+		if LeaMapsLC["ShowDiscoveryAreas"] == "On" then UpdateDiscovery() end
+		LeaMapsCB["ShowDiscoveryAreas"]:HookScript("OnClick", UpdateDiscovery)
+
+		end
 
 		----------------------------------------------------------------------
 		-- Show minimap icon
@@ -10059,7 +11824,7 @@
 			maintitle:ClearAllPoints()
 			maintitle:SetPoint("TOP", 0, -72)
 
-			local expTitle = LeaMapsLC:MakeTx(interPanel, "Shadowlands", 0, 0)
+			local expTitle = LeaMapsLC:MakeTx(interPanel, "Forever", 0, 0)
 			expTitle:SetFont(expTitle:GetFont(), 32)
 			expTitle:ClearAllPoints()
 			expTitle:SetPoint("TOP", 0, -152)
@@ -10075,7 +11840,7 @@
 			slashTitle:SetPoint("BOTTOM", subTitle, "TOP", 0, 40)
 			slashTitle:SetScript("OnMouseUp", function(self, button)
 				if button == "LeftButton" then
-					SlashCmdList["Leatrix_Maps"]("")
+					LeaMapsLC:TogglePanel()
 				end
 			end)
 			slashTitle:SetScript("OnEnter", function()
@@ -10092,18 +11857,259 @@
 			pTex:SetAlpha(0.2)
 			pTex:SetTexCoord(0, 1, 1, 0)
 
-			expTitle:SetText(L["Forever"])
 			local category = Settings.RegisterCanvasLayoutCategory(interPanel, "Leatrix Maps")
 			Settings.RegisterAddOnCategory(category)
 
 		end
 
 		----------------------------------------------------------------------
-		-- Final code
+		-- Enhance player icons
 		----------------------------------------------------------------------
 
-		-- Hide the battlefield map tab because it's shown even when enhance battlefield map is disabled
-		BattlefieldMapTab:Hide()
+		-- The option doesn't need a reload. Nothing below is set up unless the option is on, either at login or when it's
+		-- turned on (SetupPlayerIcons only runs once). While the option is off, the hook does nothing, and turning it off
+		-- puts the icons back to the map's own sizes.
+		-- Keep it this way when changing this code: if the option is unchecked at login (or locked), nothing in this
+		-- section may run at login (no frames, hooks, events, timers or icon size changes), apart from the checkbox click
+		-- hook at the end. Anything new goes in SetupPlayerIcons, not at the top level of this section.
+		-- (in a do block as the main function is near the limit for local variables)
+		do
+
+		local SetPlayerIconsState -- Function to apply the option state (set when the option is first set up)
+
+		local function SetupPlayerIcons()
+
+			-- The world map's group pin draws the player arrow and the party and raid icons. The sizes are set on the pin
+			-- straight after the map sets its own (a post-hook on the pin's SynchronizePinSizes, which runs when the map is
+			-- shown, resized or zoomed), as a percentage of the map's own sizes. Nothing is written into the map's size table,
+			-- so the map's code never reads a value from us.
+			local provider
+			for dataProvider in pairs(WorldMapFrame.dataProviders or {}) do
+				if dataProvider.pin and dataProvider.EnumerateUnitPinSizes and dataProvider.pin.SynchronizePinSizes then
+					provider = dataProvider
+					break
+				end
+			end
+
+			-- Function to set the sizes (units the map is hiding have a size of 0 and are left alone, and while the option is
+			-- off the sizes are the map's own, the same as the map's SynchronizePinSizes sets)
+			local function ApplySizes()
+				if not provider then return end
+				local pin = provider.pin
+				if pin:IsProtected() then return end -- (protected frames are never changed)
+				local scale = pin:GetMap():GetCanvasScale()
+				if not scale or scale <= 0 or (issecretvalue and issecretvalue(scale)) then return end
+				local on = LeaMapsLC["EnhancePlayerIcons"] == "On"
+				for unit, size in provider:EnumerateUnitPinSizes() do
+					if size and size > 0 then
+						local percent = not on and 100 or unit == "player" and LeaMapsLC["PlayerArrowPercent"] or LeaMapsLC["GroupIconPercent"]
+						pin:SetPinSize(unit, size * percent / 100 / scale)
+					end
+				end
+			end
+			if provider then
+				hooksecurefunc(provider.pin, "SynchronizePinSizes", function()
+					if LeaMapsLC["EnhancePlayerIcons"] == "On" then ApplySizes() end -- (option is off, the map's own sizes stay)
+				end)
+			end
+			SetPlayerIconsState = ApplySizes
+
+			-- Create configuration panel
+			local iconsPanel = LeaMapsLC:CreatePanel("Enhance player icons", "iconsPanel")
+			LeaMapsLC:MakeTx(iconsPanel, "Player arrow", 16, -72)
+			LeaMapsLC:MakeSL(iconsPanel, "PlayerArrowPercent", "Arrow Size", "Drag to set the size of your player arrow.", 100, 300, 10, 36, -112, "%.0f")
+			LeaMapsLC:MakeTx(iconsPanel, "Group icons", 16, -162)
+			LeaMapsLC:MakeSL(iconsPanel, "GroupIconPercent", "Icon Size", "Drag to set the size of the party and raid member icons.", 100, 300, 10, 36, -202, "%.0f")
+
+			----------------------------------------------------------------------
+			-- Preview (your faction's capital city with the player arrow and a few group icons at the size they will be
+			-- on screen, frames and textures of our own only, like the Enhance battlefield map preview)
+			----------------------------------------------------------------------
+
+			-- The map's own sizes (read from the map, the game's defaults if they can't be read)
+			local baseArrow, baseGroup = 27, 11
+			if provider then
+				for unit, size in provider:EnumerateUnitPinSizes() do
+					if unit == "player" and size and size > 0 then baseArrow = size end
+					if unit == "party" and size and size > 0 then baseGroup = size end
+				end
+			end
+
+			LeaMapsLC:MakeTx(iconsPanel, "Preview", 356, -72)
+			local pvWidth, pvHeight = 196, 150
+			local pv = CreateFrame("Frame", nil, iconsPanel)
+			pv:SetPoint("TOPLEFT", iconsPanel, "TOPLEFT", 356, -92)
+			pv:SetSize(pvWidth, pvHeight)
+			pv:SetClipsChildren(true)
+			local pvBack = pv:CreateTexture(nil, "BACKGROUND", nil, -8)
+			pvBack:SetAllPoints()
+			pvBack:SetColorTexture(0, 0, 0, 1)
+
+			-- Map tiles (drawn the first time the panel is shown)
+			local pvCanvas = CreateFrame("Frame", nil, pv)
+			pvCanvas:SetAllPoints()
+
+			-- Icons (the arrow is drawn above the group icons, like the real map)
+			local pvIcons = CreateFrame("Frame", nil, pv)
+			pvIcons:SetAllPoints()
+			pvIcons:SetFrameLevel(pvCanvas:GetFrameLevel() + 2)
+			local pvArrow = pvIcons:CreateTexture(nil, "OVERLAY", nil, 2)
+			pvArrow:SetAtlas("UI-WorldMapArrow")
+			pvArrow:SetPoint("CENTER", pv, "CENTER")
+			local pvGroup = {}
+			local pvGroupInfo = { -- Offsets from the arrow (as a part of the preview size) and class colors
+				{-0.26, 0.20, 0.78, 0.61, 0.43},	-- Warrior
+				{ 0.24, 0.26, 0.25, 0.78, 0.92},	-- Mage
+				{ 0.20, -0.28, 0.96, 0.55, 0.73},	-- Paladin
+				{-0.22, -0.24, 1.00, 1.00, 1.00},	-- Priest
+			}
+			for i, info in ipairs(pvGroupInfo) do
+				local t = pvIcons:CreateTexture(nil, "OVERLAY", nil, 1)
+				t:SetTexture("Interface\\MINIMAP\\partyraidblipsv2")
+				t:SetTexCoord(0.015625, 0.3125, 0.03125, 0.59375)
+				t:SetVertexColor(info[3], info[4], info[5], 1)
+				t:SetPoint("CENTER", pv, "CENTER", info[1] * pvWidth, info[2] * pvHeight)
+				pvGroup[i] = t
+			end
+
+			-- Thin border round the preview
+			local pvBorder = CreateFrame("Frame", nil, iconsPanel, "BackdropTemplate")
+			pvBorder:SetPoint("TOPLEFT", pv, "TOPLEFT", -1, 1)
+			pvBorder:SetPoint("BOTTOMRIGHT", pv, "BOTTOMRIGHT", 1, -1)
+			pvBorder:SetBackdrop({edgeFile = "Interface\\Buttons\\WHITE8X8", edgeSize = 1})
+			pvBorder:SetBackdropBorderColor(0.4, 0.4, 0.4, 1)
+			pvBorder:SetFrameLevel(pvIcons:GetFrameLevel() + 1)
+
+			-- Function to draw the map (Stormwind or Orgrimmar, cover fit)
+			local pvDrawn
+			local function DrawPreviewMap()
+				if pvDrawn then return end
+				local mapID = UnitFactionGroup("player") == "Horde" and 1454 or 1453
+				local layers = C_Map.GetMapArtLayers(mapID)
+				local layerInfo = layers and layers[1]
+				local textures = layerInfo and C_Map.GetMapArtLayerTextures(mapID, 1)
+				if not textures then return end
+				pvDrawn = true
+				local layerW, layerH = layerInfo.layerWidth, layerInfo.layerHeight
+				local tileW, tileH = layerInfo.tileWidth, layerInfo.tileHeight
+				local scale = math.max(pvWidth / layerW, pvHeight / layerH)
+				local left, top = (pvWidth - layerW * scale) / 2, -(pvHeight - layerH * scale) / 2
+				local cols = ceil(layerW / tileW)
+				for i, fileID in ipairs(textures) do
+					local col, row = (i - 1) % cols, floor((i - 1) / cols)
+					local t = pvCanvas:CreateTexture(nil, "BACKGROUND", nil, 1)
+					t:SetTexture(fileID, nil, nil, "TRILINEAR")
+					t:SetSize(tileW * scale, tileH * scale)
+					t:SetPoint("TOPLEFT", pvCanvas, "TOPLEFT", left + col * tileW * scale, top - row * tileH * scale)
+				end
+			end
+			iconsPanel:HookScript("OnShow", DrawPreviewMap)
+
+			-- Function to set the preview icon sizes
+			local function UpdatePreview()
+				local arrow = baseArrow * LeaMapsLC["PlayerArrowPercent"] / 100
+				pvArrow:SetSize(arrow, arrow)
+				local group = baseGroup * LeaMapsLC["GroupIconPercent"] / 100
+				for i, t in ipairs(pvGroup) do t:SetSize(group, group) end
+			end
+
+			-- Function to show the slider values as percentages and set the sizes
+			local function SetSizes()
+				LeaMapsCB["PlayerArrowPercent"].f:SetFormattedText("%.0f%%", LeaMapsLC["PlayerArrowPercent"])
+				LeaMapsCB["GroupIconPercent"].f:SetFormattedText("%.0f%%", LeaMapsLC["GroupIconPercent"])
+				ApplySizes()
+				UpdatePreview()
+			end
+			SetSizes() -- (sets the sizes and the slider values when the option is set up)
+			LeaMapsCB["PlayerArrowPercent"]:HookScript("OnValueChanged", SetSizes)
+			LeaMapsCB["GroupIconPercent"]:HookScript("OnValueChanged", SetSizes)
+
+			-- Back to Main Menu button click
+			iconsPanel.b:HookScript("OnClick", function()
+				iconsPanel:Hide()
+				LeaMapsLC["PageF"]:Show()
+			end)
+
+			-- Reset button click
+			iconsPanel.r:HookScript("OnClick", function()
+				LeaMapsLC["PlayerArrowPercent"], LeaMapsLC["GroupIconPercent"] = 100, 100
+				SetSizes()
+				iconsPanel:Hide(); iconsPanel:Show()
+			end)
+
+			-- Show configuration panel when configuration button is clicked
+			LeaMapsCB["EnhancePlayerIconsBtn"]:HookScript("OnClick", function()
+				if IsShiftKeyDown() and IsControlKeyDown() then
+					-- Preset profile
+					LeaMapsLC["PlayerArrowPercent"], LeaMapsLC["GroupIconPercent"] = 100, 100
+					SetSizes()
+					if iconsPanel:IsShown() then iconsPanel:Hide(); iconsPanel:Show(); end
+				else
+					iconsPanel:Show()
+					LeaMapsLC["PageF"]:Hide()
+				end
+			end)
+
+		end
+
+		-- Set up the option at login if it's on and when the option is clicked (not if the option is locked)
+		local function UpdatePlayerIcons()
+			if LeaLockList["EnhancePlayerIcons"] then return end
+			if LeaMapsLC["EnhancePlayerIcons"] == "On" and not SetPlayerIconsState and InCombatLockdown() then LeaMapsLC:AfterCombat(UpdatePlayerIcons) return end -- (set up after combat)
+			if LeaMapsLC["EnhancePlayerIcons"] == "On" and not SetPlayerIconsState then
+				SetupPlayerIcons() -- (this sets the sizes)
+			elseif SetPlayerIconsState then
+				SetPlayerIconsState()
+			end
+		end
+		if LeaMapsLC["EnhancePlayerIcons"] == "On" then UpdatePlayerIcons() end
+		LeaMapsCB["EnhancePlayerIcons"]:HookScript("OnClick", UpdatePlayerIcons)
+
+		end
+
+		----------------------------------------------------------------------
+		-- Panel transparency and scale (the configuration panels are set when they are shown)
+		----------------------------------------------------------------------
+
+		do
+
+			-- Function to set panel transparency (the background color, the textures stay as they are)
+			local function SetPanelAlpha()
+				LeaMapsLC["PageF"].t:SetAlpha(1 - LeaMapsLC["MapsPanelAlpha"])
+				LeaMapsCB["MapsPanelAlpha"].f:SetFormattedText("%.0f%%", LeaMapsLC["MapsPanelAlpha"] * 100)
+			end
+
+			-- Set transparency on startup and when the slider is changed
+			SetPanelAlpha()
+			LeaMapsCB["MapsPanelAlpha"]:HookScript("OnValueChanged", SetPanelAlpha)
+
+			-- Function to set panel scale (the panel goes back to the middle of the screen so it stays in view)
+			local function SetPanelScale()
+				LeaMapsLC["MainPanelA"], LeaMapsLC["MainPanelR"], LeaMapsLC["MainPanelX"], LeaMapsLC["MainPanelY"] = "CENTER", "CENTER", 0, 0
+				if LeaMapsLC["PageF"]:IsShown() then
+					LeaMapsLC["PageF"]:Hide()
+					LeaMapsLC["PageF"]:Show()
+				end
+				LeaMapsLC["PageF"]:SetScale(LeaMapsLC["MapsPanelScale"])
+			end
+
+			-- Set scale on startup and when the slider is released or scrolled (not while dragging, the panel would move)
+			LeaMapsLC["PageF"]:SetScale(LeaMapsLC["MapsPanelScale"])
+			LeaMapsCB["MapsPanelScale"]:HookScript("OnMouseUp", SetPanelScale)
+			LeaMapsCB["MapsPanelScale"]:HookScript("OnMouseWheel", SetPanelScale)
+
+			-- Show the slider value as a percentage (on startup and when the slider is changed)
+			local function SetScaleText()
+				LeaMapsCB["MapsPanelScale"].f:SetFormattedText("%.0f%%", LeaMapsLC["MapsPanelScale"] * 100)
+			end
+			SetScaleText()
+			LeaMapsCB["MapsPanelScale"]:HookScript("OnValueChanged", SetScaleText)
+
+		end
+
+		----------------------------------------------------------------------
+		-- Final code
+		----------------------------------------------------------------------
 
 		-- Show first run message
 		if not LeaMapsDB["FirstRunMessageSeen"] then
@@ -10135,13 +12141,13 @@
 		end
 	end
 
-	-- Create a configuration panel
 	-- Create a color picker of our own (Blizzard's color picker is not used).  entries is a list of colors, each
 	-- {key = start of the setting names (saved as key .. "R", "G", "B" and "A", all 0 to 1), label = button text,
 	-- def = {r, g, b, a}}.  Each color has a button showing it (click one to change it), a saturation and brightness
 	-- square, a hue bar, an opacity bar and a hex box.  onChange is called whenever a color changes.  Returns the picker
 	-- (picker:Refresh() shows the saved colors, picker:Reset() puts the defaults back and picker:SetEnabled(on) locks it).
-	function LeaMapsLC:CreateColorPicker(parent, x, y, entries, onChange)
+	-- svY is optional and sets the height of the color square (in the second column) if it should not line up with the color buttons.
+	function LeaMapsLC:CreateColorPicker(parent, x, y, entries, onChange, svY)
 		local floor, max, min = math.floor, math.max, math.min
 		local picker = {}
 		local selected = 1 -- Color being changed
@@ -10217,22 +12223,43 @@
 			frames[#frames + 1] = frame
 		end
 
-		-- Function to make a small marker (white with a dark edge)
+		-- Function to make a small marker (white with a dark edge, sized and placed with PlaceMarker)
 		local function MakeMarker(frame, w, h)
 			local edge = frame:CreateTexture(nil, "OVERLAY", nil, 1)
-			edge:SetSize(w + 2, h + 2)
 			edge:SetColorTexture(0, 0, 0, 1)
 			local inner = frame:CreateTexture(nil, "OVERLAY", nil, 2)
-			inner:SetSize(w, h)
 			inner:SetPoint("CENTER", edge)
 			inner:SetColorTexture(1, 1, 1, 1)
-			return edge
+			return {edge = edge, inner = inner, w = w, h = h, frame = frame}
+		end
+
+		-- Function to place a marker with its centre mx, my from the bottom left of its frame. The marker is sized and placed
+		-- in whole screen pixels, as a thin marker between pixels changes width and flickers while it's dragged.
+		local px = 1 -- One screen pixel in the marker frame's units (set by PlaceMarker)
+		local function Snap(v) return floor(v / px + 0.5) * px end
+		local function PlaceMarker(mark, mx, my)
+			local frame, edge, inner = mark.frame, mark.edge, mark.inner
+			local scale, left, bottom = frame:GetEffectiveScale(), frame:GetLeft(), frame:GetBottom()
+			px = 1
+			if PixelUtil and PixelUtil.GetPixelToUIUnitFactor and scale and not (issecretvalue and issecretvalue(scale)) and scale > 0 then
+				px = PixelUtil.GetPixelToUIUnitFactor() / scale
+			end
+			local w, h = max(Snap(mark.w), px), max(Snap(mark.h), px)
+			inner:SetSize(w, h)
+			edge:SetSize(w + 2 * px, h + 2 * px)
+			edge:ClearAllPoints()
+			if left and bottom then
+				-- The bottom left corner on a screen pixel (so both edges are too)
+				edge:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", Snap(left + mx - w / 2) - px - left, Snap(bottom + my - h / 2) - px - bottom)
+			else
+				edge:SetPoint("CENTER", frame, "BOTTOMLEFT", mx, my) -- (the frame isn't placed yet, it's placed again when it's shown)
+			end
 		end
 
 		-- Saturation (across) and value (up) square, in the hue being changed
 		local svFrame = CreateFrame("Frame", nil, parent)
 		svFrame:SetSize(svSize, svSize)
-		svFrame:SetPoint("TOPLEFT", x + 204, y)
+		svFrame:SetPoint("TOPLEFT", x + 340, svY or y) -- (In the second column of the configuration panel when x is 16)
 		svFrame.base = svFrame:CreateTexture(nil, "BACKGROUND")
 		svFrame.base:SetAllPoints()
 		svFrame.base:SetColorTexture(1, 0, 0, 1)
@@ -10294,13 +12321,10 @@
 			local k = entries[selected].key
 			local r, g, b, a = LeaMapsLC[k .. "R"], LeaMapsLC[k .. "G"], LeaMapsLC[k .. "B"], LeaMapsLC[k .. "A"]
 			svFrame.base:SetColorTexture(HSVToRGB(hue, 1, 1))
-			svMark:ClearAllPoints()
-			svMark:SetPoint("CENTER", svFrame, "BOTTOMLEFT", sat * svSize, val * svSize)
-			hueMark:ClearAllPoints()
-			hueMark:SetPoint("CENTER", hueFrame, "TOP", 0, -hue * svSize)
+			PlaceMarker(svMark, sat * svSize, val * svSize)
+			PlaceMarker(hueMark, 9, (1 - hue) * svSize)
 			opGrad:SetGradient("HORIZONTAL", CreateColor(r, g, b, 0), CreateColor(r, g, b, 1))
-			opMark:ClearAllPoints()
-			opMark:SetPoint("CENTER", opFrame, "LEFT", a * opWidth, 0)
+			PlaceMarker(opMark, a * opWidth, 7)
 			for i = 1, #entries do
 				local ek = entries[i].key
 				swatches[i].swatch:SetColorTexture(LeaMapsLC[ek .. "R"], LeaMapsLC[ek .. "G"], LeaMapsLC[ek .. "B"], 1)
@@ -10379,6 +12403,41 @@
 		return picker
 	end
 
+	-- Frame to close the configuration panels when combat starts (the event is only registered while a panel is showing,
+	-- and it fires as combat starts, before the combat lockdown, so a panel is never open in combat)
+	local panelCombatFrame = CreateFrame("Frame")
+	panelCombatFrame:SetScript("OnEvent", function()
+		local closed
+		for i, panel in ipairs(LeaConfigList) do
+			if panel:IsShown() then panel:Hide(); closed = true end
+		end
+		if closed then LeaMapsLC["PageF"]:Show() end
+	end)
+
+	-- Function to add a faint 1 pixel edge around a panel (the same as the options tooltip, used by the main panel and the
+	-- configuration panels; add it after the panel's OnShow script is set, as setting a script removes its hooks)
+	function LeaMapsLC:AddPanelEdge(frame)
+		frame.edges = {}
+		local function Edge(p1, p2, horizontal)
+			local t = frame:CreateTexture(nil, "ARTWORK", nil, 1)
+			t:SetColorTexture(1, 1, 1, 0.12)
+			t:SetPoint(p1)
+			t:SetPoint(p2)
+			t.horizontal = horizontal
+			tinsert(frame.edges, t)
+		end
+		Edge("TOPLEFT", "TOPRIGHT", true)
+		Edge("BOTTOMLEFT", "BOTTOMRIGHT", true)
+		Edge("TOPLEFT", "BOTTOMLEFT")
+		Edge("TOPRIGHT", "BOTTOMRIGHT")
+		-- Size them in whole screen pixels now, when the panel is shown and when its scale changes
+		local function Size() LeaMapsLC:SizeEdges(frame) end
+		Size()
+		frame:HookScript("OnShow", Size)
+		hooksecurefunc(frame, "SetScale", Size)
+	end
+
+	-- Create a configuration panel
 	function LeaMapsLC:CreatePanel(title, globref)
 
 		-- Create the panel
@@ -10392,7 +12451,7 @@
 
 		-- Set frame parameters
 		Side:Hide()
-		Side:SetSize(470, 440)
+		Side:SetSize(570, 370)
 		Side:SetClampedToScreen(true)
 		Side:SetFrameStrata("FULLSCREEN_DIALOG")
 		Side:SetFrameLevel(20)
@@ -10407,8 +12466,8 @@
 		Side.c:SetScript("OnClick", function() Side:Hide() end)
 
 		-- Add reset, help and back buttons
-		Side.r = LeaMapsLC:CreateButton("ResetButton", Side, "Reset", "BOTTOMLEFT", 16, 60, 25, "Click to reset the settings on this page.")
-		Side.b = LeaMapsLC:CreateButton("BackButton", Side, "Back to Main Menu", "BOTTOMRIGHT", -16, 60, 25, "Click to return to the main menu.")
+		Side.r = LeaMapsLC:CreateButton("ResetButton", Side, "Reset", "BOTTOMLEFT", 16, 53, 25, "Click to reset the settings on this page.")
+		Side.b = LeaMapsLC:CreateButton("BackButton", Side, "Back to Main Menu", "BOTTOMRIGHT", -16, 53, 25, "Click to return to the main menu.")
 
 		-- Add a reload button and synchronise it with the main panel reload button
 		local reloadb = LeaMapsLC:CreateButton("ConfigReload", Side, "Reload", "BOTTOMRIGHT", -16, 10, 25, LeaMapsCB["ReloadUIButton"].tiptext)
@@ -10431,37 +12490,9 @@
 			reloadb.f:Hide()
 		end)
 
-		-- Add reset map layout button (once, it's on the main panel)
-		if not LeaMapsCB["ResetMapLayoutButton"] then
-			local resetMapBtn = LeaMapsLC:CreateButton("ResetMapLayoutButton", LeaMapsLC["PageF"], "Reset map layout", "BOTTOMLEFT", 16, 10, 25, "Click to reset the map position and scale to the game default.")
-			resetMapBtn:SetScript("OnClick", function()
-				-- Do nothing if the map frame cannot be changed (the button is locked then)
-				if not LeaMapsLC:CanChangeMap() then return end
-				-- Reset saved map position and scale
-				LeaMapsLC["MapPosA"], LeaMapsLC["MapPosR"], LeaMapsLC["MapPosX"], LeaMapsLC["MapPosY"] = "TOPLEFT", "TOPLEFT", 16, -94
-				LeaMapsLC["MaxMapPosA"], LeaMapsLC["MaxMapPosR"], LeaMapsLC["MaxMapPosX"], LeaMapsLC["MaxMapPosY"] = "CENTER", "CENTER", 0, 0
-				LeaMapsLC["MapScale"] = 1.0
-				LeaMapsLC["MaxMapScale"] = 1.0
-				-- Apply them now
-				WorldMapFrame:SetScale(1)
-				if LeaMapsLC["UnlockMap"] == "On" then
-					WorldMapFrame:ClearAllPoints()
-					if WorldMapFrame:IsMaximized() then
-						WorldMapFrame:SetPoint(LeaMapsLC["MaxMapPosA"], UIParent, LeaMapsLC["MaxMapPosR"], LeaMapsLC["MaxMapPosX"], LeaMapsLC["MaxMapPosY"])
-					else
-						WorldMapFrame:SetPoint(LeaMapsLC["MapPosA"], UIParent, LeaMapsLC["MapPosR"], LeaMapsLC["MapPosX"], LeaMapsLC["MapPosY"])
-					end
-				end
-			end)
-			-- Lock the button while the map frame cannot be changed
-			LeaMapsLC:AddMapLock(function(lock)
-				LeaMapsLC:LockItem(resetMapBtn, lock)
-			end)
-		end
-
 		-- Set textures
-		LeaMapsLC:CreateBar("FootTexture", Side, 470, 48, "BOTTOM", 0.5, 0.5, 0.5, 1.0, "Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
-		LeaMapsLC:CreateBar("MainTexture", Side, 470, 423, "TOPRIGHT", 0.7, 0.7, 0.7, 0.7,  "Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
+		LeaMapsLC:CreateBar("FootTexture", Side, 570, 48, "BOTTOM", 0.5, 0.5, 0.5, 1.0, "Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
+		LeaMapsLC:CreateBar("MainTexture", Side, 570, 323, "TOPRIGHT", 0.7, 0.7, 0.7, 0.7,  "Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
 
 		-- Allow movement
 		Side:EnableMouse(true)
@@ -10479,6 +12510,22 @@
 		Side:SetScript("OnShow", function()
 			Side:ClearAllPoints()
 			Side:SetPoint(LeaMapsLC["MainPanelA"], UIParent, LeaMapsLC["MainPanelR"], LeaMapsLC["MainPanelX"], LeaMapsLC["MainPanelY"])
+			Side:SetScale(LeaMapsLC["MapsPanelScale"])
+			Side.t:SetAlpha(1 - LeaMapsLC["MapsPanelAlpha"])
+		end)
+
+		-- Edge
+		LeaMapsLC:AddPanelEdge(Side)
+
+		-- Watch for combat while the panel is showing (stop watching when no panel is showing)
+		Side:HookScript("OnShow", function()
+			panelCombatFrame:RegisterEvent("PLAYER_REGEN_DISABLED")
+		end)
+		Side:HookScript("OnHide", function()
+			for i, panel in ipairs(LeaConfigList) do
+				if panel:IsShown() then return end
+			end
+			panelCombatFrame:UnregisterEvent("PLAYER_REGEN_DISABLED")
 		end)
 
 		-- Add title
@@ -10563,36 +12610,177 @@
 		end
 	end
 
-	-- Show tooltips for checkboxes
-	function LeaMapsLC:TipSee()
-		GameTooltip:SetOwner(self, "ANCHOR_NONE")
-		local parent = self:GetParent()
-		local pscale = parent:GetEffectiveScale()
-		local gscale = UIParent:GetEffectiveScale()
-		local tscale = GameTooltip:GetEffectiveScale()
-		local gap = ((UIParent:GetRight() * gscale) - (parent:GetRight() * pscale))
-		if gap < (250 * tscale) then
-			GameTooltip:SetPoint("TOPRIGHT", parent, "TOPLEFT", 0, 0)
-		else
-			GameTooltip:SetPoint("TOPLEFT", parent, "TOPRIGHT", 0, 0)
+	-- Options tooltip, styled to match the Leatrix Maps panel (the addon's own frame, so the game's tooltip is never
+	-- changed): a dark panel with a faint edge, the option name in gold, a faint line, the description,
+	-- and any notes (such as Requires UI reload) underneath in grey. Its scale isn't set here, so the tooltip scale setting
+	-- in Leatrix Plus can set it. A control sets tiptitle (the name), tiptext (the description) and tipnotes (a list of
+	-- notes, a note can have its own colour code). While a control is locked, the reason (tiplock) is the last note. A
+	-- control can set tipsource to show another control's tooltip instead.
+	local optTip = CreateFrame("Frame", "LeaMapsOptionsTooltip", UIParent) -- (named so Leatrix Plus can scale it with its tooltip scale)
+	optTip:SetFrameStrata("TOOLTIP")
+	optTip:SetClampedToScreen(true)
+	optTip:Hide()
+	LeaMapsLC.OptionsTooltip = optTip
+
+	do
+		-- Background and border (1 pixel lines around the edge)
+		local bg = optTip:CreateTexture(nil, "BACKGROUND")
+		bg:SetAllPoints()
+		bg:SetColorTexture(0.05, 0.05, 0.05, 0.95)
+
+		-- Faint parchment over the background (the same texture as the panel, cropped to the tooltip's size in
+		-- ShowOptionsTip so the grain is the same size as on the panel)
+		optTip.parchment = optTip:CreateTexture(nil, "BACKGROUND", nil, 1)
+		optTip.parchment:SetTexture("Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
+		optTip.parchment:SetPoint("TOPLEFT", 1, -1)
+		optTip.parchment:SetPoint("BOTTOMRIGHT", -1, 1)
+		optTip.parchment:SetVertexColor(0.7, 0.7, 0.7, 0.5)
+		optTip.edges = {}
+		local function Edge(p1, p2, horizontal)
+			local t = optTip:CreateTexture(nil, "BORDER")
+			t:SetColorTexture(1, 1, 1, 0.12)
+			t:SetPoint(p1)
+			t:SetPoint(p2)
+			t.horizontal = horizontal
+			tinsert(optTip.edges, t)
 		end
-		GameTooltip:SetText(self.tiptext, nil, nil, nil, nil, true)
+		Edge("TOPLEFT", "TOPRIGHT", true)
+		Edge("BOTTOMLEFT", "BOTTOMRIGHT", true)
+		Edge("TOPLEFT", "BOTTOMLEFT")
+		Edge("TOPRIGHT", "BOTTOMRIGHT")
+
+		-- Text and dividing lines
+		optTip.title = optTip:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+		optTip.titleLine = optTip:CreateTexture(nil, "ARTWORK")
+		optTip.titleLine:SetColorTexture(1, 0.82, 0, 0.2)
+		optTip.titleLine:SetHeight(1)
+		optTip.body = optTip:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+		optTip.body:SetTextColor(0.9, 0.9, 0.9)
+		optTip.notesLine = optTip:CreateTexture(nil, "ARTWORK")
+		optTip.notesLine:SetColorTexture(1, 1, 1, 0.08)
+		optTip.notesLine:SetHeight(1)
+		optTip.notes = optTip:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+		optTip.notes:SetTextColor(0.6, 0.6, 0.6)
+		for void, fs in ipairs({optTip.title, optTip.body, optTip.notes}) do
+			fs:SetJustifyH("LEFT")
+			fs:SetJustifyV("TOP")
+			fs:SetSpacing(2)
+		end
+	end
+
+	-- Function to check whether the options tooltip is showing for a control
+	function optTip:IsOwned(owner)
+		return self:IsShown() and self.owner == owner
+	end
+
+	-- Function to hide the options tooltip (used when the pointer leaves a control)
+	function LeaMapsLC.HideTip()
+		optTip.owner = nil
+		optTip:Hide()
+	end
+
+	-- Function to hide the options tooltip when the control it's showing for is hidden (such as when a panel is closed
+	-- with Escape while the pointer is over a control); added to each control the first time it shows the tooltip
+	local tipHooked = {}
+	local function TipOwnerHidden(self)
+		if optTip.owner == self then LeaMapsLC.HideTip() end
+	end
+
+	-- Functions to lay out the tooltip from the top down (y is the next free position, width is the text width)
+	local tipY, tipWidth = 0, 0
+	local function TipText(fs, text)
+		fs:ClearAllPoints()
+		if not text then fs:Hide() return end
+		fs:SetWidth(tipWidth)
+		fs:SetPoint("TOPLEFT", 10, tipY)
+		fs:Show()
+		tipY = tipY - fs:GetStringHeight()
+	end
+	local function TipLine(tex, show, gapAbove, gapBelow)
+		tex:ClearAllPoints()
+		if not show then tex:Hide() return end
+		tipY = tipY - gapAbove
+		tex:SetPoint("TOPLEFT", 10, tipY)
+		tex:SetPoint("TOPRIGHT", -10, tipY)
+		tex:Show()
+		tipY = tipY - 1 - gapBelow
+	end
+
+	-- Function to measure the unwrapped width of a text (0 if there's no text)
+	local function TipMeasure(fs, text)
+		fs:SetWidth(0)
+		fs:SetText(text or "")
+		return text and fs:GetUnboundedStringWidth() or 0
+	end
+
+	-- Function to size a frame's 1 pixel edges in whole screen pixels, so they look the same on the panels and the tooltip
+	-- whatever their scale (used by the tooltip and the panels, see AddPanelEdge)
+	function LeaMapsLC:SizeEdges(frame)
+		local px = 1
+		local scale = frame:GetEffectiveScale()
+		if PixelUtil and PixelUtil.GetPixelToUIUnitFactor and scale and scale > 0 then
+			px = PixelUtil.GetPixelToUIUnitFactor() / scale -- (one screen pixel in the frame's units)
+		end
+		for i, t in ipairs(frame.edges) do
+			if t.horizontal then t:SetHeight(px) else t:SetWidth(px) end
+		end
+	end
+
+	-- Function to show the options tooltip for a control next to a frame
+	local function ShowOptionsTip(owner, parent)
+		local src = owner.tipsource or owner -- (a search result shows the tooltip of the setting it points to)
+		local title = src.tiptitle ~= "" and src.tiptitle or nil
+		local body = src.tiptext ~= "" and src.tiptext or nil
+		if body then body = body:gsub("|c[fF][fF][fF][fF][fF][fF][fF][fF]", "|cffffd100") end -- (white highlights in gold, so they stand out)
+		local notes = src.tipnotes and #src.tipnotes > 0 and table.concat(src.tipnotes, "|n") or nil -- (one block)
+		if src.tiplock then
+			-- Why the item is locked (in orange, last)
+			local lockNote = "|cffff9933" .. src.tiplock .. "|r"
+			notes = notes and (notes .. "|n" .. lockNote) or lockNote
+		end
+		if not (title or body or notes) then LeaMapsLC.HideTip() return end
+
+		-- Width (as wide as the longest unwrapped text, up to 270)
+		tipWidth = math.min(math.ceil(math.max(TipMeasure(optTip.title, title), TipMeasure(optTip.body, body), TipMeasure(optTip.notes, notes))), 270)
+
+		-- Layout (10 padding)
+		tipY = -10
+		TipText(optTip.title, title)
+		TipLine(optTip.titleLine, title and (body or notes), 6, 6)
+		TipText(optTip.body, body)
+		TipLine(optTip.notesLine, notes and (title or body), 8, 7)
+		TipText(optTip.notes, notes)
+		optTip:SetSize(tipWidth + 20, -tipY + 10)
+		optTip.parchment:SetTexCoord(0, math.min((tipWidth + 18) / 440, 1), 0, math.min((-tipY + 8) / 323, 1)) -- (440 by 323 is the panel's)
+
+		-- Position beside the panel (left if there isn't room on the right for the widest tooltip, so every tooltip for the
+		-- panel shows on the same side whatever its width)
+		optTip:ClearAllPoints()
+		local gap = (UIParent:GetRight() * UIParent:GetEffectiveScale()) - (parent:GetRight() * parent:GetEffectiveScale())
+		if gap < (270 + 24) * optTip:GetEffectiveScale() then
+			optTip:SetPoint("TOPRIGHT", parent, "TOPLEFT", -4, 0)
+		else
+			optTip:SetPoint("TOPLEFT", parent, "TOPRIGHT", 4, 0)
+		end
+
+		-- Show it
+		if not tipHooked[owner] then
+			tipHooked[owner] = true
+			owner:HookScript("OnHide", TipOwnerHidden)
+		end
+		LeaMapsLC:SizeEdges(optTip) -- (its scale can change with the tooltip scale setting in Leatrix Plus)
+		optTip.owner = owner
+		optTip:Show()
+	end
+
+	-- Show tooltips for checkboxes and other controls (panel is optional, the tooltip is placed next to it)
+	function LeaMapsLC:TipSee(panel)
+		ShowOptionsTip(self, type(panel) == "table" and panel or self:GetParent())
 	end
 
 	-- Show tooltips for configuration buttons and dropdown menus
 	function LeaMapsLC:ShowTooltip()
-		GameTooltip:SetOwner(self, "ANCHOR_NONE")
-		local parent = LeaMapsLC["PageF"]
-		local pscale = parent:GetEffectiveScale()
-		local gscale = UIParent:GetEffectiveScale()
-		local tscale = GameTooltip:GetEffectiveScale()
-		local gap = ((UIParent:GetRight() * gscale) - (LeaMapsLC["PageF"]:GetRight() * pscale))
-		if gap < (250 * tscale) then
-			GameTooltip:SetPoint("TOPRIGHT", parent, "TOPLEFT", 0, 0)
-		else
-			GameTooltip:SetPoint("TOPLEFT", parent, "TOPRIGHT", 0, 0)
-		end
-		GameTooltip:SetText(self.tiptext, nil, nil, nil, nil, true)
+		ShowOptionsTip(self, LeaMapsLC["PageF"])
 	end
 
 	-- Print text
@@ -10600,16 +12788,11 @@
 		DEFAULT_CHAT_FRAME:AddMessage(L[text], 1.0, 0.85, 0.0)
 	end
 
-	-- Check if player is in combat
-	function LeaMapsLC:PlayerInCombat()
-		if UnitAffectingCombat("player") then
-			LeaMapsLC:Print("You cannot do that in combat.")
-			return true
-		end
-	end
-
 	-- Lock and unlock an item
-	function LeaMapsLC:LockItem(item, lock)
+	-- (reason is optional, it's shown at the bottom of the item's tooltip while the item is locked)
+	function LeaMapsLC:LockItem(item, lock, reason)
+		item.tiplock = lock and reason or nil
+		if item.SetMotionScriptsWhileDisabled then item:SetMotionScriptsWhileDisabled(true) end -- (so the tooltip still shows while it's locked)
 		if lock then
 			item:Disable()
 			item:SetAlpha(0.3)
@@ -10647,6 +12830,109 @@
 		func(not LeaMapsLC:CanChangeMap())
 	end
 
+	-- Function to run a function when combat ends (used when an option that doesn't need a reload is first turned on in
+	-- combat, as its setup hooks and creates frames on the map, and another addon can make map frames protected; the
+	-- event frame is only created the first time it's needed, and each function is run once however often it's added,
+	-- in the order the functions were first added)
+	local afterCombatFuncs, afterCombatList, afterCombatFrame = {}, {}
+	function LeaMapsLC:AfterCombat(func)
+		if afterCombatFuncs[func] then return end
+		afterCombatFuncs[func] = true
+		tinsert(afterCombatList, func)
+		if not afterCombatFrame then
+			afterCombatFrame = CreateFrame("Frame")
+			afterCombatFrame:SetScript("OnEvent", function(self)
+				self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+				local list = afterCombatList
+				afterCombatFuncs, afterCombatList = {}, {}
+				for i = 1, #list do list[i]() end
+			end)
+		end
+		afterCombatFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+	end
+
+	-- Changes held back until combat ends (used by the options on the main panel that change a map straight away). The
+	-- setting is saved as normal and the change to the map is made when combat ends. Like the reload check, each option's
+	-- setting is compared with the setting the map was last changed to, so a change that's put back before combat ends is
+	-- dropped. A message shows in the bottom-left corner of the panel while a change is held back, and another briefly
+	-- when the changes are made. The event frame is only created the first time it's needed.
+	local heldFuncs, heldOrder, appliedValue, combatNoted = {}, {}, {}, {}
+	local heldFrame
+
+	-- Function to make the held back changes when combat ends (in the order they were first made)
+	local function RunHeldChanges()
+		heldFrame:UnregisterEvent("PLAYER_REGEN_ENABLED")
+		local order, funcs = heldOrder, heldFuncs
+		heldOrder, heldFuncs = {}, {}
+		local applied
+		for i = 1, #order do
+			local field = order[i]
+			local list = funcs[field]
+			if list then
+				funcs[field] = nil -- (a field can be in the order more than once if it was put back and changed again)
+				for j = 1, #list do list[j]() end
+				appliedValue[field] = LeaMapsLC[field]
+				applied = true
+			end
+		end
+		if LeaMapsLC.HidePanelMessage then LeaMapsLC.HidePanelMessage(L["Changes will be applied when combat ends."]) end
+		if applied and LeaMapsLC.ShowPanelMessage then LeaMapsLC.ShowPanelMessage(L["Changes applied."], 2) end
+	end
+
+	-- Function to make a function that changes a map for an option wait for combat to end when it's run in combat (field
+	-- is the option's setting)
+	function LeaMapsLC:OutOfCombat(func, field)
+		-- Add a note to the option's tooltip (once)
+		if not combatNoted[field] then
+			combatNoted[field] = true
+			local control = LeaMapsCB[field]
+			if control then
+				control.tipnotes = control.tipnotes or {}
+				tinsert(control.tipnotes, L["Changes made in combat are applied when combat ends."])
+			end
+		end
+		if appliedValue[field] == nil then
+			appliedValue[field] = LeaMapsLC[field] -- (the setting the map has when the option is set up)
+		end
+		return function(...)
+			if not InCombatLockdown() then
+				func(...)
+				appliedValue[field] = LeaMapsLC[field]
+				return
+			end
+			if LeaMapsLC[field] == appliedValue[field] then
+				-- The setting is back to what the map has, so drop the held back change (and the message if nothing else is held)
+				if heldFuncs[field] then
+					heldFuncs[field] = nil
+					if not next(heldFuncs) then
+						heldOrder = {}
+						heldFrame:UnregisterEvent("PLAYER_REGEN_ENABLED")
+						if LeaMapsLC.HidePanelMessage then LeaMapsLC.HidePanelMessage(L["Changes will be applied when combat ends."]) end
+					end
+				end
+				return
+			end
+			-- Hold back the change
+			local list = heldFuncs[field]
+			if not list then
+				list = {}
+				heldFuncs[field] = list
+				tinsert(heldOrder, field)
+			end
+			local found
+			for i = 1, #list do
+				if list[i] == func then found = true break end
+			end
+			if not found then tinsert(list, func) end
+			if not heldFrame then
+				heldFrame = CreateFrame("Frame")
+				heldFrame:SetScript("OnEvent", RunHeldChanges)
+			end
+			heldFrame:RegisterEvent("PLAYER_REGEN_ENABLED")
+			if LeaMapsLC.ShowPanelMessage then LeaMapsLC.ShowPanelMessage(L["Changes will be applied when combat ends."]) end
+		end
+	end
+
 	-- Set control locks when combat starts and ends
 	local mapLockEvents = CreateFrame("Frame")
 	mapLockEvents:RegisterEvent("PLAYER_REGEN_DISABLED")
@@ -10667,8 +12953,10 @@
 	function LeaMapsLC:LockOption(option, item, reloadreq)
 		if reloadreq then
 			-- Option requires UI reload
-			if LeaMapsLC[option] ~= LeaMapsDB[option] or LeaMapsLC[option] == "Off" then
-				LeaMapsLC:LockItem(LeaMapsCB[item], true)
+			if LeaMapsLC[option] == "Off" then
+				LeaMapsLC:LockItem(LeaMapsCB[item], true, L["Turn this option on to change its settings."])
+			elseif LeaMapsLC[option] ~= LeaMapsDB[option] then
+				LeaMapsLC:LockItem(LeaMapsCB[item], true, L["Reload the UI to change the settings for this option."])
 			else
 				LeaMapsLC:LockItem(LeaMapsCB[item], false)
 			end
@@ -10676,7 +12964,7 @@
 		else
 			-- Option does not require UI reload
 			if LeaMapsLC[option] == "Off" then
-				LeaMapsLC:LockItem(LeaMapsCB[item], true)
+				LeaMapsLC:LockItem(LeaMapsCB[item], true, L["Turn this option on to change its settings."])
 			else
 				LeaMapsLC:LockItem(LeaMapsCB[item], false)
 			end
@@ -10686,19 +12974,20 @@
 	-- Set lock state for configuration buttons
 	function LeaMapsLC:SetDim()
 		LeaMapsLC:LockOption("SimpleMapFrame", "SimpleMapFrameBtn", true)				-- Use simple map frame
-		LeaMapsLC:LockOption("ScaleWorldMap", "ScaleWorldMapBtn", true) 				-- Scale the map
-		LeaMapsLC:LockOption("RevealMap", "RevTintBtn", true)							-- Shiw unexplored areas
-		LeaMapsLC:LockOption("UnlockMap", "UnlockMapBtn", true)							-- Unlock map frame
-		LeaMapsLC:LockOption("ShowCoords", "ShowCoordsBtn", true)						-- Show coordinates
-		LeaMapsLC:LockOption("EnhanceBattleMap", "EnhanceBattleMapBtn", true) 			-- Enhance battlefield map
-		LeaMapsLC:LockOption("ShowPointsOfInterest", "ShowPointsOfInterestBtn", true) 	-- Show points of interest
-		LeaMapsLC:LockOption("ShowZoneLevels", "ShowZoneLevelsBtn", true) 				-- Show zone levels
+		LeaMapsLC:LockOption("ScaleWorldMap", "ScaleWorldMapBtn", false) 				-- Scale the map
+		LeaMapsLC:LockOption("RevealMap", "RevTintBtn", false)							-- Show unexplored areas
+		LeaMapsLC:LockOption("ShowCoords", "ShowCoordsBtn", false)						-- Show coordinates
+		LeaMapsLC:LockOption("ShowPointsOfInterest", "ShowPointsOfInterestBtn", false) 	-- Show points of interest
+		LeaMapsLC:LockOption("ShowZoneLevels", "ShowZoneLevelsBtn", false) 				-- Show zone levels
 		LeaMapsLC:LockOption("SetKeybindings", "SetKeybindingsBtn", false) 				-- Set keybindings
-		LeaMapsLC:LockOption("ShowDiscoveryAreas", "ShowDiscoveryAreasBtn", true) 		-- Show discovery button
+		LeaMapsLC:LockOption("ShowDiscoveryAreas", "ShowDiscoveryAreasBtn", false) 		-- Show discovery button
+		LeaMapsLC:LockOption("EnhancePlayerIcons", "EnhancePlayerIconsBtn", false) 		-- Enhance player icons
+
+		LeaMapsLC:LockOption("EnhanceBattleMap", "EnhanceBattleMapBtn", true)	-- Enhance battlefield map (needs a reload)
 	end
 
 	-- Create a standard button
-	function LeaMapsLC:CreateButton(name, frame, label, anchor, x, y, height, tip, naked)
+	function LeaMapsLC:CreateButton(name, frame, label, anchor, x, y, height, tip)
 		local mbtn = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
 		LeaMapsCB[name] = mbtn
 		mbtn:SetHeight(height)
@@ -10711,16 +13000,25 @@
 		mbtn.f:SetText(L[label])
 		mbtn:SetWidth(mbtn.f:GetStringWidth() + 20)
 
+		-- Set maximum button width (no wider than the right column of the panel, 340 to 554, so long translations
+		-- don't run into other controls; a longer label is cut short like the checkbox labels)
+		local maxWidth = 214
+		if mbtn:GetWidth() > maxWidth then
+			mbtn:SetWidth(maxWidth)
+			local fs = mbtn:GetFontString()
+			fs:SetWidth(maxWidth - 20)
+			fs:SetWordWrap(false)
+		end
+
 		-- Tooltip handler
+		mbtn.tiptitle = L[label]
 		mbtn.tiptext = L[tip]
 		mbtn:SetScript("OnEnter", LeaMapsLC.TipSee)
-		mbtn:SetScript("OnLeave", GameTooltip_Hide)
+		mbtn:SetScript("OnLeave", LeaMapsLC.HideTip)
 
 		-- Set skinned button textures
-		if not naked then
-			mbtn:SetNormalTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps.blp")
-			mbtn:GetNormalTexture():SetTexCoord(0, 0.5, 0.125, 0.25)
-		end
+		mbtn:SetNormalTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps.blp")
+		mbtn:GetNormalTexture():SetTexCoord(0, 0.5, 0.125, 0.25)
 		mbtn:SetHighlightTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps.blp")
 		mbtn:GetHighlightTexture():SetTexCoord(0, 0.5, 0, 0.125)
 
@@ -10737,19 +13035,8 @@
 	-- Set reload button status
 	function LeaMapsLC:ReloadCheck()
 		if	(LeaMapsLC["SimpleMapFrame"] ~= LeaMapsDB["SimpleMapFrame"])				-- Simple map frame
-		or	(LeaMapsLC["UnlockMap"] ~= LeaMapsDB["UnlockMap"])							-- Unlock map
-		or	(LeaMapsLC["ScaleWorldMap"] ~= LeaMapsDB["ScaleWorldMap"])					-- Scale the map
-		or	(LeaMapsLC["HideBlackoutFrame"] ~= LeaMapsDB["HideBlackoutFrame"])			-- Hide blackout frame
-		or	(LeaMapsLC["AddonLanguage"] ~= LeaMapsDB["AddonLanguage"])					-- Addon language
-		or	(LeaMapsLC["RevealMap"] ~= LeaMapsDB["RevealMap"])							-- Show unexplored areas
-		or	(LeaMapsLC["ShowPointsOfInterest"] ~= LeaMapsDB["ShowPointsOfInterest"])	-- Show unexplored areas
-		or	(LeaMapsLC["ShowZoneLevels"] ~= LeaMapsDB["ShowZoneLevels"])				-- Show zone levels
-		or	(LeaMapsLC["ShowCoords"] ~= LeaMapsDB["ShowCoords"])						-- Show coordinates
-		or	(LeaMapsLC["HideTownCity"] ~= LeaMapsDB["HideTownCity"])					-- Hide town and city icons
-		or	(LeaMapsLC["ShowDungeonMaps"] ~= LeaMapsDB["ShowDungeonMaps"])				-- Show dungeon maps
 		or	(LeaMapsLC["EnhanceBattleMap"] ~= LeaMapsDB["EnhanceBattleMap"])			-- Enhance battlefield map
-		or	(LeaMapsLC["NoFilterResetBtn"] ~= LeaMapsDB["NoFilterResetBtn"])			-- Hide filte reset button
-		or	(LeaMapsLC["ShowDiscoveryAreas"] ~= LeaMapsDB["ShowDiscoveryAreas"])		-- Show discovery button
+		or	(LeaMapsLC["AddonLanguage"] ~= LeaMapsDB["AddonLanguage"])					-- Addon language
 		then
 			-- Enable the reload button
 			LeaMapsLC:LockItem(LeaMapsCB["ReloadUIButton"], false)
@@ -10787,15 +13074,17 @@
 		LeaMapsCB[field] = Cbox
 		Cbox:SetPoint("TOPLEFT",x, y)
 		Cbox:SetScript("OnEnter", LeaMapsLC.TipSee)
-		Cbox:SetScript("OnLeave", GameTooltip_Hide)
+		Cbox:SetScript("OnLeave", LeaMapsLC.HideTip)
 
 		-- Add label and tooltip
+		Cbox.tiptitle = L[caption]
 		Cbox.f = Cbox:CreateFontString(nil, 'ARTWORK', 'GameFontHighlight')
 		Cbox.f:SetPoint('LEFT', 24, 0)
 		if reload then
 			-- Checkbox requires UI reload
 			Cbox.f:SetText(L[caption] .. "*")
-			Cbox.tiptext = L[tip] .. "|n|n* " .. L["Requires UI reload."]
+			Cbox.tiptext = L[tip]
+			Cbox.tipnotes = {L["Requires UI reload."]}
 		else
 			-- Checkbox does not require UI reload
 			Cbox.f:SetText(L[caption])
@@ -10807,14 +13096,16 @@
 		Cbox.f:SetWordWrap(false)
 
 		-- Set maximum label width
-		if parent == LeaMapsLC["PageF"] then
-			-- Main panel checkbox labels
-			if Cbox.f:GetWidth() > 172 then
-				Cbox.f:SetWidth(172)
+		if parent:GetParent() == LeaMapsLC["PageF"] then
+			-- Main panel checkbox labels (on the options pages, the same width as configuration panels as the pages have a single column, except
+			-- the Settings page which has two columns)
+			local maxWidth = (parent == LeaMapsLC["Page3"] and 170) or 322
+			if Cbox.f:GetWidth() > maxWidth then
+				Cbox.f:SetWidth(maxWidth)
 			end
 			-- Set checkbox click width
-			if Cbox.f:GetStringWidth() > 172 then
-				Cbox:SetHitRectInsets(0, -162, 0, 0)
+			if Cbox.f:GetStringWidth() > maxWidth then
+				Cbox:SetHitRectInsets(0, -(maxWidth - 10), 0, 0)
 			else
 				Cbox:SetHitRectInsets(0, -Cbox.f:GetStringWidth() + 4, 0, 0)
 			end
@@ -10856,9 +13147,21 @@
 	function LeaMapsLC:CfgBtn(name, parent)
 		local CfgBtn = CreateFrame("BUTTON", nil, parent)
 		LeaMapsCB[name] = CfgBtn
+		CfgBtn.isConfigButton = true -- (so a locked option can find its configuration button)
 		CfgBtn:SetWidth(20)
 		CfgBtn:SetHeight(20)
 		CfgBtn:SetPoint("LEFT", parent.f, "RIGHT", 0, 0)
+
+		-- On the Settings page the label is shortened if needed so the cogwheel stays clear of the right column (the label's
+		-- maximum width there leaves no room for it)
+		local page = parent:GetParent()
+		if parent.f and page == LeaMapsLC["Page3"] then
+			local maxWidth = 170 - 34 -- (room for the cogwheel and a gap after it)
+			if parent.f:GetStringWidth() > maxWidth then
+				parent.f:SetWidth(maxWidth)
+				parent:SetHitRectInsets(0, -(maxWidth - 10), 0, 0)
+			end
+		end
 
 		CfgBtn.t = CfgBtn:CreateTexture(nil, "BORDER")
 		CfgBtn.t:SetAllPoints()
@@ -10869,24 +13172,30 @@
 		CfgBtn:SetHighlightTexture("Interface\\WorldMap\\Gear_64.png")
 		CfgBtn:GetHighlightTexture():SetTexCoord(0, 0.50, 0, 0.50)
 
+		CfgBtn.tiptitle = parent.tiptitle -- (the option's name)
 		CfgBtn.tiptext = L["Click to configure the settings for this option."]
 		CfgBtn:SetScript("OnEnter", LeaMapsLC.ShowTooltip)
-		CfgBtn:SetScript("OnLeave", GameTooltip_Hide)
-	end
+		CfgBtn:SetScript("OnLeave", LeaMapsLC.HideTip)
 
-	-- Create a help button to the right of a fontstring
-	function LeaMapsLC:CreateHelpButton(frame, panel, parent, tip)
-		LeaMapsLC:CfgBtn(frame, panel)
-		LeaMapsCB[frame]:ClearAllPoints()
-		LeaMapsCB[frame]:SetPoint("LEFT", parent, "RIGHT", -parent:GetWidth() + parent:GetStringWidth(), 0)
-		LeaMapsCB[frame]:SetSize(25, 25)
-		LeaMapsCB[frame].t:SetTexture("Interface\\COMMON\\help-i.blp")
-		LeaMapsCB[frame].t:SetTexCoord(0, 1, 0, 1)
-		LeaMapsCB[frame].t:SetVertexColor(0.9, 0.8, 0.0)
-		LeaMapsCB[frame]:SetHighlightTexture("Interface\\COMMON\\help-i.blp")
-		LeaMapsCB[frame]:GetHighlightTexture():SetTexCoord(0, 1, 0, 1)
-		LeaMapsCB[frame].tiptext = L[tip]
-		LeaMapsCB[frame]:SetScript("OnEnter", LeaMapsLC.TipSee)
+		-- The cogwheel doesn't work in combat. The click functions each option adds with HookScript are kept in a list and
+		-- only run out of combat (a hooked function can't stop the ones after it, so the cogwheel's own HookScript is
+		-- replaced with one that adds click functions to the list; this is the addon's own button)
+		local clickFuncs = {}
+		CfgBtn:SetScript("OnClick", function(self, ...)
+			if InCombatLockdown() then
+				if LeaMapsLC.ShowPanelMessage then LeaMapsLC.ShowPanelMessage(L["You cannot do that in combat."], 2) end
+				return
+			end
+			for i = 1, #clickFuncs do clickFuncs[i](self, ...) end
+		end)
+		local HookScript = CfgBtn.HookScript
+		CfgBtn.HookScript = function(self, script, func, ...)
+			if script == "OnClick" then
+				tinsert(clickFuncs, func)
+			else
+				return HookScript(self, script, func, ...)
+			end
+		end
 	end
 
 	-- Create a slider control
@@ -10902,9 +13211,10 @@
 		Slider:SetWidth(100)
 		Slider:SetHeight(20)
 		Slider:SetHitRectInsets(0, 0, 0, 0)
+		Slider.tiptitle = L[label]
 		Slider.tiptext = L[caption]
 		Slider:SetScript("OnEnter", LeaMapsLC.TipSee)
-		Slider:SetScript("OnLeave", GameTooltip_Hide)
+		Slider:SetScript("OnLeave", LeaMapsLC.HideTip)
 
 		-- Set label
 		Slider.label = Slider:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
@@ -10915,7 +13225,7 @@
 		Slider.f = Slider:CreateFontString(nil, 'BACKGROUND')
 		Slider.f:SetFontObject('GameFontHighlight')
 		Slider.f:SetPoint('LEFT', Slider, 'RIGHT', 12, 0)
-		Slider.f:SetFormattedText("%.2f", Slider:GetValue())
+		Slider.f:SetFormattedText(form, Slider:GetValue()) -- (stays if the saved value is the lowest, setting the same value fires no change)
 
 		-- Process mousewheel scrolling
 		Slider:SetScript("OnMouseWheel", function(self, arg1)
@@ -10948,6 +13258,19 @@
 	-- L20: Commands
 	----------------------------------------------------------------------
 
+	-- Open or close the options panel (used by /ltm, the key binding and the title in the game options panel)
+	function LeaMapsLC:TogglePanel()
+		-- Prevent options panel from showing if Blizzard Store is showing
+		if StoreFrame and StoreFrame:GetAttribute("isshown") then return end
+		-- Toggle the options panel if game options panel is not showing
+		if LeaMapsLC:IsMapsShowing() then
+			LeaMapsLC["PageF"]:Hide()
+			LeaMapsLC:HideConfigPanels()
+		else
+			LeaMapsLC["PageF"]:Show()
+		end
+	end
+
 	-- Slash command function
 	local function SlashFunc(str)
 		local str, arg1, arg2, arg3 = strsplit(" ", string.lower(str:gsub("%s+", " ")))
@@ -10956,7 +13279,15 @@
 			if str == "reset" then
 				-- Reset the configuration panel position
 				LeaMapsLC["MainPanelA"], LeaMapsLC["MainPanelR"], LeaMapsLC["MainPanelX"], LeaMapsLC["MainPanelY"] = "CENTER", "CENTER", 0, 0
+				LeaMapsLC["MapsPanelScale"], LeaMapsLC["MapsPanelAlpha"] = 1, 0
+				LeaMapsLC["PageF"]:SetScale(1)
+				LeaMapsLC["PageF"].t:SetAlpha(1)
+				for k, v in pairs(LeaConfigList) do
+					if v:IsShown() then v:Hide() v:Show() end
+				end
 				if LeaMapsLC["PageF"]:IsShown() then LeaMapsLC["PageF"]:Hide() LeaMapsLC["PageF"]:Show() end
+				-- Refresh the sliders if the Settings page is showing
+				if LeaMapsLC["Page3"]:IsShown() then LeaMapsLC["Page3"]:Hide() LeaMapsLC["Page3"]:Show() end
 				return
 			elseif str == "wipe" then
 				-- Keep Set keybindings (enabled status and key) unless wipe all is used
@@ -10984,24 +13315,13 @@
 				LeaMapsLC.EventFrame:UnregisterEvent("PLAYER_LOGOUT")
 				LeaMapsLC:Print("Leatrix Maps will not overwrite LeaMapsDB at next logout.")
 				return
-			elseif str == "debug" then
-				-- Toggle debug mode
-				if LeaMapsLC["DebugMode"] then
-					LeaMapsLC["DebugMode"] = nil
-					if GetCVar("showDungeonEntrancesOnMap") ~= "0" then
-						SetCVar("showDungeonEntrancesOnMap", "0")
-					end
-					LeaMapsLC:Print(L["Debug"] .. "|cffffffff " .. L["disabled"] .. "|r.")
-				else
-					LeaMapsLC["DebugMode"] = true
-					LeaMapsLC:Print(L["Debug"] .. "|cffffffff " .. L["enabled"] .. "|r.")
-				end
-				return
 			elseif str == "setmap" then
-				-- Set map to map ID
+				-- Set map to map ID (with C_Map.OpenWorldMap so the game changes the map in its own code, calling
+				-- WorldMapFrame:SetMapID from here would taint the map, it can't be used in combat)
 				arg1 = tonumber(arg1)
 				if arg1 and arg1 > 0 and arg1 < 99999 and C_Map.GetMapArtLayers(arg1) then
-					WorldMapFrame:SetMapID(arg1)
+					if InCombatLockdown() then LeaMapsLC:Print("You cannot do that in combat.") return end
+					C_Map.OpenWorldMap(arg1)
 				else
 					LeaMapsLC:Print("Invalid map ID.")
 				end
@@ -11046,44 +13366,46 @@
 				return
 			elseif str == "hadmin" then
 				-- Show admin commands
-				LeaMapsLC:Print("reset - Reset panel position")
+				LeaMapsLC:Print("reset - Reset panel position, scale and transparency")
 				LeaMapsLC:Print("wipe - Wipe addon settings except Set keybindings")
 				LeaMapsLC:Print("wipe all - Wipe all addon settings")
-				LeaMapsLC:Print("debug - Lets you enable dungeon icons in world map settings")
+				LeaMapsLC:Print("nosave - Don't save settings at next logout")
 				LeaMapsLC:Print("setmap <id> - Show map ID <id>")
+				LeaMapsLC:Print("map [id] - Print the current map ID or show map ID <id>")
 				LeaMapsLC:Print("dun [number, name or off] - Preview dungeon maps (map must be open)")
 				LeaMapsLC:Print("duncheck - Check which game dungeon maps are in the client")
 				LeaMapsLC:Print("findmap <text> - Search the game's maps by name")
+				LeaMapsLC:Print("arrow [x y rotation] - Zone crossing arrow tool")
 				LeaMapsLC:Print("admin - Load admin profile")
 				return
 			elseif str == "map" then
 				-- Set map by ID, print currently showing map ID or print character map ID
 				if not arg1 then
-					-- Print map ID
+					-- Print the map ID of the world map if it's showing or the map the character is in if not
+					local mapID, where
 					if WorldMapFrame:IsShown() then
-						-- Show world map ID
-						local mapID = WorldMapFrame.mapID or nil
-						local artID = C_Map.GetMapArtID(mapID) or nil
-						local mapName = C_Map.GetMapInfo(mapID).name or nil
-						if mapID and artID and mapName then
-							LeaMapsLC:Print(mapID .. " (" .. artID .. "): " .. mapName .. " (map)")
-						end
+						mapID, where = WorldMapFrame:GetMapID(), "map"
 					else
-						-- Show character map ID
-						local mapID = C_Map.GetBestMapForUnit("player") or nil
-						local artID = C_Map.GetMapArtID(mapID) or nil
-						local mapName = C_Map.GetMapInfo(mapID).name or nil
-						if mapID and artID and mapName then
-							LeaMapsLC:Print(mapID .. " (" .. artID .. "): " .. mapName .. " (player)")
-						end
+						mapID, where = C_Map.GetBestMapForUnit("player"), "player"
+					end
+					local info = mapID and C_Map.GetMapInfo(mapID)
+					local artID = mapID and C_Map.GetMapArtID(mapID)
+					if info and info.name and artID then
+						LeaMapsLC:Print(mapID .. " (" .. artID .. "): " .. info.name .. " (" .. where .. ")")
+					else
+						LeaMapsLC:Print("No map ID found.")
 					end
 					return
-				elseif not tonumber(arg1) or not C_Map.GetMapInfo(arg1) then
+				end
+				arg1 = tonumber(arg1)
+				if not arg1 or not C_Map.GetMapInfo(arg1) then
 					-- Invalid map ID
 					LeaMapsLC:Print("Invalid map ID.")
+				elseif InCombatLockdown() then
+					LeaMapsLC:Print("You cannot do that in combat.")
 				else
-					-- Set map by ID
-					WorldMapFrame:SetMapID(tonumber(arg1))
+					-- Set map by ID (see setmap)
+					C_Map.OpenWorldMap(arg1)
 				end
 				return
 			elseif str == "arrow" then
@@ -11525,7 +13847,6 @@
 				-- Mechanics
 				LeaMapsDB["SimpleMapFrame"] = "On"
 				LeaMapsDB["UnlockMap"] = "On"
-				LeaMapsDB["EnableMovement"] = "On"
 				LeaMapsDB["ScaleWorldMap"] = "Off"
 				LeaMapsDB["HideBlackoutFrame"] = "On"
 				LeaMapsDB["ShowZoneMenu"] = "On"
@@ -11534,6 +13855,7 @@
 				LeaMapsDB["MapScale"] = 1.0
 				LeaMapsDB["MaxMapScale"] = 0.9
 				LeaMapsDB["NoMapFade"] = "On"
+				LeaMapsDB["AutoChangeZones"] = "Off"
 				LeaMapsDB["SetKeybindings"] = "On"
 				LeaMapsDB["KeyBindToggle"] = "CTRL-D"
 				LeaMapsDB["NoFilterResetBtn"] = "On"
@@ -11556,6 +13878,8 @@
 				LeaMapsDB["RevTintA"] = 1.0
 				LeaMapsDB["ShowPointsOfInterest"] = "On"
 				LeaMapsDB["ShowOpposingPoi"] = "Off"
+				LeaMapsDB["ShowUndiscoveredPoi"] = "On"
+				LeaMapsDB["PoiIconSize"] = 100
 				LeaMapsDB["ShowDungeonIcons"] = "On"
 				LeaMapsDB["ShowFlightPoints"] = "On"
 				LeaMapsDB["ShowBoatZeppTram"] = "On"
@@ -11572,6 +13896,9 @@
 				LeaMapsDB["DiscoveryShowExplored"] = "Off"
 				LeaMapsDB["DiscUnexR"], LeaMapsDB["DiscUnexG"], LeaMapsDB["DiscUnexB"], LeaMapsDB["DiscUnexA"] = 1, 0.75, 0.1, 0.25
 				LeaMapsDB["DiscExpR"], LeaMapsDB["DiscExpG"], LeaMapsDB["DiscExpB"], LeaMapsDB["DiscExpA"] = 0.2, 1, 0.2, 0.22
+				LeaMapsDB["EnhancePlayerIcons"] = "Off"
+				LeaMapsDB["PlayerArrowPercent"] = 100
+				LeaMapsDB["GroupIconPercent"] = 100
 
 				-- More
 				LeaMapsDB["EnhanceBattleMap"] = "On"
@@ -11603,15 +13930,7 @@
 				return
 			end
 		else
-			-- Prevent options panel from showing if Blizzard Store is showing
-			if StoreFrame and StoreFrame:GetAttribute("isshown") then return end
-			-- Toggle the options panel if game options panel is not showing
-			if LeaMapsLC:IsMapsShowing() then
-				LeaMapsLC["PageF"]:Hide()
-				LeaMapsLC:HideConfigPanels()
-			else
-				LeaMapsLC["PageF"]:Show()
-			end
+			LeaMapsLC:TogglePanel()
 		end
 	end
 
@@ -11634,15 +13953,27 @@
 	eFrame:RegisterEvent("ADDON_LOADED")
 	eFrame:RegisterEvent("PLAYER_LOGIN")
 	eFrame:RegisterEvent("PLAYER_LOGOUT")
-	eFrame:RegisterEvent("ADDON_ACTION_FORBIDDEN")
-	eFrame:RegisterEvent("ADDON_ACTION_BLOCKED")
-	eFrame:SetScript("OnEvent", function(self, event, arg1, arg2)
+	eFrame:SetScript("OnEvent", function(self, event, arg1)
 
 		if event == "ADDON_LOADED" and arg1 == "Leatrix_Maps" then
+			self:UnregisterEvent("ADDON_LOADED") -- (only needed for this addon)
 			-- Load settings or set defaults
 			LeaMapsLC:LoadVarChk("SimpleMapFrame", "On")				-- Simple map frame
+			-- Allow frame movement (in the Unlock map frame settings) was removed, unchecking Unlock map frame now keeps the map
+			-- where it is. Old settings are changed over once: with frame movement off the map was locked in place so the
+			-- option is turned off (the position is kept), and with the option off the map was in its default position so the
+			-- saved position is cleared.
+			if LeaMapsDB["EnableMovement"] ~= nil then
+				if LeaMapsDB["UnlockMap"] == "On" and LeaMapsDB["EnableMovement"] == "Off" then
+					LeaMapsDB["UnlockMap"] = "Off"
+				elseif LeaMapsDB["UnlockMap"] == "Off" then
+					for void, key in ipairs({"MapPosA", "MapPosR", "MapPosX", "MapPosY", "MaxMapPosA", "MaxMapPosR", "MaxMapPosX", "MaxMapPosY"}) do
+						LeaMapsDB[key] = nil
+					end
+				end
+				LeaMapsDB["EnableMovement"] = nil
+			end
 			LeaMapsLC:LoadVarChk("UnlockMap", "On")					-- Unlock map frame
-			LeaMapsLC:LoadVarChk("EnableMovement", "On")				-- Enable frame movement
 			LeaMapsLC:LoadVarChk("ScaleWorldMap", "Off")				-- Scale the map
 			LeaMapsLC:LoadVarNum("MapScale", 1.0, 0.5, 2)				-- Map scale
 			LeaMapsLC:LoadVarNum("MaxMapScale", 1.0, 0.5, 2)			-- Maximised map scale
@@ -11653,6 +13984,7 @@
 			LeaMapsLC["GemGame"] = type(LeaMapsDB["GemGame"]) == "string" and LeaMapsDB["GemGame"] or ""	-- Handheld theme gem game in progress
 			LeaMapsLC:LoadVarNum("AddonLanguage", 1, 1, 12)				-- Addon language
 			LeaMapsLC:LoadVarChk("NoMapFade", "On")						-- Disable map fade
+			LeaMapsLC:LoadVarChk("AutoChangeZones", "Off")				-- Auto change zones
 			LeaMapsLC:LoadVarChk("SetKeybindings", "Off")				-- Set keybindings
 			if type(LeaMapsDB["KeyBindToggle"]) == "string" then		-- Set keybindings toggle panel
 				LeaMapsLC["KeyBindToggle"] = LeaMapsDB["KeyBindToggle"]
@@ -11688,6 +14020,8 @@
 			LeaMapsLC:LoadVarNum("RevTintA", 1, 0, 1)
 			LeaMapsLC:LoadVarChk("ShowPointsOfInterest", "On")			-- Show points of interest
 			LeaMapsLC:LoadVarChk("ShowOpposingPoi", "Off")				-- Show opposing faction points of interest
+			LeaMapsLC:LoadVarChk("ShowUndiscoveredPoi", "On")			-- Include points of interest in undiscovered areas
+			LeaMapsLC:LoadVarNum("PoiIconSize", 100, 50, 200)			-- Points of interest icon size (percent)
 			LeaMapsLC:LoadVarChk("ShowDungeonIcons", "On")				-- Show dungeons and raids
 			LeaMapsLC:LoadVarChk("ShowFlightPoints", "On")				-- Show flight points
 			LeaMapsLC:LoadVarChk("ShowBoatZeppTram", "On")				-- Show boats, zeppelins and trams
@@ -11702,6 +14036,9 @@
 			LeaMapsLC:LoadVarChk("HideTownCity", "On")					-- Hide town and city icons
 			LeaMapsLC:LoadVarChk("ShowDungeonMaps", "On")				-- Show dungeon maps
 			LeaMapsLC:LoadVarChk("ShowDiscoveryAreas", "On")			-- Show discovery button
+			LeaMapsLC:LoadVarChk("EnhancePlayerIcons", "Off")			-- Enhance player icons
+			LeaMapsLC:LoadVarNum("PlayerArrowPercent", 100, 100, 300)	-- Player arrow size (percent of the map's own size)
+			LeaMapsLC:LoadVarNum("GroupIconPercent", 100, 100, 300)		-- Group icon size (percent of the map's own size)
 			LeaMapsLC:LoadVarChk("DiscoveryShowExplored", "Off")			-- Show explored areas
 			LeaMapsLC:LoadVarNum("DiscUnexR", 1, 0, 1)					-- Areas to discover color
 			LeaMapsLC:LoadVarNum("DiscUnexG", 0.75, 0, 1)
@@ -11733,6 +14070,9 @@
 			LeaMapsLC:LoadVarAnc("MainPanelR", "CENTER")				-- Panel relative
 			LeaMapsLC:LoadVarNum("MainPanelX", 0, -5000, 5000)			-- Panel X axis
 			LeaMapsLC:LoadVarNum("MainPanelY", 0, -5000, 5000)			-- Panel Y axis
+			LeaMapsLC:LoadVarNum("LeaStartPage", 0, 0, 3)				-- Options page shown when the panel opens
+			LeaMapsLC:LoadVarNum("MapsPanelScale", 1, 1, 2)				-- Panel scale
+			LeaMapsLC:LoadVarNum("MapsPanelAlpha", 0, 0, 1)				-- Panel transparency
 
 			LeaMapsLC:SetDim()
 
@@ -11748,22 +14088,26 @@
 				local function Lock(option, reason, optmodule)
 					LeaLockList[option] = LeaMapsLC[option]
 					LeaMapsLC:LockItem(LeaMapsCB[option], true)
-					LeaMapsCB[option].tiptext = LeaMapsCB[option].tiptext .. "|n|n|cff00AAFF" .. L[reason]
+					local note = L[reason]
 					if optmodule then
-						LeaMapsCB[option].tiptext = LeaMapsCB[option].tiptext .. " " .. L[optmodule] .. " " .. L["module"]
+						note = note .. " " .. L[optmodule] .. " " .. L["module"]
 					end
-					LeaMapsCB[option].tiptext = LeaMapsCB[option].tiptext .. "."
+					LeaMapsCB[option].tipnotes = LeaMapsCB[option].tipnotes or {}
+					tinsert(LeaMapsCB[option].tipnotes, "|cff00aaff" .. note .. ".|r") -- (in blue, like before)
 					-- Remove hover from configuration button if there is one
-					local temp = {LeaMapsCB[option]:GetChildren()}
-					if temp and temp[1] and temp[1].t and temp[1].t:GetTexture() == "Interface\\WorldMap\\Gear_64.png" then
-						temp[1]:SetHighlightTexture(0)
-						temp[1]:SetScript("OnEnter", nil)
+					-- (found by a mark of our own, not its texture, which the game can give as a file ID instead of the path, and
+					-- any child is checked in case the checkbox template has children of its own)
+					for void, child in ipairs({LeaMapsCB[option]:GetChildren()}) do
+						if child.isConfigButton then
+							child:SetHighlightTexture(0)
+							child:SetScript("OnEnter", nil)
+						end
 					end
 				end
 
 				-- Disable items that conflict with ElvUI
 				if LeaMapsLC.ElvUI then
-					local E, S = LeaMapsLC.ElvUI
+					local E = LeaMapsLC.ElvUI
 					local reason = L["Cannot be used with ElvUI"]
 					if E.private.skins.blizzard.enable and E.private.skins.blizzard.worldmap then
 						Lock("SimpleMapFrame", reason, "Skins: World Map") -- Use simple map frame
@@ -11780,7 +14124,6 @@
 			-- Mechanics
 			LeaMapsDB["SimpleMapFrame"] = LeaMapsLC["SimpleMapFrame"]
 			LeaMapsDB["UnlockMap"] = LeaMapsLC["UnlockMap"]
-			LeaMapsDB["EnableMovement"] = LeaMapsLC["EnableMovement"]
 			LeaMapsDB["ScaleWorldMap"] = LeaMapsLC["ScaleWorldMap"]
 			LeaMapsDB["MapScale"] = LeaMapsLC["MapScale"]
 			LeaMapsDB["MaxMapScale"] = LeaMapsLC["MaxMapScale"]
@@ -11791,6 +14134,7 @@
 			LeaMapsDB["GemBest"] = LeaMapsLC["GemBest"]
 			LeaMapsDB["GemGame"] = LeaMapsLC.GemSaveText and LeaMapsLC.GemSaveText() or LeaMapsLC["GemGame"] or ""
 			LeaMapsDB["NoMapFade"] = LeaMapsLC["NoMapFade"]
+			LeaMapsDB["AutoChangeZones"] = LeaMapsLC["AutoChangeZones"]
 			LeaMapsDB["SetKeybindings"] = LeaMapsLC["SetKeybindings"]
 			LeaMapsDB["KeyBindToggle"] = LeaMapsLC["KeyBindToggle"]
 			LeaMapsDB["NoFilterResetBtn"] = LeaMapsLC["NoFilterResetBtn"]
@@ -11813,6 +14157,8 @@
 			LeaMapsDB["RevTintA"] = LeaMapsLC["RevTintA"]
 			LeaMapsDB["ShowPointsOfInterest"] = LeaMapsLC["ShowPointsOfInterest"]
 			LeaMapsDB["ShowOpposingPoi"] = LeaMapsLC["ShowOpposingPoi"]
+			LeaMapsDB["ShowUndiscoveredPoi"] = LeaMapsLC["ShowUndiscoveredPoi"]
+			LeaMapsDB["PoiIconSize"] = LeaMapsLC["PoiIconSize"]
 			LeaMapsDB["ShowDungeonIcons"] = LeaMapsLC["ShowDungeonIcons"]
 			LeaMapsDB["ShowFlightPoints"] = LeaMapsLC["ShowFlightPoints"]
 			LeaMapsDB["ShowBoatZeppTram"] = LeaMapsLC["ShowBoatZeppTram"]
@@ -11827,6 +14173,9 @@
 			LeaMapsDB["HideTownCity"] = LeaMapsLC["HideTownCity"]
 			LeaMapsDB["ShowDungeonMaps"] = LeaMapsLC["ShowDungeonMaps"]
 			LeaMapsDB["ShowDiscoveryAreas"] = LeaMapsLC["ShowDiscoveryAreas"]
+			LeaMapsDB["EnhancePlayerIcons"] = LeaMapsLC["EnhancePlayerIcons"]
+			LeaMapsDB["PlayerArrowPercent"] = LeaMapsLC["PlayerArrowPercent"]
+			LeaMapsDB["GroupIconPercent"] = LeaMapsLC["GroupIconPercent"]
 			LeaMapsDB["DiscoveryShowExplored"] = LeaMapsLC["DiscoveryShowExplored"]
 			for _, k in ipairs({"DiscUnexR", "DiscUnexG", "DiscUnexB", "DiscUnexA", "DiscExpR", "DiscExpG", "DiscExpB", "DiscExpA"}) do
 				LeaMapsDB[k] = LeaMapsLC[k]
@@ -11850,6 +14199,9 @@
 			LeaMapsDB["MainPanelR"] = LeaMapsLC["MainPanelR"]
 			LeaMapsDB["MainPanelX"] = LeaMapsLC["MainPanelX"]
 			LeaMapsDB["MainPanelY"] = LeaMapsLC["MainPanelY"]
+			LeaMapsDB["LeaStartPage"] = LeaMapsLC["LeaStartPage"]
+			LeaMapsDB["MapsPanelScale"] = LeaMapsLC["MapsPanelScale"]
+			LeaMapsDB["MapsPanelAlpha"] = LeaMapsLC["MapsPanelAlpha"]
 
 		end
 	end)
@@ -11864,9 +14216,9 @@
 	-- Make it a system frame
 	table.insert(UISpecialFrames, PageF:GetName())
 
-	-- Set frame parameters
+	-- Set frame parameters (same size as the Leatrix Plus panel)
 	LeaMapsLC["PageF"] = PageF
-	PageF:SetSize(470, 440)
+	PageF:SetSize(570, 370)
 	PageF:Hide()
 	PageF:SetFrameStrata("FULLSCREEN_DIALOG")
 	PageF:SetFrameLevel(20)
@@ -11887,32 +14239,30 @@
 	PageF.t:SetAllPoints()
 	PageF.t:SetColorTexture(0.05, 0.05, 0.05, 0.9)
 
-	-- Add textures
-	local MainTexture = PageF:CreateTexture(nil, "BORDER")
-	MainTexture:SetTexture("Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
-	MainTexture:SetSize(470, 423)
-	MainTexture:SetPoint("TOPRIGHT")
-	MainTexture:SetVertexColor(0.7, 0.7, 0.7, 0.7)
-	MainTexture:SetTexCoord(0.09, 1, 0, 1)
+	-- Add textures (footer, options area and menu area, as in Leatrix Plus)
+	LeaMapsLC:CreateBar("FootTexture", PageF, 570, 48, "BOTTOM", 0.5, 0.5, 0.5, 1.0, "Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
+	LeaMapsLC:CreateBar("MainTexture", PageF, 440, 323, "TOPRIGHT", 0.7, 0.7, 0.7, 0.7, "Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
+	LeaMapsLC:CreateBar("MenuTexture", PageF, 130, 323, "TOPLEFT", 0.7, 0.7, 0.7, 0.7, "Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
 
-	local FootTexture = PageF:CreateTexture(nil, "BORDER", nil, 1) -- Drawn above the main texture
-	FootTexture:SetTexture("Interface\\ACHIEVEMENTFRAME\\UI-GuildAchievement-Parchment-Horizontal-Desaturated.png")
-	FootTexture:SetSize(470, 48)
-	FootTexture:SetPoint("BOTTOM")
-	FootTexture:SetVertexColor(0.5, 0.5, 0.5, 1.0)
-
-	-- Set panel position when shown
+	-- Set panel position when shown and show the last options page if no page is showing
 	PageF:SetScript("OnShow", function()
 		PageF:ClearAllPoints()
 		PageF:SetPoint(LeaMapsLC["MainPanelA"], UIParent, LeaMapsLC["MainPanelR"], LeaMapsLC["MainPanelX"], LeaMapsLC["MainPanelY"])
+		for i = 0, LeaMapsLC["NumberOfPages"] do
+			if LeaMapsLC["Page" .. i]:IsShown() then return end
+		end
+		LeaMapsLC["Page" .. (LeaMapsLC["LeaStartPage"] or 0)]:Show()
 	end)
 
-	-- Add main title
+	-- Edge
+	LeaMapsLC:AddPanelEdge(PageF)
+
+	-- Add main title (shown above the menu in the corner)
 	PageF.mt = PageF:CreateFontString(nil, 'ARTWORK', 'GameFontNormalLarge')
 	PageF.mt:SetPoint('TOPLEFT', 16, -16)
 	PageF.mt:SetText("Leatrix Maps")
 
-	-- Add version text
+	-- Add version text (shown underneath the main title)
 	PageF.v = PageF:CreateFontString(nil, 'ARTWORK', 'GameFontHighlightSmall')
 	PageF.v:SetHeight(32)
 	PageF.v:SetPoint('TOPLEFT', PageF.mt, 'BOTTOMLEFT', 0, -8)
@@ -11935,38 +14285,1326 @@
 	local CloseB = LeaMapsLC:CreateCloseButton(PageF, 30, 30, "TOPRIGHT", 0, 0)
 	CloseB:SetScript("OnClick", function() PageF:Hide() end)
 
-	-- Add content
-	LeaMapsLC:MakeTx(PageF, "System", 16, -72)
-	LeaMapsLC:MakeCB(PageF, "SimpleMapFrame", "Use simple map frame", 16, -92, true, "If checked, the map will use a simple frame with a compact title bar.")
-	LeaMapsLC:MakeCB(PageF, "UnlockMap", "Unlock map frame", 16, -112, true, "If checked, you will be able to move the map.|n|nThe map position will be saved separately for the maximised and windowed maps.")
-	LeaMapsLC:MakeCB(PageF, "ScaleWorldMap", "Scale the map", 16, -132, true, "If checked, you will be able to scale the map.")
-	LeaMapsLC:MakeCB(PageF, "HideBlackoutFrame", "Hide blackout frame", 16, -152, true, "If checked, the blackout frame will be hidden.")
+	----------------------------------------------------------------------
+	-- Menu and options pages (as in Leatrix Plus)
+	----------------------------------------------------------------------
 
-	LeaMapsLC:CreateDropdown("AddonLanguage", "Language", 146, "TOPLEFT", PageF, "TOPLEFT", 16, -212, true, {{L["Automatic"], 1}, {L["English"], 2}, {L["Deutsch"], 3}, {L["Español (EU)"], 4}, {L["Español (AL)"], 5}, {L["Français"], 6}, {L["Italiano"], 7}, {L["Português"], 8}, {L["Русский"], 9}, {L["한국어"], 10}, {L["简体中文"], 11}, {L["繁體中文"], 12}})
+	-- Function to add a menu button
+	function LeaMapsLC:MakeMN(name, text, parent, anchor, x, y, width, height)
 
-	LeaMapsLC:MakeTx(PageF, "Elements", 225, -72)
-	LeaMapsLC:MakeCB(PageF, "RevealMap", "Show unexplored areas", 225, -92, true, "If checked, unexplored areas of the map will be shown on the world map and the battlefield map.")
-	LeaMapsLC:MakeCB(PageF, "ShowPointsOfInterest", "Show points of interest", 225, -112, true, "If checked, points of interest will be shown.")
-	LeaMapsLC:MakeCB(PageF, "ShowZoneLevels", "Show zone levels", 225, -132, true, "If checked, zone levels will be shown on the continent maps.")
-	LeaMapsLC:MakeCB(PageF, "ShowCoords", "Show coordinates", 225, -152, true, "If checked, coordinates will be shown.")
-	LeaMapsLC:MakeCB(PageF, "HideTownCity", "Hide town and city icons", 225, -172, true, "If checked, town and city icons will not be shown on the continent maps.")
-	LeaMapsLC:MakeCB(PageF, "ShowDungeonMaps", "Show dungeon maps", 225, -192, true, "If checked, the map will show a map of the dungeon or raid you are in, with bosses, entrances and level changes.|n|nUse the mouse wheel to zoom and drag to pan.|n|nRight-click the dungeon map to show the normal map until you next open the map.")
-	LeaMapsLC:MakeCB(PageF, "ShowDiscoveryAreas", "Show discovery button", 225, -212, true, "If checked, a button will be added to the map which lets you show discovery areas.|n|nStepping inside a discovery area will discover that area and remove the fog of war from that part of the map.  So if you want to fully explore a zone, just go to each of the discovery areas.|n|nBy default, only areas you still need to discover are shown.  You can change this in the configuration panel.")
+		local mbtn = CreateFrame("Button", nil, parent)
+		LeaMapsLC[name] = mbtn
+		mbtn:Show()
+		mbtn:SetSize(width, height)
+		mbtn:SetAlpha(1.0)
+		mbtn:SetPoint(anchor, x, y)
 
-	LeaMapsLC:MakeTx(PageF, "More", 225, -252)
-	LeaMapsLC:MakeCB(PageF, "EnhanceBattleMap", "Enhance battlefield map", 225, -272, true, "If checked, you will be able to customise the battlefield map.")
-	LeaMapsLC:MakeCB(PageF, "NoMapFade", "Disable map fade", 225, -292, false, "If checked, the map will not fade while your character is moving.")
-	LeaMapsLC:MakeCB(PageF, "NoFilterResetBtn", "Hide filter reset button", 225, -312, true, "If checked, the world map filter reset button will be hidden.")
-	LeaMapsLC:MakeCB(PageF, "ShowMinimapIcon", "Show minimap button", 225, -332, false, "If checked, the minimap button will be shown.")
-	LeaMapsLC:MakeCB(PageF, "SetKeybindings", "Set keybindings", 225, -352, false, "If checked, you can set a key to toggle the Leatrix Maps options panel.")
+		mbtn.t = mbtn:CreateTexture(nil, "BACKGROUND")
+		mbtn.t:SetAllPoints()
+		mbtn.t:SetColorTexture(0.3, 0.3, 0.00, 0.8)
+		mbtn.t:SetAlpha(0.7)
+		mbtn.t:Hide()
+
+		mbtn.s = mbtn:CreateTexture(nil, "BACKGROUND")
+		mbtn.s:SetAllPoints()
+		mbtn.s:SetColorTexture(0.3, 0.3, 0.00, 0.8)
+		mbtn.s:Hide()
+
+		mbtn.f = mbtn:CreateFontString(nil, 'ARTWORK', 'GameFontNormal')
+		mbtn.f:SetPoint('LEFT', 16, 0)
+		mbtn.f:SetText(L[text])
+
+		mbtn:SetScript("OnEnter", function()
+			mbtn.t:Show()
+		end)
+
+		mbtn:SetScript("OnLeave", function()
+			mbtn.t:Hide()
+		end)
+
+		return mbtn, mbtn.s
+
+	end
+
+	-- Function to create an options page
+	function LeaMapsLC:MakePage(name, title, menu, menuname, menuparent, menuanchor, menux, menuy, menuwidth, menuheight)
+
+		-- Create frame
+		local oPage = CreateFrame("Frame", nil, LeaMapsLC["PageF"])
+		LeaMapsLC[name] = oPage
+		oPage:SetAllPoints(LeaMapsLC["PageF"])
+		oPage:Hide()
+
+		-- Add page title
+		oPage.s = oPage:CreateFontString(nil, 'ARTWORK', 'GameFontNormalLarge')
+		oPage.s:SetPoint('TOPLEFT', 146, -16)
+		oPage.s:SetText(L[title])
+
+		-- Add menu item and highlight it while the page is showing
+		if menu then
+			LeaMapsLC[menu], LeaMapsLC[menu .. ".s"] = LeaMapsLC:MakeMN(menu, menuname, menuparent, menuanchor, menux, menuy, menuwidth, menuheight)
+			oPage:SetScript("OnShow", function() LeaMapsLC[menu .. ".s"]:Show() end)
+			oPage:SetScript("OnHide", function() LeaMapsLC[menu .. ".s"]:Hide() end)
+		end
+
+		return oPage
+
+	end
+
+	-- Create options pages
+	LeaMapsLC["NumberOfPages"] = 3
+	LeaMapsLC:MakePage("Page0", "Home"		, "LeaMapsNav0", "Home"		, PageF, "TOPLEFT", 16, -72, 112, 20)
+	LeaMapsLC:MakePage("Page1", "Map"		, "LeaMapsNav1", "Map"		, PageF, "TOPLEFT", 16, -112, 112, 20)
+	LeaMapsLC:MakePage("Page2", "Elements"	, "LeaMapsNav2", "Elements"	, PageF, "TOPLEFT", 16, -132, 112, 20)
+	LeaMapsLC:MakePage("Page3", "Settings"	, "LeaMapsNav3", "Settings"	, PageF, "TOPLEFT", 16, -172, 112, 20)
+
+	-- Page navigation (the page is remembered and shown the next time the panel is opened)
+	for i = 0, LeaMapsLC["NumberOfPages"] do
+		LeaMapsLC["LeaMapsNav" .. i]:SetScript("OnClick", function()
+			for j = 0, LeaMapsLC["NumberOfPages"] do
+				LeaMapsLC["Page" .. j]:Hide()
+			end
+			LeaMapsLC["Page" .. i]:Show()
+			LeaMapsLC["LeaStartPage"] = i
+		end)
+	end
+
+	-- Home
+	LeaMapsLC:MakeTx(LeaMapsLC["Page0"], "Welcome to Leatrix Maps.", 146, -72)
+	LeaMapsLC:MakeWD(LeaMapsLC["Page0"], "To begin, choose an options page.", 146, -92)
+	LeaMapsLC:MakeTx(LeaMapsLC["Page0"], "Support", 146, -132)
+	LeaMapsLC:MakeWD(LeaMapsLC["Page0"], "curseforge.com/wow/addons/leatrix-maps", 146, -152)
+
+	-- Map
+	LeaMapsLC:MakeTx(LeaMapsLC["Page1"], "Frame", 146, -72)
+	LeaMapsLC:MakeCB(LeaMapsLC["Page1"], "SimpleMapFrame", "Use simple map frame", 146, -92, true, "If checked, the map will use a simple frame with a compact title bar.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page1"], "UnlockMap", "Unlock map frame", 146, -112, false, "If checked, you will be able to move the map.|n|nThe map position will be saved separately for the maximised and windowed maps.|n|nIf unchecked, the map will stay where you put it but cannot be moved.  To put the map back in its default position, click Reset map layout at the bottom left of the panel (this also resets the map scale).")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page1"], "ScaleWorldMap", "Scale the map", 146, -132, false, "If checked, you will be able to scale the map.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page1"], "HideBlackoutFrame", "Hide blackout frame", 146, -152, false, "If checked, the blackout frame will be hidden.")
+
+	LeaMapsLC:MakeTx(LeaMapsLC["Page1"], "More", 146, -192)
+	LeaMapsLC:MakeCB(LeaMapsLC["Page1"], "AutoChangeZones", "Auto change zones", 146, -212, false, "If checked, when your character changes zones while the map is showing your zone, the map will change to the new zone.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page1"], "NoMapFade", "Disable map fade", 146, -232, false, "If checked, the map will not fade while your character is moving.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page1"], "NoFilterResetBtn", "Hide filter reset button", 146, -252, false, "If checked, the world map filter reset button will be hidden.")
+
+	-- Elements
+	LeaMapsLC:MakeTx(LeaMapsLC["Page2"], "Overlays", 146, -72)
+	LeaMapsLC:MakeCB(LeaMapsLC["Page2"], "RevealMap", "Show unexplored areas", 146, -92, false, "If checked, unexplored areas of the map will be shown on the world map and the battlefield map.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page2"], "ShowPointsOfInterest", "Show points of interest", 146, -112, false, "If checked, points of interest will be shown.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page2"], "ShowZoneLevels", "Show zone levels", 146, -132, false, "If checked, zone levels will be shown on the continent maps.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page2"], "ShowCoords", "Show coordinates", 146, -152, false, "If checked, coordinates will be shown.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page2"], "HideTownCity", "Hide town and city icons", 146, -172, false, "If checked, town and city icons will not be shown on the continent maps.")
+
+	LeaMapsLC:MakeTx(LeaMapsLC["Page2"], "Extras", 146, -212)
+	LeaMapsLC:MakeCB(LeaMapsLC["Page2"], "ShowDungeonMaps", "Show dungeon maps", 146, -232, false, "If checked, the map will show a map of the dungeon or raid you are in, with bosses, entrances and level changes.|n|nUse the mouse wheel to zoom and drag to pan.|n|nRight-click the dungeon map to show the normal map until you next open the map.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page2"], "ShowDiscoveryAreas", "Show discovery button", 146, -252, false, "If checked, a button will be added to the map which lets you show discovery areas.|n|nStepping inside a discovery area will discover that area and remove the fog of war from that part of the map.  So if you want to fully explore a zone, just go to each of the discovery areas.|n|nBy default, only areas you still need to discover are shown.  You can change this in the configuration panel.")
+	LeaMapsLC:MakeCB(LeaMapsLC["Page2"], "EnhancePlayerIcons", "Enhance player icons", 146, -272, false, "If checked, you will be able to change the size of your player arrow and the group member icons on the world map.")
+
+	-- Etched drawings on the right side of the Map and Elements pages (gold lines added to the background, the strength is
+	-- set with SetAlpha).  Each drawing is 300 by 300 and runs off the right edge of the panel and the top of the footer,
+	-- so only the part inside the panel is shown.  The drawings are in the bottom left quarter of Leatrix_Maps_Dungeon_Art5.blp
+	-- (2048x2048, the dungeon maps are in the top half and the Settings page gears are in the bottom right quarter): the
+	-- compass rings, the lighthouse, the Home page frame and the compass rose (drawn smaller with a clear margin round it so it
+	-- can be turned with SetTexCoord without showing its neighbours), with the lighthouse's beam and ship under the Home page
+	-- frame.  Positions below are worked out in the drawings' own 0 to 1 square and moved into that quarter.  The rose sways
+	-- slowly like a compass card, and the lighthouse's light turns while a ship sails past.  They only move while their page
+	-- is showing.
+	do
+		local size, x, y = 300, 345, -75 -- Drawing size and its top left corner on the page
+		local showW, showH = 570 - x, 322 + y -- Part inside the panel (the panel is 570 wide and the footer starts at 322)
+		local u, v = showW / size, showH / size
+		local strength = 0.35 -- How bright the lines are
+		local file = "Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art5.blp"
+		local sin, cos, sqrt, pi = math.sin, math.cos, math.sqrt, math.pi
+
+		-- Still parts (cropped with SetTexCoord, the page frames don't clip)
+		for page, left in pairs({Page1 = 0, Page2 = 0.5}) do
+			local etch = LeaMapsLC[page]:CreateTexture(nil, "BACKGROUND")
+			etch:SetTexture(file)
+			etch:SetTexCoord(left / 2, (left + 0.5 * u) / 2, 0.5, 0.5 + 0.25 * v)
+			etch:SetBlendMode("ADD")
+			etch:SetAlpha(strength)
+			etch:SetSize(showW, showH)
+			etch:SetPoint("TOPLEFT", x, y)
+		end
+
+		-- Compass rose (turned with SetTexCoord, inside a frame that clips it to the part inside the panel)
+		do
+			local page = LeaMapsLC["Page1"]
+			local clip = CreateFrame("Frame", nil, page)
+			clip:SetPoint("TOPLEFT", x, y)
+			clip:SetSize(showW, showH)
+			clip:SetClipsChildren(true)
+			clip:SetFrameLevel(page:GetFrameLevel())
+			local holder = CreateFrame("Frame", nil, clip)
+			holder:SetPoint("TOPLEFT")
+			holder:SetSize(size, size)
+			local rose = holder:CreateTexture(nil, "BACKGROUND")
+			rose:SetTexture(file)
+			rose:SetBlendMode("ADD")
+			rose:SetAlpha(strength)
+			rose:SetAllPoints()
+			local swing, period, t = math.rad(25), 30, 0 -- How far it sways each way and seconds for one sway there and back
+			local roseX, roseY, roseHalf = 0.375, 0.875, 362 / 4096 -- Middle of the rose and half its width in the texture
+			-- Function to turn the rose (the corners of the picture are turned round the middle of the rose)
+			local function SetRoseAngle(a)
+				local c, s = cos(a) * roseHalf, sin(a) * roseHalf
+				rose:SetTexCoord(roseX - c + s, roseY - s - c, roseX - c - s, roseY - s + c, roseX + c + s, roseY + s - c, roseX + c - s, roseY + s + c)
+			end
+			SetRoseAngle(0)
+			page:HookScript("OnUpdate", function(self, elapsed)
+				t = (t + elapsed) % period
+				SetRoseAngle(swing * sin(t / period * 2 * pi))
+			end)
+		end
+
+		-- Lighthouse light turning and a ship sailing past (Elements page).  The beam and the ship are in the drawings'
+		-- texture under the Home page drawing.  The beam is seen from the side, so it sweeps out to one side, shrinks as it
+		-- turns towards you (the lamp flares) and sweeps out to the other side.  The ship bobs and rocks as it sails along
+		-- the horizon and fades in and out with the drawing.
+		do
+			local page = LeaMapsLC["Page2"]
+			local atlasSize, atlasTop = 2048, 1024 -- Size of the texture and where the drawings start in it (pixels)
+			local function Coords(px, py, pw, ph) -- Texture coordinates of a part of the drawings (in pixels of the drawings)
+				return px / atlasSize, (px + pw) / atlasSize, (atlasTop + py) / atlasSize, (atlasTop + py + ph) / atlasSize
+			end
+
+			-- Frame that clips the moving parts to the part of the drawing inside the panel
+			local clip = CreateFrame("Frame", nil, page)
+			clip:SetPoint("TOPLEFT", x, y)
+			clip:SetSize(showW, showH)
+			clip:SetClipsChildren(true)
+			clip:SetFrameLevel(page:GetFrameLevel())
+
+			-- Function to get how strongly the drawing shows at a point (it fades out from the middle)
+			local function DrawingFade(dx, dy)
+				local du, dv = dx / size - 0.40, -dy / size - 0.40
+				return math.min(math.max((0.50 - sqrt(du * du + dv * dv)) / 0.20, 0), 1) ^ 1.5
+			end
+
+			-- Lamp, beam and glow
+			local lampX, lampY = 0.282 * size, -0.183 * size -- Lamp on the drawing (from the top left corner)
+			local beamLen, beamHeight, turn = 150, 30, 10 -- Longest beam, beam height and seconds for one turn
+			local beamL, beamR, beamT, beamB = Coords(128, 944, 320, 64)
+			local beam = clip:CreateTexture(nil, "BACKGROUND", nil, 2)
+			beam:SetTexture(file)
+			beam:SetBlendMode("ADD")
+			beam:SetHeight(beamHeight)
+			local glow = clip:CreateTexture(nil, "BACKGROUND", nil, 3)
+			glow:SetTexture("Interface\\CHARACTERFRAME\\TempPortraitAlphaMask")
+			glow:SetVertexColor(1, 0.82, 0)
+			glow:SetBlendMode("ADD")
+			glow:SetPoint("CENTER", clip, "TOPLEFT", lampX, lampY)
+
+			-- Ship (turned with SetTexCoord to rock it, like the compass rose)
+			local shipSize, sail, waterY = 46, 80, -0.548 * size -- Ship size, seconds to sail across and the waterline
+			local shipX0, shipX1 = 0.50 * size, 0.86 * size -- Where the ship starts and ends (its middle)
+			local shipCX, shipCY, shipHalf = (16 + 42) / atlasSize, (atlasTop + 936 + 42) / atlasSize, 42 / atlasSize
+			local ship = clip:CreateTexture(nil, "BACKGROUND", nil, 2)
+			ship:SetTexture(file)
+			ship:SetBlendMode("ADD")
+			ship:SetSize(shipSize, shipSize)
+
+			-- Function to rock the ship (the corners of the picture are turned round its middle)
+			local function SetShipAngle(a)
+				local c, s = cos(a) * shipHalf, sin(a) * shipHalf
+				ship:SetTexCoord(shipCX - c + s, shipCY - s - c, shipCX - c - s, shipCY - s + c, shipCX + c + s, shipCY + s - c, shipCX + c - s, shipCY + s + c)
+			end
+
+			-- Function to move the light and the ship
+			local beamTime, shipTime = 0, 0
+			local function Animate()
+				-- Beam (sweeps out to the right, back through the lamp and out to the left)
+				local a = beamTime / turn * 2 * pi
+				local across, towards = cos(a), sin(a)
+				local length = beamLen * math.abs(across)
+				local facing = math.max(towards, 0)
+				if length < 2 then
+					beam:Hide()
+				else
+					beam:ClearAllPoints()
+					if across > 0 then
+						beam:SetPoint("LEFT", clip, "TOPLEFT", lampX, lampY)
+						beam:SetTexCoord(beamL, beamR, beamT, beamB)
+					else
+						beam:SetPoint("RIGHT", clip, "TOPLEFT", lampX, lampY)
+						beam:SetTexCoord(beamR, beamL, beamT, beamB)
+					end
+					beam:SetWidth(length)
+					beam:SetAlpha(strength * (0.35 + 0.65 * facing))
+					beam:Show()
+				end
+				-- Lamp (flares as the light turns towards you)
+				local flare = facing ^ 6
+				glow:SetSize(8 + 10 * flare, 8 + 10 * flare)
+				glow:SetAlpha(math.min(strength * (0.8 + 1.6 * flare), 1))
+				-- Ship (bobs, rocks and fades in and out at the ends)
+				local f = shipTime / sail
+				local sx = shipX0 + (shipX1 - shipX0) * f
+				local sy = waterY + 1.2 * sin(shipTime * 1.7)
+				ship:ClearAllPoints()
+				ship:SetPoint("TOPLEFT", clip, "TOPLEFT", sx - shipSize / 2, sy + shipSize * (392 / 512))
+				SetShipAngle(math.rad(3) * sin(shipTime * 1.1))
+				ship:SetAlpha(strength * DrawingFade(sx, sy) * math.min(f / 0.08, (1 - f) / 0.08, 1))
+			end
+			Animate()
+
+			-- Move them while the Elements page is showing (OnUpdate only runs while the page is shown)
+			page:HookScript("OnUpdate", function(self, elapsed)
+				beamTime = (beamTime + elapsed) % turn
+				shipTime = (shipTime + elapsed) % sail
+				Animate()
+			end)
+		end
+	end
+
+	-- Etched drawing on the Home page (an armillary globe and stars).  The rings, band and stars are one texture and the
+	-- globe itself is 384 pictures of it turning (less than one degree apart, 20 across and 20 down), shown in turn and faded
+	-- smoothly between so it spins slowly.  The drawing runs off the right edge of the panel and the top of the footer
+	-- and fades out towards the welcome text.
+	do
+		local page = LeaMapsLC["Page0"]
+		local strength = 0.35 -- How bright the lines are
+		local floor = math.floor
+
+		-- Rings, band and stars (the globe's space is left empty)
+		local home = page:CreateTexture(nil, "BACKGROUND")
+		home:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art5.blp")
+		home:SetTexCoord(0, 0.25, 0.75, 0.75 + 414 / 2048) -- (the drawing is 512 by 414, below the compass in the drawings' quarter)
+		home:SetBlendMode("ADD")
+		home:SetAlpha(strength)
+		home:SetSize(330, 267)
+		home:SetPoint("TOPLEFT", 240, -55)
+
+		-- Turning globe (two textures so each picture can fade into the next)
+		local frames, period = 384, 120 -- Pictures and seconds for one turn
+		local perRow, cell = 20, 204 / 4096 -- Pictures per row and the size of one picture in the texture
+		local globeA, globeB = page:CreateTexture(nil, "BACKGROUND", nil, 1), page:CreateTexture(nil, "BACKGROUND", nil, 1)
+		for i, t in ipairs({globeA, globeB}) do
+			t:SetTexture("Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Globe.blp")
+			t:SetBlendMode("ADD")
+			t:SetSize(208, 208)
+			t:SetPoint("TOPLEFT", 351, -111)
+		end
+
+		-- Function to show a picture on a texture
+		local function SetPicture(t, n)
+			local col, row = n % perRow, floor(n / perRow)
+			t:SetTexCoord(col * cell, (col + 1) * cell, row * cell, (row + 1) * cell)
+		end
+
+		-- Turn the globe while the Home page is showing (OnUpdate only runs while the page is shown)
+		local spin, shown = 0, -1
+		page:HookScript("OnUpdate", function(self, elapsed)
+			spin = (spin + elapsed) % period
+			local pos = spin / period * frames
+			local n = floor(pos)
+			if n ~= shown then
+				shown = n
+				SetPicture(globeA, n)
+				SetPicture(globeB, (n + 1) % frames)
+			end
+			local blend = pos - n
+			globeA:SetAlpha(strength * (1 - blend))
+			globeB:SetAlpha(strength * blend)
+		end)
+	end
+
+	-- Etched drawing on the Settings page: three big gears turning together (each one is turned with SetTexCoord like
+	-- the compass rose, at a speed that suits its number of teeth, and they start with their teeth meshed).  The gears are in
+	-- the quarter of the texture next to the drawings.  They only move while the Settings page is showing.
+	do
+		local file = "Interface\\AddOns\\Leatrix_Maps\\Leatrix_Maps_Dungeon_Art5.blp"
+		local atlasSize, atlasTop = 2048, 1024 -- Size of the texture and where the drawings start in it (pixels)
+		local strength = 0.35 -- How bright the lines are
+		local sin, cos, pi, atan2 = math.sin, math.cos, math.pi, math.atan2
+		local function Coords(px, py, pw, ph) -- Texture coordinates of a part of the drawings (in pixels of the drawings)
+			return px / atlasSize, (px + pw) / atlasSize, (atlasTop + py) / atlasSize, (atlasTop + py + ph) / atlasSize
+		end
+
+		-- Gears (Settings page, big enough to run off the right edge and the bottom of the panel like the Map page compass, so
+		-- parts of them are under the settings, they're in the bottom right quarter of the drawings' texture)
+		do
+			local page = LeaMapsLC["Page3"]
+			local gearLeft = 1024 -- Where the gears start in the texture (pixels, they're drawn one texture pixel for each page pixel)
+			local turn = 60 -- Seconds for one turn of the big gear
+
+			-- Frame that clips the gears to the panel (above the footer)
+			local clip = CreateFrame("Frame", nil, page)
+			clip:SetPoint("TOPLEFT", 300, -60)
+			clip:SetSize(270, 262)
+			clip:SetClipsChildren(true)
+			clip:SetFrameLevel(page:GetFrameLevel())
+
+			-- Middle of each gear in the texture, half the square that's turned (pixels), teeth and its middle on the page
+			local gears = {
+				{tx = 124, ty = 124, half = 87, teeth = 24, x = 522, y = -292},
+				{tx = 340, ty = 84, half = 58, teeth = 16, x = 392.6, y = -301, parent = 1},
+				{tx = 310, ty = 230, half = 38, teeth = 10, x = 555.5, y = -185.8, parent = 1},
+			}
+
+			-- Each tooth is in the middle of its slot at 0.29 of the slot, so a gap is in the middle at 0.79
+			for i, gear in ipairs(gears) do
+				local t = clip:CreateTexture(nil, "BACKGROUND")
+				t:SetTexture(file)
+				t:SetBlendMode("ADD")
+				t:SetAlpha(strength * 0.8) -- (a little fainter as the gears are under the settings)
+				t:SetSize(gear.half * 2, gear.half * 2)
+				t:SetPoint("CENTER", page, "TOPLEFT", gear.x, gear.y)
+				gear.tex, gear.cx, gear.cy, gear.h = t, (gearLeft + gear.tx) / atlasSize, (atlasTop + gear.ty) / atlasSize, gear.half / atlasSize
+				local parent = gears[gear.parent]
+				if parent then
+					-- Turns the other way, faster for fewer teeth, and starts with a gap where the parent's tooth is
+					gear.speed = -parent.speed * parent.teeth / gear.teeth
+					local toward = atan2(gear.x - parent.x, gear.y - parent.y) -- Direction from the parent (clockwise from up)
+					local slot, childSlot = 2 * pi / parent.teeth, 2 * pi / gear.teeth
+					local along = ((toward - parent.start) / slot - 0.29) % 1
+					gear.start = toward + pi - (0.79 - along) * childSlot
+				else
+					gear.speed, gear.start = 2 * pi / turn, 0
+				end
+			end
+
+			-- Function to turn a gear clockwise by an angle (the corners of its square are turned round its middle)
+			local function SetGearAngle(gear, angle)
+				local c, s = cos(-angle) * gear.h, sin(-angle) * gear.h
+				local cx, cy = gear.cx, gear.cy
+				gear.tex:SetTexCoord(cx - c + s, cy - s - c, cx - c - s, cy - s + c, cx + c + s, cy + s - c, cx + c - s, cy + s + c)
+			end
+
+			-- Function to turn the gears
+			local time = 0
+			local function Turn()
+				for i, gear in ipairs(gears) do
+					SetGearAngle(gear, gear.start + gear.speed * time)
+				end
+			end
+			Turn()
+			page:HookScript("OnUpdate", function(self, elapsed)
+				time = (time + elapsed) % (turn * 10) -- (all three gears are back where they started after ten turns of the big one: 15 and 24 turns of the others)
+				Turn()
+			end)
+		end
+	end
+
+	-- Enhance battlefield map (an option on the Map page with its settings in a configuration panel opened with its
+	-- cogwheel, the option needs a reload so the cogwheel is locked until then; the preview is added to the panel with the
+	-- option)
+	LeaMapsLC:MakeCB(LeaMapsLC["Page1"], "EnhanceBattleMap", "Enhance battlefield map", 146, -272, true, "If checked, you will be able to customise the battlefield map.")
+
+	do
+		local battlePanel = LeaMapsLC:CreatePanel("Enhance battlefield map", "battlePanel")
+		LeaMapsLC["BattlePanel"] = battlePanel
+
+		-- Settings (the preview on the right shows the player arrow, group icons and map opacity)
+		LeaMapsLC:MakeTx(battlePanel, "Settings", 16, -72)
+		LeaMapsLC:MakeCB(battlePanel, "UnlockBattlefield", "Unlock battlefield map", 16, -92, false, "If checked, you can move the battlefield map by dragging any of its borders.|n|nYou can reset the position of the battlefield map with the reset button in the configuration panel.")
+		LeaMapsLC:MakeSL(battlePanel, "BattlePlayerArrowSize", "Player Arrow", "Drag to set the player arrow size.", 12, 48, 1, 30, -142, "%.0f")
+		LeaMapsLC:MakeSL(battlePanel, "BattleGroupIconSize", "Group Icons", "Drag to set the group icon size.", 8, 32, 1, 30, -192, "%.0f")
+		LeaMapsLC:MakeSL(battlePanel, "BattleMapOpacity", "Map Opacity", "Drag to set the battlefield map opacity.", 0.1, 1, 0.1, 30, -242, "%.0f")
+
+		-- Cogwheel
+		LeaMapsLC:CfgBtn("EnhanceBattleMapBtn", LeaMapsCB["EnhanceBattleMap"])
+
+		-- Back to Main Menu button click
+		battlePanel.b:HookScript("OnClick", function()
+			battlePanel:Hide()
+			LeaMapsLC["PageF"]:Show()
+		end)
+
+		-- Reset button tooltip (it also resets the battlefield map position)
+		battlePanel.r.tiptext = L["Click to reset the settings on this page."] .. "|n|n" .. L["This also puts the battlefield map back in its default position."]
+
+		-- Reset button click (the sliders go back to their defaults, and the battlefield map goes back to its default position)
+		battlePanel.r:HookScript("OnClick", function()
+			LeaMapsCB["BattlePlayerArrowSize"]:SetValue(12)
+			LeaMapsCB["BattleGroupIconSize"]:SetValue(8)
+			LeaMapsCB["BattleMapOpacity"]:SetValue(1)
+			LeaMapsLC["BattleMapA"], LeaMapsLC["BattleMapR"], LeaMapsLC["BattleMapX"], LeaMapsLC["BattleMapY"] = "BOTTOMRIGHT", "BOTTOMRIGHT", -47, 83
+			if LeaMapsLC.SetBattleMapPosition then LeaMapsLC.SetBattleMapPosition() end -- (the battlefield map is moved now if it has been set up)
+		end)
+
+		-- Show the panel when the cogwheel is clicked
+		LeaMapsCB["EnhanceBattleMapBtn"]:HookScript("OnClick", function()
+			battlePanel:Show()
+			LeaMapsLC["PageF"]:Hide()
+		end)
+	end
+
+	-- Settings (same layout as Leatrix Plus)
+	LeaMapsLC:MakeTx(LeaMapsLC["Page3"], "Addon", 146, -72)
+	LeaMapsLC:MakeCB(LeaMapsLC["Page3"], "ShowMinimapIcon", "Show minimap button", 146, -92, false, "If checked, the minimap button will be shown.")
+
+	LeaMapsLC:MakeTx(LeaMapsLC["Page3"], "Miscellaneous", 146, -132)
+	LeaMapsLC:MakeCB(LeaMapsLC["Page3"], "SetKeybindings", "Set keybindings", 146, -152, false, "If checked, you can set a key to toggle the Leatrix Maps options panel.")
+
+	LeaMapsLC:CreateDropdown("AddonLanguage", "Language", 146, "TOPLEFT", LeaMapsLC["Page3"], "TOPLEFT", 340, -92, true, {{L["Automatic"], 1}, {L["English"], 2}, {L["Deutsch"], 3}, {L["Español (EU)"], 4}, {L["Español (AL)"], 5}, {L["Français"], 6}, {L["Italiano"], 7}, {L["Português"], 8}, {L["Русский"], 9}, {L["한국어"], 10}, {L["简体中文"], 11}, {L["繁體中文"], 12}}, "Choose the language for Leatrix Maps.|n|nIf you choose Automatic, the language of the game will be used.")
+
+	LeaMapsLC:MakeTx(LeaMapsLC["Page3"], "Scale", 340, -142)
+	LeaMapsLC:MakeSL(LeaMapsLC["Page3"], "MapsPanelScale", "", "Drag to set the scale of the Leatrix Maps panel.", 1, 2, 0.1, 340, -162, "%.1f")
+	LeaMapsCB["MapsPanelScale"].tiptitle = L["Scale"] -- (the slider has no label of its own, the heading above it names it)
+
+	LeaMapsLC:MakeTx(LeaMapsLC["Page3"], "Transparency", 340, -202)
+	LeaMapsLC:MakeSL(LeaMapsLC["Page3"], "MapsPanelAlpha", "", "Drag to set the transparency of the Leatrix Maps panel.", 0, 1, 0.1, 340, -222, "%.1f")
+	LeaMapsCB["MapsPanelAlpha"].tiptitle = L["Transparency"]
 
 	LeaMapsLC:CfgBtn("SimpleMapFrameBtn", LeaMapsCB["SimpleMapFrame"])
 	LeaMapsLC:CfgBtn("ScaleWorldMapBtn", LeaMapsCB["ScaleWorldMap"])
 	LeaMapsLC:CfgBtn("RevTintBtn", LeaMapsCB["RevealMap"])
-	LeaMapsLC:CfgBtn("UnlockMapBtn", LeaMapsCB["UnlockMap"])
 	LeaMapsLC:CfgBtn("ShowCoordsBtn", LeaMapsCB["ShowCoords"])
-	LeaMapsLC:CfgBtn("EnhanceBattleMapBtn", LeaMapsCB["EnhanceBattleMap"])
 	LeaMapsLC:CfgBtn("ShowPointsOfInterestBtn", LeaMapsCB["ShowPointsOfInterest"])
 	LeaMapsLC:CfgBtn("ShowZoneLevelsBtn", LeaMapsCB["ShowZoneLevels"])
 	LeaMapsLC:CfgBtn("SetKeybindingsBtn", LeaMapsCB["SetKeybindings"])
 	LeaMapsLC:CfgBtn("ShowDiscoveryAreasBtn", LeaMapsCB["ShowDiscoveryAreas"])
+	LeaMapsLC:CfgBtn("EnhancePlayerIconsBtn", LeaMapsCB["EnhancePlayerIcons"])
+
+	-- Function to reset the map position and scale (used by the Reset map layout button in the main panel, nothing is
+	-- done if the map frame can't be changed)
+	LeaMapsLC.ResetMapLayout = function()
+		if not LeaMapsLC:CanChangeMap() then return end
+		-- Reset saved map position and scale
+		LeaMapsLC["MapPosA"], LeaMapsLC["MapPosR"], LeaMapsLC["MapPosX"], LeaMapsLC["MapPosY"] = "TOPLEFT", "TOPLEFT", 16, -94
+		LeaMapsLC["MaxMapPosA"], LeaMapsLC["MaxMapPosR"], LeaMapsLC["MaxMapPosX"], LeaMapsLC["MaxMapPosY"] = "CENTER", "CENTER", 0, 0
+		LeaMapsLC["MapScale"] = 1.0
+		LeaMapsLC["MaxMapScale"] = 1.0
+		-- Apply them now
+		WorldMapFrame:SetScale(1)
+		if LeaMapsLC["UnlockMap"] == "On" or LeaMapsLC.MapPositionSetUp then
+			WorldMapFrame:ClearAllPoints()
+			if WorldMapFrame:IsMaximized() then
+				WorldMapFrame:SetPoint(LeaMapsLC["MaxMapPosA"], UIParent, LeaMapsLC["MaxMapPosR"], LeaMapsLC["MaxMapPosX"], LeaMapsLC["MaxMapPosY"])
+			else
+				WorldMapFrame:SetPoint(LeaMapsLC["MapPosA"], UIParent, LeaMapsLC["MapPosR"], LeaMapsLC["MapPosX"], LeaMapsLC["MapPosY"])
+			end
+		end
+	end
+
+	-- Reset map layout button (a quiet text button in the bottom-left corner of the main panel which puts the world map back
+	-- in its default position and scale, the battlefield map has its own Reset button in its configuration panel)
+	do
+		local btn = CreateFrame("Button", nil, LeaMapsLC["PageF"])
+		btn:SetPoint("BOTTOMLEFT", 16, 10)
+		btn:SetHeight(25)
+		btn.tiptitle = L["Reset map layout"]
+		btn.tiptext = L["Click to reset the position and scale of the world map."]
+
+		-- Function to add a faint background to a button which fades in on hover (returns the function that fades it)
+		local function AddHoverBackground(button)
+			local bg = button:CreateTexture(nil, "BACKGROUND")
+			bg:SetAllPoints()
+			bg:SetColorTexture(1, 1, 1, 0.07)
+			bg:SetAlpha(0)
+			local fade = bg:CreateAnimationGroup()
+			local fadeAnim = fade:CreateAnimation("Alpha")
+			fadeAnim:SetDuration(0.15)
+			return function(alpha)
+				fade:Stop()
+				fadeAnim:SetFromAlpha(bg:GetAlpha())
+				fadeAnim:SetToAlpha(alpha)
+				bg:SetAlpha(alpha) -- (the animation shows the fade, the texture keeps the alpha it ends on)
+				fade:Play()
+			end
+		end
+		local FadeTo = AddHoverBackground(btn)
+
+		-- Label (grey, lighter on hover; a long translation is cut short)
+		btn.f = btn:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+		btn.f:SetPoint("CENTER")
+		btn.f:SetWordWrap(false)
+		btn.f:SetTextColor(0.6, 0.6, 0.6)
+		local function SetLabel(text, maxWidth)
+			btn.f:SetWidth(0)
+			btn.f:SetText(text)
+			local width = math.min(btn.f:GetStringWidth(), maxWidth or 180)
+			btn.f:SetWidth(width)
+			btn:SetWidth(width + 16)
+		end
+		SetLabel(L["Reset map layout"])
+
+		-- Quick fade when the label changes (the label fades out, the text changes and it fades back in; the animations
+		-- are on the addon's own label)
+		local labelText, labelWidth = L["Reset map layout"]
+		local fadeOut, fadeIn = btn.f:CreateAnimationGroup(), btn.f:CreateAnimationGroup()
+		local fadeOutAnim, fadeInAnim = fadeOut:CreateAnimation("Alpha"), fadeIn:CreateAnimation("Alpha")
+		fadeOutAnim:SetToAlpha(0); fadeOutAnim:SetDuration(0.08)
+		fadeInAnim:SetFromAlpha(0); fadeInAnim:SetToAlpha(1); fadeInAnim:SetDuration(0.08)
+		fadeOut:SetScript("OnFinished", function()
+			SetLabel(labelText, labelWidth)
+			btn.f:SetAlpha(0)
+			fadeIn:Play()
+		end)
+		fadeIn:SetScript("OnFinished", function()
+			btn.f:SetAlpha(1)
+		end)
+
+		-- Function to change the label with the fade (a change during the fade uses the latest text)
+		local function ChangeLabel(text, maxWidth)
+			if text == labelText and not fadeOut:IsPlaying() then return end
+			labelText, labelWidth = text, maxWidth
+			if not btn:IsVisible() then
+				-- Panel is closed so change the label straight away (there's nothing to see)
+				fadeOut:Stop(); fadeIn:Stop()
+				SetLabel(labelText, labelWidth)
+				btn.f:SetAlpha(1)
+				return
+			end
+			if fadeOut:IsPlaying() then return end
+			fadeIn:Stop()
+			fadeOutAnim:SetFromAlpha(btn.f:GetAlpha())
+			fadeOut:Play()
+		end
+
+		-- Finish a fade straight away if the panel is closed during it
+		btn:SetScript("OnHide", function()
+			if fadeOut:IsPlaying() or fadeIn:IsPlaying() then
+				fadeOut:Stop(); fadeIn:Stop()
+				SetLabel(labelText, labelWidth)
+				btn.f:SetAlpha(1)
+			end
+		end)
+
+		-- Hover look (only while the label shows the button, a message isn't a button so it has no hover look or tooltip)
+		local messageShowing = false -- (true while a message is showing)
+		local function SetHover(on)
+			if on then
+				FadeTo(1)
+				btn.f:SetTextColor(0.9, 0.9, 0.9)
+				LeaMapsLC.TipSee(btn)
+			else
+				FadeTo(0)
+				btn.f:SetTextColor(0.6, 0.6, 0.6)
+				if LeaMapsLC.OptionsTooltip:IsOwned(btn) then LeaMapsLC.HideTip() end
+			end
+		end
+		btn:SetScript("OnEnter", function()
+			if not messageShowing then SetHover(true) end
+		end)
+		btn:SetScript("OnLeave", function()
+			SetHover(false)
+		end)
+
+		-- Confirmation shown next to the button when it's clicked (Sure? Yes No, the reset is cancelled after a few seconds,
+		-- or if a message takes the place of the button or the panel is closed)
+		local confirm = CreateFrame("Frame", nil, btn)
+		confirm:SetPoint("LEFT", btn, "RIGHT", 2, 0)
+		confirm:SetHeight(25)
+		confirm:Hide()
+
+		-- Cancel the reset after 5 seconds (the time doesn't run out while the pointer is over the confirmation, and starts
+		-- again from 5 seconds when the pointer leaves it)
+		local confirmCount = 0
+		local function StartConfirmTimer()
+			confirmCount = confirmCount + 1
+			local thisConfirm = confirmCount
+			C_Timer.After(5, function()
+				if thisConfirm ~= confirmCount or not confirm:IsShown() or confirm:IsMouseOver() then return end
+				confirm:Hide()
+			end)
+		end
+		confirm:SetScript("OnShow", StartConfirmTimer)
+		confirm:EnableMouse(true) -- (so leaving the Sure? text starts the time again too)
+		confirm:SetScript("OnLeave", function()
+			if confirm:IsShown() and not confirm:IsMouseOver() then StartConfirmTimer() end
+		end)
+		confirm.q = confirm:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+		confirm.q:SetPoint("LEFT", 6, 0)
+		confirm.q:SetTextColor(0.6, 0.6, 0.6)
+		confirm.q:SetText(L["Sure?"])
+
+		-- Function to add a choice (a small text button with the same hover look as the Reset map layout button)
+		local function AddChoice(text, anchor, x)
+			local choice = CreateFrame("Button", nil, confirm)
+			choice:SetHeight(25)
+			choice:SetPoint("LEFT", anchor, "RIGHT", x, 0)
+			local ChoiceFade = AddHoverBackground(choice)
+			choice.f = choice:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+			choice.f:SetPoint("CENTER")
+			choice.f:SetTextColor(0.6, 0.6, 0.6)
+			choice.f:SetWordWrap(false)
+			choice.f:SetText(text)
+			local width = math.min(choice.f:GetStringWidth(), 80) -- (a long translation is cut short)
+			choice.f:SetWidth(width)
+			choice:SetWidth(width + 12)
+			choice:SetScript("OnEnter", function() ChoiceFade(1); choice.f:SetTextColor(0.9, 0.9, 0.9) end)
+			choice:SetScript("OnLeave", function()
+				ChoiceFade(0); choice.f:SetTextColor(0.6, 0.6, 0.6)
+				if confirm:IsShown() and not confirm:IsMouseOver() then StartConfirmTimer() end -- (5 seconds from when the pointer leaves)
+			end)
+			return choice
+		end
+		local yesBtn = AddChoice(L["Yes"], confirm.q, 4)
+		local noBtn = AddChoice(L["No"], yesBtn, 0)
+		confirm:SetWidth(6 + confirm.q:GetStringWidth() + 4 + yesBtn:GetWidth() + noBtn:GetWidth())
+
+		-- Cancel the reset when the panel is closed
+		btn:HookScript("OnHide", function() confirm:Hide() end)
+
+		-- Messages shown in place of the label (also used by the cogwheels, the options search and the options that wait for
+		-- combat to end). A message with a duration shows for a moment; one without stays until it's hidden, and shows
+		-- again after a brief message ends. The button can't be clicked while a message is showing.
+		local messageCount, briefText, stayText = 0
+
+		-- Function to show the message that should be showing now (or the label), and the hover look if the pointer is over
+		-- the button when the label comes back (none while a message is showing)
+		local function RefreshLabel()
+			local text = briefText or stayText
+			local wasShowing = messageShowing
+			messageShowing = text ~= nil
+			if text then ChangeLabel(text, 280) else ChangeLabel(L["Reset map layout"]) end
+			if messageShowing then confirm:Hide() end -- (a message takes the place of the button, so the reset is cancelled)
+			if messageShowing ~= wasShowing and btn:IsVisible() and btn:IsMouseOver() then SetHover(not messageShowing) end
+		end
+
+		-- Function to show a message
+		local function ShowMessage(text, duration)
+			if duration then
+				messageCount = messageCount + 1
+				local thisMessage = messageCount
+				briefText = text
+				C_Timer.After(duration, function()
+					if thisMessage == messageCount then
+						briefText = nil
+						RefreshLabel()
+					end
+				end)
+			else
+				stayText = text
+			end
+			RefreshLabel()
+		end
+		LeaMapsLC.ShowPanelMessage = ShowMessage
+
+		-- Function to hide a message that stays (if it's the one given)
+		LeaMapsLC.HidePanelMessage = function(text)
+			if stayText == text then
+				stayText = nil
+				RefreshLabel()
+			end
+		end
+
+		-- Click asks for confirmation (clicking again cancels it), Yes resets the world map and the label says Done for a moment
+		-- (nothing is reset in combat, as another addon may have put secure frames on a map)
+		btn:SetScript("OnClick", function()
+			if messageShowing then return end
+			if InCombatLockdown() then
+				ShowMessage(L["You cannot do that in combat."], 2)
+				return
+			end
+			confirm:SetShown(not confirm:IsShown())
+		end)
+		yesBtn:SetScript("OnClick", function()
+			confirm:Hide()
+			if InCombatLockdown() then
+				ShowMessage(L["You cannot do that in combat."], 2)
+				return
+			end
+			LeaMapsLC.ResetMapLayout()
+			ShowMessage(L["Done"], 1.5)
+		end)
+		noBtn:SetScript("OnClick", function()
+			confirm:Hide()
+		end)
+	end
+
+	----------------------------------------------------------------------
+	-- Options search (same as Leatrix Plus)
+	----------------------------------------------------------------------
+
+	do
+
+		local PageF = LeaMapsLC["PageF"]
+		local numPages = LeaMapsLC["NumberOfPages"]
+		local rowHeight = 20
+
+		----------------------------------------------------------------------
+		-- Results page
+		----------------------------------------------------------------------
+
+		local results = CreateFrame("Frame", nil, PageF)
+		results:SetAllPoints(PageF)
+		results:Hide()
+
+		-- Page title and result count
+		results.s = results:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+		results.s:SetPoint("TOPLEFT", 146, -16)
+		results.s:SetText(L["Search results"])
+
+		results.c = results:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+		results.c:SetPoint("TOPLEFT", PageF.v, "TOPLEFT", 130, 0)
+		results.c:SetJustifyH("LEFT")
+
+		-- Hide results when any options page is shown
+		for i = 0, numPages do
+			LeaMapsLC["Page" .. i]:HookScript("OnShow", function() results:Hide() end)
+		end
+
+		-- Scrolling list
+		local backFrame = CreateFrame("Frame", nil, results, "BackdropTemplate")
+		backFrame:SetPoint("TOPLEFT", 146, -68)
+		backFrame:SetPoint("BOTTOMRIGHT", -16, 58)
+		backFrame:SetBackdrop({bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background"})
+		backFrame:SetBackdropColor(0, 0, 1, 0.5)
+
+		-- Scroll frame is inset so the rows and their highlight stay inside the darker box
+		local scrollFrame = CreateFrame("ScrollFrame", nil, backFrame, "LeaMapsConfigurationPanelScrollFrameTemplate")
+		local scrollChild = CreateFrame("Frame", nil, scrollFrame)
+		scrollChild:SetSize(1, 1)
+		scrollFrame:SetScrollChild(scrollChild)
+		scrollFrame:SetPoint("TOPLEFT", 6, -6)
+		scrollFrame:SetPoint("BOTTOMRIGHT", -29, 6)
+		scrollFrame:SetPanExtent(rowHeight)
+
+		-- Scroll for more message (only shown when the list is longer than the panel)
+		local moreMessage = LeaMapsLC:MakeTx(results, "(scroll the list for more)", 16, 0)
+		moreMessage:ClearAllPoints()
+		moreMessage:SetPoint("TOPRIGHT", scrollFrame, "TOPRIGHT", 28, 24)
+		moreMessage:Hide()
+
+		----------------------------------------------------------------------
+		-- Search index (options on the pages and settings in the configuration panels, built at the first search)
+		----------------------------------------------------------------------
+
+		local index, otherPanels
+
+		-- Remove color codes, line breaks and reload asterisks, and make lower case
+		local function Clean(text)
+			text = (text or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|n", " "):gsub("%*", "")
+			return strtrim(string.lower(text))
+		end
+
+		-- Find the configuration button (cogwheel) for an option (created by CfgBtn as a child of the checkbox)
+		local function FindCog(cb)
+			for i, child in ipairs({cb:GetChildren()}) do
+				if child.isConfigButton then
+					return child
+				end
+			end
+		end
+
+		-- Find the label above a dropdown (created by CreateDropdown 20 pixels above it)
+		local function DropdownLabel(dd)
+			for i, region in ipairs({dd:GetRegions()}) do
+				if region:GetObjectType() == "FontString" then
+					local _, relativeTo, _, _, y = region:GetPoint(1)
+					if relativeTo == dd and y == 20 then return region:GetText() end
+				end
+			end
+		end
+
+		-- Find the name of a slider (its own label if it has one, otherwise the heading just above it)
+		local function SliderLabel(slider)
+			local own = slider.label and slider.label:GetText()
+			if own and strtrim(own) ~= "" then return own end
+			local _, _, _, sx, sy = slider:GetPoint()
+			if not sx or not sy then return end
+			local best, bestGap
+			for i, region in ipairs({slider:GetParent():GetRegions()}) do
+				if region:GetObjectType() == "FontString" then
+					local _, _, _, x, y = region:GetPoint(1)
+					if x == sx and y and y > sy and y - sy <= 30 and (not bestGap or y - sy < bestGap) then
+						best, bestGap = region:GetText(), y - sy
+					end
+				end
+			end
+			return best
+		end
+
+		-- Name of a control (checkbox label, slider name or dropdown label)
+		local function ControlLabel(w, objType)
+			if objType == "CheckButton" and w.f then
+				return w.f:GetText()
+			elseif objType == "Slider" then
+				return SliderLabel(w) or w.tiptext
+			elseif objType == "DropdownButton" then
+				return DropdownLabel(w)
+			end
+		end
+
+		local function BuildIndex()
+			index, otherPanels = {}, {}
+
+			local pageOf, isPanel = {}, {}
+			for i = 1, numPages do
+				pageOf[LeaMapsLC["Page" .. i]] = i
+			end
+			for i, panel in ipairs(LeaConfigList) do isPanel[panel] = true end
+
+			-- Find the configuration panel a control is in (controls can be inside other frames)
+			local function PanelOf(frame)
+				local p = frame:GetParent()
+				while p do
+					if isPanel[p] then return p end
+					p = p:GetParent()
+				end
+			end
+
+			local byTitle, subsByPanel = {}, {}
+
+			for field, w in pairs(LeaMapsCB) do
+				if type(w) == "table" and w.GetObjectType then
+					local objType = w:GetObjectType()
+					local page = pageOf[w:GetParent()]
+					local label = ControlLabel(w, objType)
+					local isCheck = objType == "CheckButton" and w.f
+					if label and strtrim(label) ~= "" then
+						local _, _, _, x, y = w:GetPoint()
+						if page then
+							-- Option on a page (the On or Off status is shown for checkboxes)
+							local entry = {cb = w, cog = isCheck and FindCog(w) or nil, field = isCheck and field or nil, page = page, x = x or 0, y = y or 0, label = label, pageName = LeaMapsLC["Page" .. page].s:GetText(), text = Clean(label .. " " .. (w.tiptext or "")), subs = {}}
+							index[#index + 1] = entry
+							if isCheck then byTitle[Clean(label)] = entry end
+						else
+							-- Setting in a configuration panel
+							local panel = PanelOf(w)
+							if panel then
+								subsByPanel[panel] = subsByPanel[panel] or {}
+								tinsert(subsByPanel[panel], {target = w, panel = panel, field = isCheck and field or nil, label = label, x = x or 0, y = y or 0, text = Clean(label .. " " .. (w.tiptext or ""))})
+							end
+						end
+					end
+				end
+			end
+
+			-- Sort options in the same order as the menu (page, then column, then top to bottom)
+			local menuOrder = {}
+			for i = 0, numPages do
+				local _, _, _, _, y = LeaMapsLC["LeaMapsNav" .. i]:GetPoint()
+				menuOrder[i] = -(y or 0)
+			end
+			table.sort(index, function(a, b)
+				if a.page ~= b.page then return menuOrder[a.page] < menuOrder[b.page] end
+				if a.x ~= b.x then return a.x < b.x end
+				return a.y > b.y
+			end)
+
+			-- Link each configuration panel to the option with the same name (others go under Other settings)
+			for panel, subs in pairs(subsByPanel) do
+				table.sort(subs, function(a, b)
+					if a.y ~= b.y then return a.y > b.y end
+					return a.x < b.x
+				end)
+				local title = panel.f and panel.f:GetText() or ""
+				local parent = byTitle[Clean(title)]
+				for i, sub in ipairs(subs) do sub.parent = parent end
+				if parent then
+					for i, sub in ipairs(subs) do tinsert(parent.subs, sub) end
+				else
+					otherPanels[#otherPanels + 1] = {panel = panel, label = title, subs = subs}
+				end
+			end
+			table.sort(otherPanels, function(a, b) return a.label < b.label end)
+		end
+
+		----------------------------------------------------------------------
+		-- Highlight an option or setting after jumping to it
+		----------------------------------------------------------------------
+
+		local flash = CreateFrame("Frame", nil, PageF)
+		flash:Hide()
+		flash.t = flash:CreateTexture(nil, "OVERLAY")
+		flash.t:SetAllPoints()
+		flash.t:SetColorTexture(1, 0.82, 0, 0.35)
+		flash.t:SetBlendMode("ADD")
+
+		local flashAnim = flash:CreateAnimationGroup()
+		for i, v in ipairs({{0, 1, 0.2}, {1, 0, 0.4}, {0, 1, 0.2}, {1, 0, 0.8}}) do
+			local a = flashAnim:CreateAnimation("Alpha")
+			a:SetFromAlpha(v[1])
+			a:SetToAlpha(v[2])
+			a:SetDuration(v[3])
+			a:SetOrder(i)
+		end
+		flashAnim:SetScript("OnFinished", function() flash:Hide() end)
+
+		-- Flash a control (holder is the panel it's shown on)
+		local function Flash(target, holder)
+			flash:SetParent(holder)
+			flash:SetFrameStrata(holder:GetFrameStrata())
+			flash:ClearAllPoints()
+			local objType = target:GetObjectType()
+			if objType == "CheckButton" and target.f then
+				-- Checkbox and its label
+				flash:SetPoint("TOPLEFT", target, "TOPLEFT", -2, 0)
+				flash:SetPoint("BOTTOMLEFT", target, "BOTTOMLEFT", -2, 0)
+				flash:SetWidth(28 + math.min(target.f:GetStringWidth(), target.f:GetWidth()))
+			elseif objType == "Slider" then
+				-- Slider and its value
+				flash:SetPoint("TOPLEFT", target, "TOPLEFT", -4, 4)
+				flash:SetPoint("BOTTOMLEFT", target, "BOTTOMLEFT", -4, -4)
+				flash:SetWidth(target:GetWidth() + 8 + (target.f and target.f:GetStringWidth() + 12 or 0))
+			else
+				-- Dropdown and its label above
+				flash:SetPoint("TOPLEFT", target, "TOPLEFT", -4, 22)
+				flash:SetPoint("BOTTOMRIGHT", target, "BOTTOMRIGHT", 4, -4)
+			end
+			flash:SetFrameLevel(target:GetFrameLevel() + 5)
+			flash:Show()
+			flashAnim:Stop()
+			flashAnim:Play()
+		end
+
+		-- Open an options page (the page is remembered so the panel shows it when it opens)
+		local function ShowPage(page)
+			LeaMapsLC:HideConfigPanels()
+			for i = 0, numPages do LeaMapsLC["Page" .. i]:Hide() end
+			LeaMapsLC["LeaStartPage"] = page
+			PageF:Show()
+			LeaMapsLC["Page" .. page]:Show()
+		end
+
+		-- Open the page an option is on and highlight it
+		local function ShowOption(entry)
+			ShowPage(entry.page)
+			Flash(entry.cb, PageF)
+		end
+
+		-- Open a configuration panel directly (used when a panel has no matching option)
+		local function ShowPanel(panel)
+			if InCombatLockdown() then LeaMapsLC.ShowPanelMessage(L["You cannot do that in combat."], 2) return end -- (configuration panels don't open in combat)
+			PageF:Hide()
+			LeaMapsLC:HideConfigPanels()
+			panel:Show()
+		end
+
+		-- Open the configuration panel a setting is in and highlight it
+		local function ShowSub(sub)
+			local parent = sub.parent
+			local cog = parent and parent.cog
+			if cog then
+				if cog:IsEnabled() and parent.cb:IsEnabled() then
+					if InCombatLockdown() then LeaMapsLC.ShowPanelMessage(L["You cannot do that in combat."], 2) return end -- (configuration panels don't open in combat)
+					-- Use the real cogwheel so the panel is set up as normal
+					LeaMapsLC.HideTip()
+					cog:Click()
+					if not sub.panel:IsShown() then
+						LeaMapsLC:HideConfigPanels()
+						sub.panel:Show()
+					end
+				else
+					-- Cogwheel is locked (option is off or needs a reload) so show the option instead
+					ShowOption(parent)
+					return
+				end
+			else
+				ShowPanel(sub.panel)
+			end
+			if sub.panel:IsShown() then Flash(sub.target, sub.panel) end
+		end
+
+		----------------------------------------------------------------------
+		-- Result list (page headings, options, and configuration panel settings underneath)
+		----------------------------------------------------------------------
+
+		local rows = {}
+
+		local function GetRow(n)
+			if rows[n] then return rows[n] end
+
+			local row = CreateFrame("Button", nil, scrollChild)
+			row:SetHeight(rowHeight)
+			row:SetPoint("TOPLEFT", scrollChild, "TOPLEFT", 0, -(n - 1) * rowHeight)
+			row:SetPoint("TOPRIGHT", scrollChild, "TOPRIGHT", 0, -(n - 1) * rowHeight)
+
+			row.hl = row:CreateTexture(nil, "BACKGROUND")
+			row.hl:SetAllPoints()
+			row.hl:SetColorTexture(0.3, 0.3, 0.00, 0.5)
+			row.hl:Hide()
+
+			-- Page heading
+			row.h = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+			row.h:SetPoint("LEFT", 8, 0)
+			row.h:SetJustifyH("LEFT")
+
+			-- Enabled status (fixed width column on the right)
+			row.e = row:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
+			row.e:SetPoint("RIGHT", -8, 0)
+			row.e:SetWidth(28)
+			row.e:SetJustifyH("CENTER")
+
+			-- Option or setting name (indent is set when the row is used)
+			row.f = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+			row.f:SetJustifyH("LEFT")
+			row.f:SetWordWrap(false)
+
+			row:SetScript("OnEnter", function(self)
+				self.hl:Show()
+				if self.tipsource then LeaMapsLC.TipSee(self) end
+			end)
+			row:SetScript("OnLeave", function(self)
+				self.hl:Hide()
+				LeaMapsLC.HideTip()
+			end)
+			row:SetScript("OnClick", function(self)
+				if self.kind == "option" then
+					ShowOption(self.data)
+				elseif self.kind == "sub" then
+					ShowSub(self.data)
+				elseif self.kind == "panel" then
+					ShowPanel(self.data.panel)
+				elseif self.kind == "heading" and self.page then
+					ShowPage(self.page)
+				end
+			end)
+
+			rows[n] = row
+			return row
+		end
+
+		-- Set the indent of a row's name
+		local function SetIndent(row, indent)
+			row.f:ClearAllPoints()
+			row.f:SetPoint("LEFT", indent, 0)
+			row.f:SetPoint("RIGHT", row.e, "LEFT", -8, 0)
+		end
+
+		-- Show the On or Off status for a checkbox
+		local function SetStatus(row, field)
+			if not field then row.e:Hide() return end
+			if LeaMapsLC[field] == "On" then
+				row.e:SetText(L["On"])
+				row.e:SetTextColor(0.2, 1, 0.2)
+			else
+				row.e:SetText(L["Off"])
+				row.e:SetTextColor(0.5, 0.5, 0.5)
+			end
+			row.e:Show()
+		end
+
+		----------------------------------------------------------------------
+		-- Show search results
+		----------------------------------------------------------------------
+
+		local function ShowResults(query)
+
+			if not index then BuildIndex() end
+
+			-- Every word typed must appear in the name or tooltip
+			local words = {}
+			for word in string.lower(query):gmatch("%S+") do words[#words + 1] = word end
+
+			local function Matches(text)
+				for i, word in ipairs(words) do
+					if not text:find(word, 1, true) then return false end
+				end
+				return true
+			end
+
+			-- Build the list
+			local items, count, lastHeading = {}, 0, nil
+			local function AddHeading(key, name, page)
+				if key ~= lastHeading then
+					items[#items + 1] = {kind = "heading", name = name, page = page}
+					lastHeading = key
+				end
+			end
+
+			-- Options and their configuration panel settings
+			for i, entry in ipairs(index) do
+				local optionMatch = Matches(entry.text)
+				local subs = {}
+				for j, sub in ipairs(entry.subs) do
+					if Matches(sub.text) then subs[#subs + 1] = sub end
+				end
+				if optionMatch or #subs > 0 then
+					AddHeading(entry.page, entry.pageName, entry.page)
+					items[#items + 1] = {kind = "option", data = entry}
+					if optionMatch then count = count + 1 end
+					for j, sub in ipairs(subs) do
+						items[#items + 1] = {kind = "sub", data = sub}
+						count = count + 1
+					end
+				end
+			end
+
+			-- Configuration panels without a matching option
+			for i, group in ipairs(otherPanels) do
+				local subs = {}
+				for j, sub in ipairs(group.subs) do
+					if Matches(sub.text) then subs[#subs + 1] = sub end
+				end
+				if #subs > 0 then
+					AddHeading("other", L["Other settings"])
+					items[#items + 1] = {kind = "panel", data = group}
+					for j, sub in ipairs(subs) do
+						items[#items + 1] = {kind = "sub", data = sub}
+						count = count + 1
+					end
+				end
+			end
+
+			-- Show the list
+			for i, item in ipairs(items) do
+				local row = GetRow(i)
+				row.kind, row.data, row.page, row.tipsource = item.kind, item.data, nil, nil
+				row.h:Hide()
+				row.f:Hide()
+				row.e:Hide()
+				if item.kind == "heading" then
+					row.page = item.page
+					row.h:SetText(item.name)
+					row.h:Show()
+				elseif item.kind == "option" then
+					SetIndent(row, 20)
+					row.f:SetText(item.data.label)
+					row.f:SetTextColor(1, 1, 1)
+					row.f:Show()
+					row.tipsource = item.data.cb
+					SetStatus(row, item.data.field)
+				elseif item.kind == "panel" then
+					SetIndent(row, 20)
+					row.f:SetText(item.data.label)
+					row.f:SetTextColor(1, 1, 1)
+					row.f:Show()
+				elseif item.kind == "sub" then
+					SetIndent(row, 36)
+					row.f:SetText(item.data.label)
+					row.f:SetTextColor(0.6, 0.6, 0.6)
+					row.f:Show()
+					row.tipsource = item.data.target
+					SetStatus(row, item.data.field)
+				end
+				row:Show()
+			end
+			for i = #items + 1, #rows do
+				rows[i]:Hide()
+				rows[i].kind, rows[i].data, rows[i].page, rows[i].tipsource = nil, nil, nil, nil
+			end
+
+			-- Size the list and scroll to the top
+			scrollChild:SetWidth(scrollFrame:GetWidth())
+			scrollChild:SetHeight(math.max(#items * rowHeight, 1))
+			scrollFrame:SetVerticalScroll(0)
+			moreMessage:SetShown(#items * rowHeight > scrollFrame:GetHeight())
+
+			-- Result count (options and settings that matched, not context rows)
+			if count == 0 then
+				results.c:SetText(L["No options found."])
+			elseif count == 1 then
+				results.c:SetText(L["1 option found."])
+			else
+				results.c:SetFormattedText(L["%d options found."], count)
+			end
+
+		end
+
+		----------------------------------------------------------------------
+		-- Search box (top right of the panel)
+		----------------------------------------------------------------------
+
+		local eb = CreateFrame("EditBox", nil, PageF)
+		eb:SetSize(180, 25)
+		eb:SetPoint("TOPRIGHT", -36, -12)
+		eb:SetAutoFocus(false)
+		eb:SetMaxLetters(40)
+		eb:SetFontObject("GameFontHighlight")
+		eb:SetTextInsets(8, 22, 0, 0)
+
+		-- Translucent inset that blends with the panel (dark fill and a faint outline)
+		eb.bg = eb:CreateTexture(nil, "BACKGROUND")
+		eb.bg:SetAllPoints()
+		eb.bg:SetColorTexture(0, 0, 0, 0.35)
+
+		-- Outline (1 pixel lines around the box)
+		eb.edges = {}
+		local function MakeEdge(p1, p2, horizontal)
+			local edge = eb:CreateTexture(nil, "BORDER")
+			edge:SetPoint(p1, eb, p1)
+			edge:SetPoint(p2, eb, p2)
+			if PixelUtil then
+				if horizontal then PixelUtil.SetHeight(edge, 1) else PixelUtil.SetWidth(edge, 1) end
+			else
+				if horizontal then edge:SetHeight(1) else edge:SetWidth(1) end
+			end
+			eb.edges[#eb.edges + 1] = edge
+		end
+		MakeEdge("TOPLEFT", "TOPRIGHT", true)
+		MakeEdge("BOTTOMLEFT", "BOTTOMRIGHT", true)
+		MakeEdge("TOPLEFT", "BOTTOMLEFT", false)
+		MakeEdge("TOPRIGHT", "BOTTOMRIGHT", false)
+
+		-- Set outline color
+		local function SetEdgeColor(r, g, b, a)
+			for i, edge in pairs(eb.edges) do edge:SetColorTexture(r, g, b, a) end
+		end
+
+		-- Placeholder text
+		eb.ph = eb:CreateFontString(nil, "ARTWORK", "GameFontDisable")
+		eb.ph:SetPoint("LEFT", 8, 0)
+		eb.ph:SetText(L["Search options"])
+
+		-- Clear button (cross on the right, shown when there is text)
+		eb.clear = CreateFrame("Button", nil, eb)
+		eb.clear:SetSize(14, 14)
+		eb.clear:SetPoint("RIGHT", -6, 0)
+		eb.clear.t = eb.clear:CreateTexture(nil, "ARTWORK")
+		eb.clear.t:SetAllPoints()
+		eb.clear.t:SetTexture("Interface\\FriendsFrame\\ClearBroadcastIcon")
+		eb.clear.t:SetAlpha(0.5)
+		eb.clear:SetScript("OnEnter", function(self) self.t:SetAlpha(1) end)
+		eb.clear:SetScript("OnLeave", function(self) self.t:SetAlpha(0.5) end)
+		eb.clear:Hide()
+
+		-- Update placeholder, clear button and outline (gold while typing, lighter on hover)
+		local function UpdateBox()
+			local empty = eb:GetText() == ""
+			eb.ph:SetShown(empty and not eb:HasFocus())
+			eb.clear:SetShown(not empty)
+			if eb:HasFocus() then
+				SetEdgeColor(1, 0.82, 0, 0.5)
+			elseif eb:IsMouseOver() then
+				SetEdgeColor(1, 1, 1, 0.3)
+			else
+				SetEdgeColor(1, 1, 1, 0.15)
+			end
+		end
+		eb:SetScript("OnEditFocusGained", UpdateBox)
+		eb:SetScript("OnEditFocusLost", UpdateBox)
+		eb:SetScript("OnEnter", UpdateBox)
+		eb:SetScript("OnLeave", UpdateBox)
+
+		-- Return to the last options page
+		local function ShowLastPage()
+			results:Hide()
+			LeaMapsLC["Page" .. (LeaMapsLC["LeaStartPage"] or 0)]:Show()
+		end
+
+		-- Clear the search and return to the last page
+		local function ClearSearch()
+			eb:SetText("")
+			eb:ClearFocus()
+			ShowLastPage()
+			UpdateBox()
+		end
+		eb.clear:SetScript("OnClick", ClearSearch)
+
+		-- Search as you type
+		eb:SetScript("OnTextChanged", function(self, userInput)
+			UpdateBox()
+			if not userInput then return end
+			local query = strtrim(self:GetText())
+			if query == "" then
+				ShowLastPage()
+			else
+				for i = 0, numPages do LeaMapsLC["Page" .. i]:Hide() end
+				results:Show()
+				ShowResults(query)
+			end
+		end)
+
+		-- Escape clears the search, enter takes focus off the editbox
+		eb:SetScript("OnEscapePressed", ClearSearch)
+		eb:SetScript("OnEnterPressed", eb.ClearFocus)
+
+		-- Clear the search when the panel is closed (the index is built again next time, it uses the panels that exist then)
+		PageF:HookScript("OnHide", function()
+			results:Hide()
+			eb:SetText("")
+			eb:ClearFocus()
+			UpdateBox()
+			index = nil
+		end)
+
+		UpdateBox()
+
+	end
+
