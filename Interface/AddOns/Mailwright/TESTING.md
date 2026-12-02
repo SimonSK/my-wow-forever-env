@@ -89,3 +89,7 @@ for about half a second must close it. Selecting a name or Close must dismiss al
 levels. Check class-colored level/class details, guild ranks and All Alts realm/
 faction labels. Missing metadata should simply be omitted. Confirm the To field
 contains only the recipient address, never its class, rank or color markup.
+
+## Controller UI recipient restoration
+
+With a remembered recipient and Controller UI enabled, open Inbox, switch to Send Mail, and verify the name appears in To. Close with B and repeat with Cancel. Also try a recipient menu pick and check that controller interaction still works after closing.
