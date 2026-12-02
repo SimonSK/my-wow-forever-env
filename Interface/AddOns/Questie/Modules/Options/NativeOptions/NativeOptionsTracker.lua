@@ -176,6 +176,19 @@ function QuestieOptionsEngine.tabs.tracker:Initialize()
                             QuestieTracker:Update()
                         end,
                     },
+                    showOnlyCurrentZoneQuests = {
+                        type = "checkbox",
+                        order = 3.5,
+                        title = "Only Show Quests In Current Zone",
+                        tooltip = "If checked, the Questie Tracker only shows Quests of the zone you are in. Quests of other zones are hidden from the Tracker but still show on the map.",
+                        width = "half",
+                        enabled = function() return Questie.db.profile.trackerEnabled end,
+                        get = function() return Questie.db.profile.trackerShowOnlyCurrentZoneQuests end,
+                        set = function(_, value)
+                            Questie.db.profile.trackerShowOnlyCurrentZoneQuests = value
+                            QuestieTracker:Update()
+                        end,
+                    },
                     listAchievementsFirst = {
                         type = "checkbox",
                         order = 4,
@@ -571,6 +584,19 @@ function QuestieOptionsEngine.tabs.tracker:Initialize()
                             QuestieTracker:Update()
                         end
                     },
+                    fadeTracker = {
+                        type = "checkbox",
+                        order = 7.4,
+                        width = "half",
+                        title = "Fade Tracker",
+                        tooltip = "If checked, the whole Questie Tracker will fade and become fully transparent when not in use.",
+                        enabled = function() return Questie.db.profile.trackerEnabled end,
+                        get = function() return Questie.db.profile.trackerFadeTracker end,
+                        set = function(_, value)
+                            Questie.db.profile.trackerFadeTracker = value
+                            TrackerBaseFrame.baseFrame:SetAlpha(value and 0 or 1)
+                        end
+                    },
                     disableHoverFade = {
                         type = "checkbox",
                         order = 8,
@@ -589,7 +615,6 @@ function QuestieOptionsEngine.tabs.tracker:Initialize()
                         title = "Hide Tracker Sizer",
                         tooltip = "If checked, the Questie Tracker Sizer that appears in the bottom or top right hand corner will be hidden.",
                         width = "half",
-                        newline = true,
                         enabled = function() return Questie.db.profile.trackerEnabled end,
                         get = function() return Questie.db.profile.sizerHidden end,
                         set = function(_, value)

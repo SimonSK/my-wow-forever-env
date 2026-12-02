@@ -1,10 +1,14 @@
 ---@class QuestieOptionsDefaults
 local QuestieOptionsDefaults = QuestieLoader:CreateModule("QuestieOptionsDefaults");
 
+local Expansions = QuestieLoader:ImportModule("Expansions")
+
 function QuestieOptionsDefaults:Load()
     return {
         profile = {
             objectiveFilterDistance = 2,
+            partyObjectiveFilterDistance = 2,
+            partyIconLimit = 500,
             spawnFilterDistance = 28,
             availableIconLimit = 30,
             enableIconLimit = false,
@@ -34,6 +38,7 @@ function QuestieOptionsDefaults:Load()
             globalMiniMapTownsfolkScale = 0.7,
             fadeLevel = 20,
             fadeOverPlayer = true,
+            floatIconsOnMinimapEdge = true,
             fadeOverPlayerLevel = 0.5,
             fadeOverPlayerDistance = 5,
             nameplateX = -17,
@@ -88,6 +93,7 @@ function QuestieOptionsDefaults:Load()
             autoTrackQuests = true,
             trackerShowCompleteQuests = true,
             trackerShowQuestLevel = true,
+            trackerShowOnlyCurrentZoneQuests = false,
             collapseCompletedQuests = false,
             trackerShowQuestFocusButtons = true,
             trackerShowPlayButtons = true,
@@ -113,6 +119,7 @@ function QuestieOptionsDefaults:Load()
             currentBorderEnabled = false,
             trackerBackdropFader = false,
             currentBackdropFader = false,
+            trackerFadeTracker = false,
             sizerHidden = false,
             listAchievementsFirst = false,
             stickyVoiceOverFrame = false,
@@ -164,6 +171,8 @@ function QuestieOptionsDefaults:Load()
             showPartyQuestObjectives = true,
             hideUnexploredMapIcons = false,
             hideUntrackedQuestsMapIcons = false,
+            hideUnfocusedQuestObjectiveIcons = false,
+            showUntrackedTurnInIcons = true,
             showRepeatableQuests = true,
             showEventQuests = true,
             showDungeonQuests = true,
@@ -188,7 +197,9 @@ function QuestieOptionsDefaults:Load()
             soundOnObjectiveComplete = false,
             objectiveCompleteSoundChoiceName = "ObjectiveDefault",
             soundOnObjectiveProgress = false,
-            objectiveProgressSoundChoiceName = "ObjectiveProgress",
+            objectiveProgressSoundChoiceName = "Map Ping",
+            soundOnQuestItemLooted = false,
+            questItemLootedSoundChoiceName = "ObjectiveProgress",
             soundChannel = "Master",
             iconTheme = "questie",
 
@@ -256,6 +267,11 @@ function QuestieOptionsDefaults:Load()
             questieLocale = "enUS",
             questieLocaleDiff = false,
             journeyKeybindDefaultApplied = false,
+            tutorialObjectiveTypeChosen = false,
+            unavailableQuestsDeterminedByTalking = {},
+            unavailableDailyQuestsByNpc = {},
+            lastKnownDailyReset = {},
+            isleOfQuelDanasPhase = (Expansions.Current > Expansions.Tbc) and 9 or 1,
         }
     }
 end

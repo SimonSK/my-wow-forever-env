@@ -170,6 +170,30 @@ local iconOptionsLocales = {
         ["zhCN"] = "隐藏未探索区域中的图标",
         ["zhTW"] = "隱藏在尚未探索的區域內的圖示",
     },
+    ["Only show focused quest objective icons"] = {
+        ["enUS"] = true,
+        ["deDE"] = "Nur Ziel-Icons der fokussierten Quest anzeigen",
+        ["esES"] = "Mostrar solo los iconos de objetivos de la misión enfocada", -- AI 🤖
+        ["esMX"] = "Mostrar solo los iconos de objetivos de la misión enfocada", -- AI 🤖
+        ["frFR"] = "Afficher uniquement les icônes d'objectifs de la quête ciblée", -- AI 🤖
+        ["koKR"] = "집중한 퀘스트의 목표 아이콘만 표시", -- AI 🤖
+        ["ptBR"] = "Mostrar apenas os ícones de objetivos da missão em foco", -- AI 🤖
+        ["ruRU"] = "Показывать значки целей только для выбранного задания", -- AI 🤖
+        ["zhCN"] = "仅显示已聚焦任务的目标图标", -- AI 🤖
+        ["zhTW"] = "僅顯示已聚焦任務的目標圖示", -- AI 🤖
+    },
+    ["When a quest is focused, hide other quests' objective icons."] = {
+        ["enUS"] = true,
+        ["deDE"] = "Verbirgt die Ziel-Icons anderer Quests, solange eine Quest fokussiert ist.",
+        ["esES"] = "Cuando una misión está enfocada, oculta los iconos de objetivos de las demás misiones.", -- AI 🤖
+        ["esMX"] = "Cuando una misión está enfocada, oculta los iconos de objetivos de las demás misiones.", -- AI 🤖
+        ["frFR"] = "Lorsqu'une quête est ciblée, masque les icônes d'objectifs des autres quêtes.", -- AI 🤖
+        ["koKR"] = "퀘스트에 집중하면 다른 퀘스트의 목표 아이콘을 숨깁니다.", -- AI 🤖
+        ["ptBR"] = "Quando uma missão está em foco, oculta os ícones de objetivos das outras missões.", -- AI 🤖
+        ["ruRU"] = "Когда выбрано задание, скрывает значки целей остальных заданий.", -- AI 🤖
+        ["zhCN"] = "聚焦某个任务时，隐藏其他任务的目标图标。", -- AI 🤖
+        ["zhTW"] = "聚焦某個任務時，隱藏其他任務的目標圖示。", -- AI 🤖
+    },
     ["Hide icons of untracked quests"] = {
         ["enUS"] = true,
         ["deDE"] = "Icons nicht getrackter Quests verbergen",
@@ -181,6 +205,30 @@ local iconOptionsLocales = {
         ["ruRU"] = "Значки неотслеживаемых заданий",
         ["zhCN"] = "隐藏未追踪的任务图标",
         ["zhTW"] = "隱藏未追蹤任務的圖示",
+    },
+    ["Show completed turn-in icons"] = {
+        ["enUS"] = true,
+        ["deDE"] = "Icons zum Abgeben abgeschlossener Quests anzeigen", -- AI 🤖
+        ["esES"] = "Mostrar iconos de entrega de misiones completadas", -- AI 🤖
+        ["esMX"] = "Mostrar iconos de entrega de misiones completadas", -- AI 🤖
+        ["frFR"] = "Afficher les icônes de remise des quêtes terminées", -- AI 🤖
+        ["koKR"] = "완료된 퀘스트 제출 아이콘 표시", -- AI 🤖
+        ["ptBR"] = "Mostrar ícones de entrega de missões concluídas", -- AI 🤖
+        ["ruRU"] = "Значки сдачи выполненных заданий", -- AI 🤖
+        ["zhCN"] = "显示可交回的已完成任务图标", -- AI 🤖
+        ["zhTW"] = "顯示可交回的已完成任務圖示", -- AI 🤖
+    },
+    ["Keep turn-in pins visible for completed quests that are not tracked."] = {
+        ["enUS"] = true,
+        ["deDE"] = "Lässt die Icons zum Abgeben abgeschlossener Quests sichtbar, auch wenn sie nicht getrackt werden.", -- AI 🤖
+        ["esES"] = "Mantiene visibles los iconos de entrega de las misiones completadas que no se rastrean.", -- AI 🤖
+        ["esMX"] = "Mantiene visibles los iconos de entrega de las misiones completadas que no se rastrean.", -- AI 🤖
+        ["frFR"] = "Conserve les icônes de remise des quêtes terminées qui ne sont pas suivies.", -- AI 🤖
+        ["koKR"] = "추적되지 않은 완료된 퀘스트의 제출 아이콘을 계속 표시합니다.", -- AI 🤖
+        ["ptBR"] = "Mantém visíveis os ícones de entrega das missões concluídas que não são rastreadas.", -- AI 🤖
+        ["ruRU"] = "Оставлять видимыми значки сдачи выполненных заданий, которые не отслеживаются в трекере", -- AI 🤖
+        ["zhCN"] = "保持未追踪的可交回已完成任务图标可见", -- AI 🤖
+        ["zhTW"] = "保持未追蹤的可交回已完成任務圖示可見", -- AI 🤖
     },
     ["Hide icons for quests that are not tracked."] = {
         ["enUS"] = true,
