@@ -1,9 +1,9 @@
 local ADDON_NAME, FDJ = ...
 FDJ = FDJ or _G.ForeverDungeonJournal_NS
 FDJ.Locales = FDJ.Locales or {}
--- Korean UI strings. Anything missing falls back to English.
--- All text is shown through Blizzard font objects (never a raw font file), so
--- Hangul renders on every client and other languages keep their fonts.
+
+
+
 FDJ.Locales.koKR = {
     ["RANDOM_ENCHANT"] = "<무작위 마법부여>",
     ["ALSO_RECEIVE"] = "추가 보상:",
@@ -20,6 +20,13 @@ FDJ.Locales.koKR = {
     ["MAP_SWIM_HERE"] = "여기서 물속으로 헤엄쳐 %d층으로",
     ["MAP_ALT_SPAWN"] = "여기에도 나타날 수 있음",
     ["MAP_SWIM_LEVEL"] = "물속으로 헤엄쳐 %d층으로",
+    ["MAP_ELEVATOR_LEVEL"] = "엘리베이터를 타고 %d층으로",
+    ["MAP_RAS_FROSTWHISPER"] = "라스 프로스트위스퍼",
+    ["MAP_LIVE_POS_TBD"] = "이 던전의 실시간 위치: 추후 지원",
+    ["MAP_JANDICE"] = "잔다이스",
+    ["CAN_ALSO_SPAWN_AT"] = "%s에서도 나타날 수 있습니다",
+    ["MAP_GATE"] = "관문",
+    ["MAP_GATE_KROLDOK_KEY"] = "크롤도크 열쇠로 열 수 있습니다",
     ["MAP_ENTRANCE"] = "입구",
     ["LOOT_COMPACT"] = "간단히 보기",
     ["LOOT_DETAILED"] = "자세히 보기",
@@ -215,7 +222,7 @@ FDJ.Locales.koKR = {
     ["RPG_CONFIRM_TEXT"] = "이 모드에서는 최종 우두머리를 처치할 때까지 던전이 잠겨 있습니다. 모드는 언제든지 설정 창에서 바꿀 수 있습니다.",
     ["RPG_CONFIRM_OK"] = "확인",
     ["RPG_CONFIRM_BACK"] = "다시 선택",
-    ["RPG_INTRO_TEXT"] = "최종 우두머리를 처치할 때까지 던전이 잠겨 있습니다.\n옵션 창에서 퀘스트를 표시하도록 선택할 수도 있습니다.", -- introline (2.0.17, text 2.0.18)
+    ["RPG_INTRO_TEXT"] = "최종 우두머리를 처치할 때까지 던전이 잠겨 있습니다.\n옵션 창에서 퀘스트를 표시하도록 선택할 수도 있습니다.",
     ["RPG_INTRO_KEEP"] = "RPG 모드 유지",
     ["RPG_INTRO_OPTIONS"] = "설정에서 끄기",
     ["MODE_RPG_ENABLE"] = "설정에서 켜기",
@@ -355,6 +362,9 @@ FDJ.Locales.koKR = {
     ["TRACKING"] = "추적 중",
     ["TRACK_TIP"] = "이 던전의 퀘스트와 진행 상황을 화면에 표시합니다. 원하는 곳으로 끌어서 옮길 수 있습니다.",
     ["TRACK_STOP"] = "추적 중지",
+    ["TRACK_UNTRACKED"] = "추적하지 않는 퀘스트",
+    ["TRACK_BOX_ON"] = "체크를 해제하면 이 퀘스트를 더 이상 추적하지 않습니다",
+    ["TRACK_BOX_OFF"] = "체크하면 이 퀘스트를 다시 추적합니다",
     ["TRACK_READY"] = "완료 가능",
     ["TRACK_DONE"] = "완료함",
     ["TRACK_IN_LOG"] = "퀘스트 목록에 있음",

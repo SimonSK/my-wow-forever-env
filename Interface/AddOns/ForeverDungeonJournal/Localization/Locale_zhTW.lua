@@ -1,9 +1,9 @@
 local ADDON_NAME, FDJ = ...
 FDJ = FDJ or _G.ForeverDungeonJournal_NS
 FDJ.Locales = FDJ.Locales or {}
--- Traditional Chinese (Taiwan) UI strings, converted from zhCN and adjusted
--- to zhTW WoW terminology. Missing keys fall back to English. Text is always drawn with Blizzard font objects, so
--- Chinese glyphs render on every client without breaking other languages.
+
+
+
 FDJ.Locales.zhTW = {
     ["RANDOM_ENCHANT"] = "<隨機附魔>",
     ["ALSO_RECEIVE"] = "你還會得到：",
@@ -20,6 +20,13 @@ FDJ.Locales.zhTW = {
     ["MAP_SWIM_HERE"] = "在此潛入水下前往第%d層",
     ["MAP_ALT_SPAWN"] = "也可能在這裡出現",
     ["MAP_SWIM_LEVEL"] = "潛入水下前往第%d層",
+    ["MAP_ELEVATOR_LEVEL"] = "搭乘電梯前往第%d層",
+    ["MAP_RAS_FROSTWHISPER"] = "萊斯·霜語",
+    ["MAP_LIVE_POS_TBD"] = "此地城的即時位置：待定",
+    ["MAP_JANDICE"] = "詹迪斯",
+    ["CAN_ALSO_SPAWN_AT"] = "也可能出現在 %s",
+    ["MAP_GATE"] = "大門",
+    ["MAP_GATE_KROLDOK_KEY"] = "用克羅多克鑰匙打開",
     ["MAP_ENTRANCE"] = "入口",
     ["LOOT_COMPACT"] = "緊湊檢視",
     ["LOOT_DETAILED"] = "詳細檢視",
@@ -215,7 +222,7 @@ FDJ.Locales.zhTW = {
     ["RPG_CONFIRM_TEXT"] = "在此模式下，地城會一直鎖定，直到你擊殺最終首領。你隨時可以在設定面板中更改模式。",
     ["RPG_CONFIRM_OK"] = "確定",
     ["RPG_CONFIRM_BACK"] = "重新選擇",
-    ["RPG_INTRO_TEXT"] = "在你擊殺最終首領之前，地城會一直鎖定。\n你仍可以在選項面板中選擇顯示任務。", -- introline (2.0.17, text 2.0.18)
+    ["RPG_INTRO_TEXT"] = "在你擊殺最終首領之前，地城會一直鎖定。\n你仍可以在選項面板中選擇顯示任務。",
     ["RPG_INTRO_KEEP"] = "保持 RPG 模式",
     ["RPG_INTRO_OPTIONS"] = "在設定中關閉",
     ["MODE_RPG_ENABLE"] = "在設定中開啟",
@@ -355,6 +362,9 @@ FDJ.Locales.zhTW = {
     ["TRACKING"] = "追蹤中",
     ["TRACK_TIP"] = "在畫面上顯示此地城的任務與你的進度。可拖曳到任何位置。",
     ["TRACK_STOP"] = "停止追蹤",
+    ["TRACK_UNTRACKED"] = "未追蹤的任務",
+    ["TRACK_BOX_ON"] = "取消勾選以停止追蹤此任務",
+    ["TRACK_BOX_OFF"] = "勾選以重新追蹤此任務",
     ["TRACK_READY"] = "可以交付",
     ["TRACK_DONE"] = "已完成",
     ["TRACK_IN_LOG"] = "在你的任務日誌中",

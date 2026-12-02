@@ -1,9 +1,9 @@
 local ADDON_NAME, FDJ = ...
 FDJ = FDJ or _G.ForeverDungeonJournal_NS
 FDJ.Locales = FDJ.Locales or {}
--- Simplified Chinese UI strings. Missing keys
--- fall back to English. Text is always drawn with Blizzard font objects, so
--- Chinese glyphs render on every client without breaking other languages.
+
+
+
 FDJ.Locales.zhCN = {
     ["RANDOM_ENCHANT"] = "<随机附魔>",
     ["ALSO_RECEIVE"] = "你还将得到：",
@@ -20,6 +20,13 @@ FDJ.Locales.zhCN = {
     ["MAP_SWIM_HERE"] = "在此潜入水下前往第%d层",
     ["MAP_ALT_SPAWN"] = "也可能在这里出现",
     ["MAP_SWIM_LEVEL"] = "潜入水下前往第%d层",
+    ["MAP_ELEVATOR_LEVEL"] = "乘坐电梯前往第%d层",
+    ["MAP_RAS_FROSTWHISPER"] = "莱斯·霜语",
+    ["MAP_LIVE_POS_TBD"] = "此地下城的实时位置：待定",
+    ["MAP_JANDICE"] = "詹迪斯",
+    ["CAN_ALSO_SPAWN_AT"] = "也可能出现在 %s",
+    ["MAP_GATE"] = "大门",
+    ["MAP_GATE_KROLDOK_KEY"] = "用克罗多克钥匙打开",
     ["MAP_ENTRANCE"] = "入口",
     ["LOOT_COMPACT"] = "紧凑视图",
     ["LOOT_DETAILED"] = "详细视图",
@@ -215,7 +222,7 @@ FDJ.Locales.zhCN = {
     ["RPG_CONFIRM_TEXT"] = "在此模式下，地下城会一直锁定，直到你击杀最终首领。你随时可以在设置面板中更改模式。",
     ["RPG_CONFIRM_OK"] = "确定",
     ["RPG_CONFIRM_BACK"] = "重新选择",
-    ["RPG_INTRO_TEXT"] = "在你击杀最终首领之前，地下城会一直锁定。\n你仍可以在选项面板中选择显示任务。", -- introline (2.0.17, text 2.0.18)
+    ["RPG_INTRO_TEXT"] = "在你击杀最终首领之前，地下城会一直锁定。\n你仍可以在选项面板中选择显示任务。",
     ["RPG_INTRO_KEEP"] = "保持 RPG 模式",
     ["RPG_INTRO_OPTIONS"] = "在设置中关闭",
     ["MODE_RPG_ENABLE"] = "在设置中开启",
@@ -355,6 +362,9 @@ FDJ.Locales.zhCN = {
     ["TRACKING"] = "追踪中",
     ["TRACK_TIP"] = "在屏幕上显示此地下城的任务和你的进度。可拖动到任意位置。",
     ["TRACK_STOP"] = "停止追踪",
+    ["TRACK_UNTRACKED"] = "未追踪的任务",
+    ["TRACK_BOX_ON"] = "取消勾选以停止追踪此任务",
+    ["TRACK_BOX_OFF"] = "勾选以重新追踪此任务",
     ["TRACK_READY"] = "可以交付",
     ["TRACK_DONE"] = "已完成",
     ["TRACK_IN_LOG"] = "在你的任务日志中",
