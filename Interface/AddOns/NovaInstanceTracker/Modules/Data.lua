@@ -930,7 +930,7 @@ function NIT:chatMsgCombatHonorGain(...)
 		NIT:debug("Honor error:", text);
 		return;
 	end
-	--NIT:debug("Honor Gained:", honorGained);
+	NIT:debug("Honor Gained:", honorGained);
 	NIT.data.instances[1].honor = NIT.data.instances[1].honor + honorGained;
 end
 
@@ -2243,7 +2243,7 @@ end
 
 local function addToGroupData(unit)
 	local level = UnitLevel(unit);
-	local name, realm = UnitName(unit);
+	local name, realm = NIT.UnitName(unit);
 	if (not isForever and realm and realm ~= "" and realm ~= GetRealmName()) then
 	--if (NIT.data.instances[1] and NIT.data.instances[1].isPvp) then
 		--if (realm) then

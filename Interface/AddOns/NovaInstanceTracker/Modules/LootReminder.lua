@@ -11,13 +11,23 @@ local lastLootNpcID, lastBossNpcID, lastBossTime, lastEncounterID, lastEncounter
 local tinsert = tinsert;
 local GetItemInfo = GetItemInfo or C_Item.GetItemInfo;
 local GetPlayerAuraBySpellID = C_UnitAuras.GetPlayerAuraBySpellID;
-local GetFactionDataByID = GetFactionDataByID or C_Reputation.GetFactionDataByID;
 local isForever = NIT.isForever
 local realsCap = 150;
 if (isForever) then
 	realsCap = 165;
 end
 
+local function GetFactionInfo(id)
+	if (GetFactionInfoByID) then
+		return GetFactionInfoByID(id);
+	elseif (C_Reputation and C_Reputation.GetFactionDataByID) then
+		local data = C_Reputation.GetFactionDataByID(id);
+		--factionName, description, standing
+		if (data) then
+			return data.name, data.description, data.currentStanding;
+		end
+	end
+end
 
 local msgTimer, fadeTimer;
 local function hideMiddleMsg()
@@ -1691,7 +1701,7 @@ end
 
 local f = CreateFrame("Frame");
 f:RegisterEvent("CHAT_MSG_LOOT");
-if (not NIT.isForever) then
+if (not NIT.isSecrets) then
 	f:RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED");
 end
 f:RegisterEvent("LOOT_OPENED");
